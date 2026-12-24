@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-24T17:10:47.783Z",
+ "genere": "2026-12-24T17:15:11.059Z",
  "themes": [
   {
    "id": "inflation",
@@ -18,7 +18,7 @@
    "url2": "https://www.bls.gov/news.release/cpi.htm",
    "mode": "auto",
    "expire": "2027-01-03",
-   "verifie": "2026-12-24T17:10:47.184Z"
+   "verifie": "2026-12-24T17:15:10.823Z"
   },
   {
    "id": "emploi",
@@ -37,7 +37,7 @@
    "url2": "https://www.bls.gov/news.release/empsit.nr0.htm",
    "mode": "auto",
    "expire": "2027-01-03",
-   "verifie": "2026-12-24T17:10:47.275Z"
+   "verifie": "2026-12-24T17:15:10.804Z"
   },
   {
    "id": "fed",
@@ -56,7 +56,7 @@
    "url2": "",
    "mode": "auto",
    "expire": "2027-01-03",
-   "verifie": "2026-12-24T17:10:47.180Z"
+   "verifie": "2026-12-24T17:15:10.099Z"
   },
   {
    "id": "taux",
@@ -75,7 +75,7 @@
    "url2": "https://fred.stlouisfed.org/series/WALCL",
    "mode": "auto",
    "expire": "2027-01-03",
-   "verifie": "2026-12-24T17:10:47.321Z"
+   "verifie": "2026-12-24T17:15:10.797Z"
   },
   {
    "id": "tech",
@@ -94,7 +94,7 @@
    "url2": "",
    "mode": "auto",
    "expire": "2027-01-03",
-   "verifie": "2026-12-24T17:10:47.290Z"
+   "verifie": "2026-12-24T17:15:10.395Z"
   },
   {
    "id": "etf",
@@ -131,7 +131,7 @@
    "url2": "https://www.blockchain.com/explorer/charts/n-unique-addresses",
    "mode": "auto",
    "expire": "2027-01-03",
-   "verifie": "2026-12-24T17:10:47.783Z"
+   "verifie": "2026-12-24T17:15:11.059Z"
   },
   {
    "id": "unlocks",
@@ -168,7 +168,7 @@
    "url2": "",
    "mode": "auto",
    "expire": "2027-01-03",
-   "verifie": "2026-12-24T17:10:47.274Z"
+   "verifie": "2026-12-24T17:15:10.138Z"
   },
   {
    "id": "regulation",
