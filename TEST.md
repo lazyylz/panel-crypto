@@ -18,6 +18,7 @@
 4. Le score fait-il mieux que garder du bitcoin, ou que suivre la seule moyenne sur 200 jours ? Deux façons de l'utiliser : investi sauf verdict baissier, investi seulement si haussier. Coût de 0,5 % par ordre (frais, écart achat-vente, glissement).
 5. Le résultat tient-il sur 2018-2021 et sur 2022-2026 pris séparément ?
 6. Tient-il quand on bouge les réglages un par un (seuil du verdict, moyenne sur 150 ou 250 jours, seuils des stablecoins, de la Bourse et de l'économie) ou quand on retire une famille ?
+7. Est-ce de la chance ? On décale le score au hasard dans le temps (1 000 tirages : mêmes durées, mauvais moments) et on regarde combien de fois il fait aussi bien.
 
 ## Creux et sommets
 Un sommet est retenu si le prix perd ensuite au moins 50 %. Un creux est retenu si le prix double ensuite. Ces dates ne se connaissent qu'après coup : elles servent à raconter le passé, pas à décider.
