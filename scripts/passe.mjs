@@ -27,10 +27,11 @@ export function auxCreux(J, C) {
   return C.map((c, i) => [c, C[i - 1], C[i + 1]]).filter(([c]) => c.type === 'creux' && c.d >= J[0].d).map(([c, avant, apres]) => {
     const k = J.findIndex(j => j.d === c.d), fin = apres ? J.findIndex(j => j.d === apres.d) : J.length - 1, suite = J.slice(k, fin + 1);
     const premier = f => { const j = suite.find(f); return j ? {d: j.d, jours: jours(c.d, j.d), hausse: arr((j.p / c.v - 1) * 100, 0), reste: apres ? arr((apres.v / j.p - 1) * 100, 0) : null} : null; };
-    const baisse = J.slice(Math.max(0, J.findIndex(j => j.d >= avant.d)), k + 31), z = baisse.find(j => j.signes.zone);
+    const baisse = J.slice(Math.max(0, J.findIndex(j => j.d >= avant.d)), k + 31), z = baisse.find(j => j.signes.zone), dedans = z ? J.slice(J.indexOf(z), fin + 1).filter(j => j.signes.zone) : [];
     return {creux: c.d, prix: Math.round(c.v), provisoire: !c.confirme, sommet: avant.d, prixSommet: Math.round(avant.v), chute: arr((c.v / avant.v - 1) * 100, 0), duree: jours(avant.d, c.d),
       score: J[k].total, verdict: J[k].verdict, mvrv: arr(J[k].mvrv, 2), signes: J[k].n,
-      zone: z ? {d: z.d, avance: jours(z.d, c.d), restait: z.d < c.d ? arr((c.v / z.p - 1) * 100, 0) : 0} : null,
+      zone: z ? {d: z.d, avance: jours(z.d, c.d), restait: z.d < c.d ? arr((c.v / z.p - 1) * 100, 0) : 0, fin: dedans[dedans.length - 1].d, jours: dedans.length} : null,
+      double: c.confirme ? {d: c.confirme, jours: jours(c.d, c.confirme)} : null,
       sortieBaissier: premier(j => j.verdict !== null && j.verdict >= 0), haussier: premier(j => j.verdict === 1), deux: premier(j => j.n >= 2), trois: premier(j => j.n === 3),
       sommetSuivant: apres?.d ?? null, hausseTotale: apres ? arr((apres.v / c.v - 1) * 100, 0) : null};
   });
@@ -69,12 +70,12 @@ function groupe(J, h, f) {
 }
 export const suites = J => Object.fromEntries([90, 180].map(h => [h, {tous: groupe(J, h, () => true), baissier: groupe(J, h, j => j.verdict === -1), mitige: groupe(J, h, j => j.verdict === 0), haussier: groupe(J, h, j => j.verdict === 1), zone: groupe(J, h, j => j.signes.zone === true), horsZone: groupe(J, h, j => j.signes.zone === false)}]));
 
-// Chaque fois que n signes s'allument après au moins 30 jours sans.
-export function alertes(J, n) {
+// Chaque fois que n signes s'allument après au moins 30 jours sans. J doit commencer avant `debut` : des signes déjà allumés ce jour-là ne comptent pas.
+export function alertes(J, n, debut = J[0].d) {
   const r = []; let dernier = -99;
   J.forEach((j, i) => {
     if (j.n < n) return;
-    if (i - dernier > 30) { const f = J.slice(i, i + 181); r.push({d: j.d, prix: Math.round(j.p), actuel: arr((J[J.length - 1].p / j.p - 1) * 100, 0), a180: f.length === 181 ? arr((f[180].p / j.p - 1) * 100, 0) : null, pire: arr((Math.min(...f.map(x => x.p)) / j.p - 1) * 100, 0)}); }
+    if (i - dernier > 30 && j.d >= debut) { const f = J.slice(i, i + 181); r.push({d: j.d, prix: Math.round(j.p), actuel: arr((J[J.length - 1].p / j.p - 1) * 100, 0), a180: f.length === 181 ? arr((f[180].p / j.p - 1) * 100, 0) : null, pire: arr((Math.min(...f.map(x => x.p)) / j.p - 1) * 100, 0)}); }
     dernier = i;
   });
   return r;
@@ -134,7 +135,7 @@ export function test(S) {
       debut, fin: J[J.length - 1].d, cout: COUT * 100,
       creux: auxCreux(J, C), sommets: auxSommets(J, C), suites: suites(J),
       suites2018: suites(avant)[180], suites2022: suites(apres)[180],
-      alertes: {deux: alertes(J, 2), trois: alertes(J, 3)},
+      alertes: {deux: alertes(long, 2, debut), trois: alertes(long, 3, debut)},
       strategies: {tout: strategies(J), '2018-2021': strategies(avant), '2022-2026': strategies(apres)},
       hasard: {saufBaissier: hasard(J, 'saufBaissier'), siHaussier: hasard(J, 'siHaussier'), moyenne: hasard(J, 'moyenne'), zone: hasardZone(J)},
       entreesZone: entreesZone(long),
@@ -146,11 +147,11 @@ export function test(S) {
   };
 }
 
-// Version compacte pour le graphique : une valeur par jour à partir de `debut`.
+// Version compacte pour le graphique : une valeur par jour à partir de `debut`. Le MVRV est celui du jour ; les signes, eux, utilisent celui connu ce jour-là.
 export function compact(S, debut = '2017-12-01') {
-  const J = serie(S, debut), C = cycles(S.btc);
+  const J = serie(S, debut), C = cycles(S.btc), mvrv = new Map(S.mvrv.map(x => [x.d, x.v]));
   for (let i = 1; i < J.length; i++) if (J[i].d !== plus(J[i - 1].d, 1)) throw Error('jour manquant dans le prix : ' + J[i].d);
   const code = f => Object.keys(FAMILLES).reduce((s, k) => s * 4 + (f[k] === null ? 3 : f[k] + 1), 0);
-  return {debut, fin: J[J.length - 1].d, prix: J.map(j => Math.round(j.p)), score: J.map(j => j.verdict === null ? null : j.total), familles: J.map(j => code(j.familles)), mvrv: J.map(j => arr(j.mvrv, 2)),
+  return {debut, fin: J[J.length - 1].d, prix: J.map(j => Math.round(j.p)), score: J.map(j => j.verdict === null ? null : j.total), familles: J.map(j => code(j.familles)), mvrv: J.map(j => arr(mvrv.get(j.d) ?? null, 2)),
     signes: J.map(j => (j.signes.zone ? 1 : 0) + (j.signes.argent ? 2 : 0) + (j.signes.contexte ? 4 : 0) + (j.signes.prix ? 8 : 0)), cycles: C.filter(c => c.d >= debut)};
 }

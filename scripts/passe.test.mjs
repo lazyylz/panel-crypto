@@ -21,6 +21,10 @@ test('alertes : un seul événement si les signes clignotent', () => {
   const a = P.alertes(J, 3); assert.deepEqual(a.map(x => x.d), [plus('2020-01-01', 50), plus('2020-01-01', 150)]);
   assert.equal(a[0].a180, 120); assert.equal(a[1].a180, null, 'moins de 180 jours de recul : pas de résultat');
 });
+test('alertes : des signes déjà allumés au début de la période ne comptent pas', () => {
+  const J = Array.from({length: 300}, (_, i) => ({d: plus('2020-01-01', i), p: 100, n: i < 70 || i > 120 ? 2 : 0}));
+  assert.deepEqual(P.alertes(J, 2, plus('2020-01-01', 60)).map(x => x.d), [plus('2020-01-01', 121)]);
+});
 test('lecture FRED : les trous sont ignorés, une valeur illisible arrête tout', () => {
   const l = Array.from({length: 30}, (_, i) => `${plus('2026-01-01', i)},${i === 4 ? '' : i === 5 ? '.' : i}`);
   assert.equal(lireFred('observation_date,X\n' + l.join('\n'), 'X').length, 28);
