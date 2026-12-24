@@ -58,13 +58,13 @@ export function signesTextes(e) {
   const t = e.themes, s = e.signes, o = [];
   o.push({id: 'zone', nom: 'Zone basse', allume: s.zone, themes: ['valorisation'], condition: 'MVRV sous 1',
     actuel: t.valorisation ? `MVRV à ${f(t.valorisation.mvrv, 2)}` : 'donnée absente',
-    sens: "Le MVRV compare le prix au prix moyen payé par les détenteurs. Sous 1, le détenteur moyen est en perte : le bitcoin est peu cher par rapport à son histoire, mais il peut encore baisser."});
+    sens: "Le MVRV divise le prix par le prix moyen auquel les bitcoins ont changé de mains pour la dernière fois. Sous 1, le détenteur moyen est en perte. C'est rare et souvent proche d'un creux, mais le prix peut encore baisser."});
   o.push({id: 'argent', nom: "L'argent revient", allume: s.argent, themes: ['adoption', 'etf'], condition: 'stablecoins en hausse sur 30 jours, et pas plus de 500 M$ sortis des ETF',
     actuel: [t.adoption ? `stablecoins ${sg(t.adoption.ecart, 2)} %` : null, t.etf ? `ETF ${(t.etf.somme < 0 ? '−' : '+') + md(t.etf.somme * 1e6)}` : null].filter(Boolean).join(', ') || 'donnée absente',
-    sens: 'Une reprise durable a besoin de cash qui entre.'});
+    sens: 'Pour que la hausse dure, il faut du cash qui entre.'});
   o.push({id: 'contexte', nom: 'Le contexte se détend', allume: s.contexte, themes: ['taux', 'tech'], condition: `taux à 10 ans sous ${f(R.tauxHaut)} % (ou en net recul), et Nasdaq à moins de 5 % de son plus haut`,
     actuel: [t.taux ? `10 ans à ${f(t.taux.taux, 2)} %` : null, t.tech ? `Nasdaq à ${(t.tech.ecart < -0.05 ? '−' : '') + f(t.tech.ecart)} %` : null].filter(Boolean).join(', ') || 'donnée absente',
-    sens: 'La crypto monte rarement longtemps quand la Bourse et les taux jouent contre elle.'});
+    sens: 'La crypto suit souvent la Bourse tech, et des taux élevés rendent le risque moins attirant.'});
   o.push({id: 'prix', nom: 'Le prix confirme', allume: s.prix, themes: ['prix'], condition: 'bitcoin au-dessus de sa moyenne des 200 derniers jours',
     actuel: t.prix ? `${sg(t.prix.ecart)} % par rapport à la moyenne` : 'donnée absente', sens: "Le signe le plus tardif : une partie de la hausse est déjà passée quand il s'allume."});
   return o;

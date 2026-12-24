@@ -39,3 +39,8 @@ test('hacks : hausse = bear ; liste en retard = erreur', () => {
   const l = [{d: '2025-02-21', v: 1.5e9, nom: 'A'}, {d: '2025-12-01', v: 1e8, nom: 'B'}, {d: '2026-10-29', v: 6.4e9, nom: 'C'}, {d: '2026-12-20', v: 2e7, nom: 'D'}];
   assert.equal(hacks(l, '2026-12-24').avis, -1); assert.throws(() => hacks(l, '2027-03-01'));
 });
+test('entrées en zone basse : une seule entrée si la zone clignote moins de 60 jours', () => {
+  const J = Array.from({length: 500}, (_, i) => ({d: plus('2020-01-01', i), p: i < 60 ? 100 - i : 41 + i, signes: {zone: [10, 40, 200].includes(i)}}));
+  const e = P.entreesZone(J); assert.deepEqual(e.map(x => x.d), [plus('2020-01-01', 10), plus('2020-01-01', 200)]);
+  assert.equal(e[0].pire, Math.round((41 / 90 - 1) * 100)); assert.equal(e[1].a365, null);
+});

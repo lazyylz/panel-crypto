@@ -27,13 +27,39 @@ export function auxCreux(J, C) {
   return C.map((c, i) => [c, C[i - 1], C[i + 1]]).filter(([c]) => c.type === 'creux' && c.d >= J[0].d).map(([c, avant, apres]) => {
     const k = J.findIndex(j => j.d === c.d), fin = apres ? J.findIndex(j => j.d === apres.d) : J.length - 1, suite = J.slice(k, fin + 1);
     const premier = f => { const j = suite.find(f); return j ? {d: j.d, jours: jours(c.d, j.d), hausse: arr((j.p / c.v - 1) * 100, 0), reste: apres ? arr((apres.v / j.p - 1) * 100, 0) : null} : null; };
-    const baisse = J.slice(Math.max(0, J.findIndex(j => j.d >= avant.d)), k + 1), z = baisse.find(j => j.signes.zone);
+    const baisse = J.slice(Math.max(0, J.findIndex(j => j.d >= avant.d)), k + 31), z = baisse.find(j => j.signes.zone);
     return {creux: c.d, prix: Math.round(c.v), provisoire: !c.confirme, sommet: avant.d, prixSommet: Math.round(avant.v), chute: arr((c.v / avant.v - 1) * 100, 0), duree: jours(avant.d, c.d),
       score: J[k].total, verdict: J[k].verdict, mvrv: arr(J[k].mvrv, 2), signes: J[k].n,
-      zone: z ? {d: z.d, avance: jours(z.d, c.d), restait: arr((c.v / z.p - 1) * 100, 0)} : null,
+      zone: z ? {d: z.d, avance: jours(z.d, c.d), restait: z.d < c.d ? arr((c.v / z.p - 1) * 100, 0) : 0} : null,
       sortieBaissier: premier(j => j.verdict !== null && j.verdict >= 0), haussier: premier(j => j.verdict === 1), deux: premier(j => j.n >= 2), trois: premier(j => j.n === 3),
       sommetSuivant: apres?.d ?? null, hausseTotale: apres ? arr((apres.v / c.v - 1) * 100, 0) : null};
   });
+}
+
+// Même question aux sommets : le panel a-t-il prévenu ?
+export function auxSommets(J, C) {
+  return C.map((c, i) => [c, C[i + 1]]).filter(([c, b]) => c.type === 'sommet' && b && c.d >= J[0].d).map(([c, b]) => {
+    const k = J.findIndex(j => j.d === c.d), suite = J.slice(k, J.findIndex(j => j.d === b.d) + 1);
+    const premier = f => { const j = suite.find(f); return j ? {d: j.d, jours: jours(c.d, j.d), perdu: arr((j.p / c.v - 1) * 100, 0)} : null; };
+    return {sommet: c.d, prix: Math.round(c.v), score: J[k].total, verdict: J[k].verdict, mvrv: arr(J[k].mvrv, 2), finHaussier: premier(j => j.verdict < 1), baissier: premier(j => j.verdict === -1), chuteFinale: arr((b.v / c.v - 1) * 100, 0), provisoire: !b.confirme};
+  });
+}
+// Acheter dès l'entrée dans la zone basse : ce qui suit. Deux entrées sont séparées d'au moins 60 jours hors zone.
+export function entreesZone(J) {
+  const r = []; let dernier = -99;
+  J.forEach((j, i) => {
+    if (!j.signes.zone) return;
+    if (i - dernier > 60) { const a = n => J[i + n] ? arr((J[i + n].p / j.p - 1) * 100, 0) : null; r.push({d: j.d, prix: arr(j.p, j.p < 100 ? 2 : 0), pire: arr((Math.min(...J.slice(i, i + 366).map(x => x.p)) / j.p - 1) * 100, 0), a180: a(180), a365: a(365)}); }
+    dernier = i;
+  });
+  return r;
+}
+// La médiane après la zone basse est-elle due au hasard ? Toutes les façons de décaler la zone dans le temps.
+export function hasardZone(J, h = 180) {
+  const z = J.map(j => j.signes.zone === true), n = J.length, ret = J.slice(0, n - h).map((j, i) => J[i + h].p / j.p - 1), m = o => mediane(ret.filter((_, i) => z[(i + o) % n]));
+  const vrai = m(0); if (vrai === null) return null; let mieux = 0, t = 0;
+  for (let o = 30; o < n - 30; o += 3) { const x = m(o); if (x !== null) { t++; if (x >= vrai) mieux++; } }
+  return arr(mieux / t * 100, 1);
 }
 
 function groupe(J, h, f) {
@@ -48,7 +74,7 @@ export function alertes(J, n) {
   const r = []; let dernier = -99;
   J.forEach((j, i) => {
     if (j.n < n) return;
-    if (i - dernier > 30) { const f = J.slice(i, i + 181); r.push({d: j.d, prix: Math.round(j.p), a180: f.length === 181 ? arr((f[180].p / j.p - 1) * 100, 0) : null, pire: arr((Math.min(...f.map(x => x.p)) / j.p - 1) * 100, 0)}); }
+    if (i - dernier > 30) { const f = J.slice(i, i + 181); r.push({d: j.d, prix: Math.round(j.p), actuel: arr((J[J.length - 1].p / j.p - 1) * 100, 0), a180: f.length === 181 ? arr((f[180].p / j.p - 1) * 100, 0) : null, pire: arr((Math.min(...f.map(x => x.p)) / j.p - 1) * 100, 0)}); }
     dernier = i;
   });
   return r;
@@ -106,11 +132,12 @@ export function test(S) {
     J, C,
     resultats: {
       debut, fin: J[J.length - 1].d, cout: COUT * 100,
-      creux: auxCreux(J, C), suites: suites(J),
+      creux: auxCreux(J, C), sommets: auxSommets(J, C), suites: suites(J),
       suites2018: suites(avant)[180], suites2022: suites(apres)[180],
       alertes: {deux: alertes(J, 2), trois: alertes(J, 3)},
       strategies: {tout: strategies(J), '2018-2021': strategies(avant), '2022-2026': strategies(apres)},
-      hasard: {saufBaissier: hasard(J, 'saufBaissier'), siHaussier: hasard(J, 'siHaussier'), moyenne: hasard(J, 'moyenne')},
+      hasard: {saufBaissier: hasard(J, 'saufBaissier'), siHaussier: hasard(J, 'siHaussier'), moyenne: hasard(J, 'moyenne'), zone: hasardZone(J)},
+      entreesZone: entreesZone(long),
       sensibilite: sensibilite(S, debut, J), repartition: {tout: repartition(J), '2018-2021': repartition(avant), '2022-2026': repartition(apres)}, repartitionThemes: {'2018-2021': repartitionThemes(avant), '2022-2026': repartitionThemes(apres)},
       // Le MVRV et le prix existent depuis 2010 : plus de cycles pour juger la zone basse.
       mvrv: C.map(c => ({type: c.type, d: c.d, prix: arr(c.v, c.v < 100 ? 2 : 0), mvrv: arr(S.mvrv.find(x => x.d === c.d)?.v ?? null, 2), provisoire: !c.confirme})),
