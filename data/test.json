@@ -1,0 +1,1138 @@
+{
+ "debut": "2018-01-01",
+ "fin": "2026-12-23",
+ "cout": 0.5,
+ "creux": [
+  {
+   "creux": "2018-12-15",
+   "prix": 3185,
+   "provisoire": false,
+   "sommet": "2017-12-16",
+   "prixSommet": 19641,
+   "chute": -84,
+   "duree": 364,
+   "score": -1,
+   "verdict": 0,
+   "mvrv": 0.69,
+   "signes": 1,
+   "zone": {
+    "d": "2018-11-20",
+    "avance": 25,
+    "restait": -26
+   },
+   "sortieBaissier": {
+    "d": "2018-12-15",
+    "jours": 0,
+    "hausse": 0,
+    "reste": 304
+   },
+   "haussier": {
+    "d": "2019-04-02",
+    "jours": 108,
+    "hausse": 54,
+    "reste": 162
+   },
+   "deux": {
+    "d": "2019-03-19",
+    "jours": 94,
+    "hausse": 25,
+    "reste": 222
+   },
+   "trois": {
+    "d": "2019-04-02",
+    "jours": 108,
+    "hausse": 54,
+    "reste": 162
+   },
+   "sommetSuivant": "2019-06-26",
+   "hausseTotale": 304
+  },
+  {
+   "creux": "2020-03-12",
+   "prix": 4959,
+   "provisoire": false,
+   "sommet": "2019-06-26",
+   "prixSommet": 12863,
+   "chute": -61,
+   "duree": 260,
+   "score": -1,
+   "verdict": 0,
+   "mvrv": 1.38,
+   "signes": 1,
+   "zone": null,
+   "sortieBaissier": {
+    "d": "2020-03-12",
+    "jours": 0,
+    "hausse": 0,
+    "reste": 1179
+   },
+   "haussier": {
+    "d": "2020-04-30",
+    "jours": 49,
+    "hausse": 74,
+    "reste": 633
+   },
+   "deux": {
+    "d": "2020-04-29",
+    "jours": 48,
+    "hausse": 77,
+    "reste": 624
+   },
+   "trois": {
+    "d": "2020-05-21",
+    "jours": 70,
+    "hausse": 83,
+    "reste": 600
+   },
+   "sommetSuivant": "2021-04-13",
+   "hausseTotale": 1179
+  },
+  {
+   "creux": "2021-07-20",
+   "prix": 29767,
+   "provisoire": false,
+   "sommet": "2021-04-13",
+   "prixSommet": 63446,
+   "chute": -53,
+   "duree": 98,
+   "score": 1,
+   "verdict": 0,
+   "mvrv": 1.6,
+   "signes": 2,
+   "zone": null,
+   "sortieBaissier": {
+    "d": "2021-07-20",
+    "jours": 0,
+    "hausse": 0,
+    "reste": 127
+   },
+   "haussier": {
+    "d": "2021-08-09",
+    "jours": 20,
+    "hausse": 55,
+    "reste": 46
+   },
+   "deux": {
+    "d": "2021-07-20",
+    "jours": 0,
+    "hausse": 0,
+    "reste": 127
+   },
+   "trois": {
+    "d": "2021-08-09",
+    "jours": 20,
+    "hausse": 55,
+    "reste": 46
+   },
+   "sommetSuivant": "2021-11-08",
+   "hausseTotale": 127
+  },
+  {
+   "creux": "2022-11-09",
+   "prix": 15758,
+   "provisoire": false,
+   "sommet": "2021-11-08",
+   "prixSommet": 67542,
+   "chute": -77,
+   "duree": 366,
+   "score": -4,
+   "verdict": -1,
+   "mvrv": 0.88,
+   "signes": 0,
+   "zone": {
+    "d": "2022-06-14",
+    "avance": 148,
+    "restait": -29
+   },
+   "sortieBaissier": {
+    "d": "2023-01-13",
+    "jours": 65,
+    "hausse": 26,
+    "reste": 528
+   },
+   "haussier": {
+    "d": "2023-11-09",
+    "jours": 365,
+    "hausse": 133,
+    "reste": 240
+   },
+   "deux": {
+    "d": "2023-02-07",
+    "jours": 90,
+    "hausse": 48,
+    "reste": 437
+   },
+   "trois": {
+    "d": "2023-05-23",
+    "jours": 195,
+    "hausse": 73,
+    "reste": 358
+   },
+   "sommetSuivant": "2025-10-06",
+   "hausseTotale": 692
+  },
+  {
+   "creux": "2026-12-05",
+   "prix": 42835,
+   "provisoire": true,
+   "sommet": "2025-10-06",
+   "prixSommet": 124824,
+   "chute": -66,
+   "duree": 425,
+   "score": -3,
+   "verdict": -1,
+   "mvrv": 0.87,
+   "signes": 0,
+   "zone": {
+    "d": "2026-12-05",
+    "avance": 0,
+    "restait": 0
+   },
+   "sortieBaissier": null,
+   "haussier": null,
+   "deux": null,
+   "trois": null,
+   "sommetSuivant": null,
+   "hausseTotale": null
+  }
+ ],
+ "suites": {
+  "90": {
+   "tous": {
+    "jours": 3189,
+    "episodes": 1,
+    "mediane": 2,
+    "gagnants": 53
+   },
+   "baissier": {
+    "jours": 492,
+    "episodes": 32,
+    "mediane": 4,
+    "gagnants": 52
+   },
+   "mitige": {
+    "jours": 1295,
+    "episodes": 71,
+    "mediane": 6,
+    "gagnants": 58
+   },
+   "haussier": {
+    "jours": 1402,
+    "episodes": 40,
+    "mediane": -1,
+    "gagnants": 49
+   },
+   "zone": {
+    "jours": 319,
+    "episodes": 8,
+    "mediane": 25,
+    "gagnants": 70
+   },
+   "horsZone": {
+    "jours": 2870,
+    "episodes": 9,
+    "mediane": 1,
+    "gagnants": 51
+   }
+  },
+  "180": {
+   "tous": {
+    "jours": 3099,
+    "episodes": 1,
+    "mediane": 11,
+    "gagnants": 56
+   },
+   "baissier": {
+    "jours": 469,
+    "episodes": 28,
+    "mediane": 18,
+    "gagnants": 59
+   },
+   "mitige": {
+    "jours": 1265,
+    "episodes": 66,
+    "mediane": 16,
+    "gagnants": 57
+   },
+   "haussier": {
+    "jours": 1365,
+    "episodes": 39,
+    "mediane": 7,
+    "gagnants": 54
+   },
+   "zone": {
+    "jours": 319,
+    "episodes": 8,
+    "mediane": 72,
+    "gagnants": 89
+   },
+   "horsZone": {
+    "jours": 2780,
+    "episodes": 9,
+    "mediane": 5,
+    "gagnants": 53
+   }
+  }
+ },
+ "suites2018": {
+  "tous": {
+   "jours": 1281,
+   "episodes": 1,
+   "mediane": 14,
+   "gagnants": 57
+  },
+  "baissier": {
+   "jours": 62,
+   "episodes": 4,
+   "mediane": 154,
+   "gagnants": 55
+  },
+  "mitige": {
+   "jours": 540,
+   "episodes": 20,
+   "mediane": 21,
+   "gagnants": 54
+  },
+  "haussier": {
+   "jours": 679,
+   "episodes": 16,
+   "mediane": 12,
+   "gagnants": 59
+  },
+  "zone": {
+   "jours": 140,
+   "episodes": 3,
+   "mediane": 165,
+   "gagnants": 100
+  },
+  "horsZone": {
+   "jours": 1141,
+   "episodes": 4,
+   "mediane": 2,
+   "gagnants": 51
+  }
+ },
+ "suites2022": {
+  "tous": {
+   "jours": 1638,
+   "episodes": 1,
+   "mediane": 15,
+   "gagnants": 61
+  },
+  "baissier": {
+   "jours": 407,
+   "episodes": 24,
+   "mediane": 17,
+   "gagnants": 60
+  },
+  "mitige": {
+   "jours": 665,
+   "episodes": 40,
+   "mediane": 17,
+   "gagnants": 62
+  },
+  "haussier": {
+   "jours": 566,
+   "episodes": 16,
+   "mediane": 13,
+   "gagnants": 60
+  },
+  "zone": {
+   "jours": 179,
+   "episodes": 5,
+   "mediane": 45,
+   "gagnants": 80
+  },
+  "horsZone": {
+   "jours": 1459,
+   "episodes": 6,
+   "mediane": 11,
+   "gagnants": 58
+  }
+ },
+ "alertes": {
+  "deux": [
+   {
+    "d": "2018-01-01",
+    "prix": 13465,
+    "a180": -53,
+    "pire": -56
+   },
+   {
+    "d": "2018-09-07",
+    "prix": 6409,
+    "a180": -40,
+    "pire": -50
+   },
+   {
+    "d": "2019-03-19",
+    "prix": 3996,
+    "a180": 158,
+    "pire": -2
+   },
+   {
+    "d": "2020-04-29",
+    "prix": 8762,
+    "a180": 49,
+    "pire": -2
+   },
+   {
+    "d": "2023-02-07",
+    "prix": 23266,
+    "a180": 25,
+    "pire": -13
+   },
+   {
+    "d": "2023-04-12",
+    "prix": 29913,
+    "a180": -8,
+    "pire": -16
+   },
+   {
+    "d": "2023-05-18",
+    "prix": 26843,
+    "a180": 33,
+    "pire": -7
+   },
+   {
+    "d": "2023-10-21",
+    "prix": 29923,
+    "a180": 112,
+    "pire": 0
+   },
+   {
+    "d": "2025-04-22",
+    "prix": 93496,
+    "a180": 16,
+    "pire": 0
+   },
+   {
+    "d": "2025-12-20",
+    "prix": 88292,
+    "a180": -29,
+    "pire": -31
+   },
+   {
+    "d": "2026-03-05",
+    "prix": 70987,
+    "a180": 9,
+    "pire": -18
+   },
+   {
+    "d": "2026-04-10",
+    "prix": 72945,
+    "a180": 14,
+    "pire": -20
+   },
+   {
+    "d": "2026-08-23",
+    "prix": 77593,
+    "a180": null,
+    "pire": -45
+   }
+  ],
+  "trois": [
+   {
+    "d": "2018-01-12",
+    "prix": 13789,
+    "a180": -54,
+    "pire": -58
+   },
+   {
+    "d": "2019-04-02",
+    "prix": 4904,
+    "a180": 64,
+    "pire": 0
+   },
+   {
+    "d": "2019-10-26",
+    "prix": 9250,
+    "a180": -19,
+    "pire": -46
+   },
+   {
+    "d": "2020-01-28",
+    "prix": 9297,
+    "a180": 7,
+    "pire": -47
+   },
+   {
+    "d": "2020-05-21",
+    "prix": 9069,
+    "a180": 95,
+    "pire": -3
+   },
+   {
+    "d": "2020-10-10",
+    "prix": 11303,
+    "a180": 413,
+    "pire": 0
+   },
+   {
+    "d": "2021-08-09",
+    "prix": 46266,
+    "a180": -10,
+    "pire": -24
+   },
+   {
+    "d": "2023-05-23",
+    "prix": 27227,
+    "a180": 38,
+    "pire": -8
+   },
+   {
+    "d": "2023-11-09",
+    "prix": 36675,
+    "a180": 70,
+    "pire": -3
+   },
+   {
+    "d": "2024-05-16",
+    "prix": 65269,
+    "a180": 35,
+    "pire": -18
+   },
+   {
+    "d": "2024-08-24",
+    "prix": 64023,
+    "a180": 54,
+    "pire": -16
+   },
+   {
+    "d": "2025-02-06",
+    "prix": 96541,
+    "a180": 18,
+    "pire": -21
+   },
+   {
+    "d": "2025-05-17",
+    "prix": 103190,
+    "a180": -3,
+    "pire": -3
+   }
+  ]
+ },
+ "strategies": {
+  "tout": {
+   "garder": {
+    "multiple": 3.17,
+    "chute": -81,
+    "ordres": 1,
+    "investi": 100
+   },
+   "moyenne": {
+    "multiple": 3.74,
+    "chute": -60,
+    "ordres": 68,
+    "investi": 53
+   },
+   "saufBaissier": {
+    "multiple": 4.35,
+    "chute": -80,
+    "ordres": 66,
+    "investi": 84
+   },
+   "siHaussier": {
+    "multiple": 3.3,
+    "chute": -60,
+    "ordres": 82,
+    "investi": 44
+   }
+  },
+  "2018-2021": {
+   "garder": {
+    "multiple": 3.13,
+    "chute": -81,
+    "ordres": 1,
+    "investi": 100
+   },
+   "moyenne": {
+    "multiple": 2.02,
+    "chute": -60,
+    "ordres": 32,
+    "investi": 55
+   },
+   "saufBaissier": {
+    "multiple": 2.86,
+    "chute": -80,
+    "ordres": 9,
+    "investi": 96
+   },
+   "siHaussier": {
+    "multiple": 2.07,
+    "chute": -60,
+    "ordres": 46,
+    "investi": 55
+   }
+  },
+  "2022-2026": {
+   "garder": {
+    "multiple": 0.99,
+    "chute": -67,
+    "ordres": 1,
+    "investi": 100
+   },
+   "moyenne": {
+    "multiple": 1.85,
+    "chute": -38,
+    "ordres": 36,
+    "investi": 52
+   },
+   "saufBaissier": {
+    "multiple": 1.48,
+    "chute": -54,
+    "ordres": 58,
+    "investi": 74
+   },
+   "siHaussier": {
+    "multiple": 1.6,
+    "chute": -34,
+    "ordres": 36,
+    "investi": 35
+   }
+  }
+ },
+ "hasard": {
+  "saufBaissier": 18,
+  "siHaussier": 19,
+  "moyenne": 14
+ },
+ "sensibilite": [
+  {
+   "nom": "verdict à partir de 1",
+   "saufBaissier": {
+    "multiple": 5.39,
+    "chute": -77,
+    "ordres": 96,
+    "investi": 68
+   },
+   "siHaussier": {
+    "multiple": 5.66,
+    "chute": -60,
+    "ordres": 100,
+    "investi": 56
+   }
+  },
+  {
+   "nom": "verdict à partir de 3",
+   "saufBaissier": {
+    "multiple": 7.56,
+    "chute": -81,
+    "ordres": 8,
+    "investi": 90
+   },
+   "siHaussier": {
+    "multiple": 1.86,
+    "chute": -63,
+    "ordres": 102,
+    "investi": 30
+   }
+  },
+  {
+   "nom": "moyenne sur 150 jours",
+   "saufBaissier": {
+    "multiple": 4.02,
+    "chute": -81,
+    "ordres": 66,
+    "investi": 84
+   },
+   "siHaussier": {
+    "multiple": 5.81,
+    "chute": -57,
+    "ordres": 78,
+    "investi": 42
+   }
+  },
+  {
+   "nom": "moyenne sur 250 jours",
+   "saufBaissier": {
+    "multiple": 4.8,
+    "chute": -78,
+    "ordres": 52,
+    "investi": 86
+   },
+   "siHaussier": {
+    "multiple": 2.62,
+    "chute": -69,
+    "ordres": 80,
+    "investi": 47
+   }
+  },
+  {
+   "nom": "stablecoins à 0,5 %",
+   "saufBaissier": {
+    "multiple": 4.27,
+    "chute": -80,
+    "ordres": 72,
+    "investi": 84
+   },
+   "siHaussier": {
+    "multiple": 3.26,
+    "chute": -60,
+    "ordres": 82,
+    "investi": 44
+   }
+  },
+  {
+   "nom": "stablecoins à 2 %",
+   "saufBaissier": {
+    "multiple": 4.59,
+    "chute": -80,
+    "ordres": 60,
+    "investi": 85
+   },
+   "siHaussier": {
+    "multiple": 2.48,
+    "chute": -65,
+    "ordres": 92,
+    "investi": 44
+   }
+  },
+  {
+   "nom": "Bourse plus sensible",
+   "saufBaissier": {
+    "multiple": 3.79,
+    "chute": -82,
+    "ordres": 68,
+    "investi": 81
+   },
+   "siHaussier": {
+    "multiple": 3.18,
+    "chute": -60,
+    "ordres": 90,
+    "investi": 40
+   }
+  },
+  {
+   "nom": "Bourse moins sensible",
+   "saufBaissier": {
+    "multiple": 5.56,
+    "chute": -78,
+    "ordres": 40,
+    "investi": 87
+   },
+   "siHaussier": {
+    "multiple": 3.6,
+    "chute": -60,
+    "ordres": 82,
+    "investi": 45
+   }
+  },
+  {
+   "nom": "économie à 1",
+   "saufBaissier": {
+    "multiple": 3.25,
+    "chute": -84,
+    "ordres": 70,
+    "investi": 78
+   },
+   "siHaussier": {
+    "multiple": 3.82,
+    "chute": -60,
+    "ordres": 86,
+    "investi": 45
+   }
+  },
+  {
+   "nom": "économie à 3",
+   "saufBaissier": {
+    "multiple": 7.37,
+    "chute": -81,
+    "ordres": 50,
+    "investi": 86
+   },
+   "siHaussier": {
+    "multiple": 2.95,
+    "chute": -60,
+    "ordres": 94,
+    "investi": 44
+   }
+  },
+  {
+   "nom": "sans la famille « Prix du bitcoin »",
+   "saufBaissier": {
+    "multiple": 5.06,
+    "chute": -81,
+    "ordres": 24,
+    "investi": 87
+   },
+   "siHaussier": {
+    "multiple": 4.5,
+    "chute": -52,
+    "ordres": 108,
+    "investi": 40
+   }
+  },
+  {
+   "nom": "sans la famille « Économie américaine »",
+   "saufBaissier": {
+    "multiple": 7.13,
+    "chute": -81,
+    "ordres": 50,
+    "investi": 87
+   },
+   "siHaussier": {
+    "multiple": 2.33,
+    "chute": -61,
+    "ordres": 92,
+    "investi": 44
+   }
+  },
+  {
+   "nom": "sans la famille « Bourse tech »",
+   "saufBaissier": {
+    "multiple": 7.42,
+    "chute": -84,
+    "ordres": 38,
+    "investi": 80
+   },
+   "siHaussier": {
+    "multiple": 3.37,
+    "chute": -56,
+    "ordres": 64,
+    "investi": 35
+   }
+  },
+  {
+   "nom": "sans la famille « Argent qui entre »",
+   "saufBaissier": {
+    "multiple": 6.03,
+    "chute": -76,
+    "ordres": 48,
+    "investi": 82
+   },
+   "siHaussier": {
+    "multiple": 1.16,
+    "chute": -70,
+    "ordres": 106,
+    "investi": 32
+   }
+  }
+ ],
+ "repartition": {
+  "tout": {
+   "prix": {
+    "bear": 47,
+    "neutre": 0,
+    "bull": 53
+   },
+   "economie": {
+    "bear": 27,
+    "neutre": 66,
+    "bull": 6
+   },
+   "tech": {
+    "bear": 23,
+    "neutre": 17,
+    "bull": 60
+   },
+   "argent": {
+    "bear": 19,
+    "neutre": 18,
+    "bull": 63
+   }
+  },
+  "2018-2021": {
+   "prix": {
+    "bear": 45,
+    "neutre": 0,
+    "bull": 55
+   },
+   "economie": {
+    "bear": 10,
+    "neutre": 82,
+    "bull": 8
+   },
+   "tech": {
+    "bear": 11,
+    "neutre": 20,
+    "bull": 69
+   },
+   "argent": {
+    "bear": 5,
+    "neutre": 14,
+    "bull": 81
+   }
+  },
+  "2022-2026": {
+   "prix": {
+    "bear": 48,
+    "neutre": 0,
+    "bull": 52
+   },
+   "economie": {
+    "bear": 41,
+    "neutre": 54,
+    "bull": 5
+   },
+   "tech": {
+    "bear": 32,
+    "neutre": 15,
+    "bull": 53
+   },
+   "argent": {
+    "bear": 30,
+    "neutre": 21,
+    "bull": 49
+   }
+  }
+ },
+ "repartitionThemes": {
+  "2018-2021": {
+   "prix": {
+    "bear": 45,
+    "neutre": 0,
+    "bull": 55
+   },
+   "inflation": {
+    "bear": 37,
+    "neutre": 30,
+    "bull": 33
+   },
+   "emploi": {
+    "bear": 27,
+    "neutre": 56,
+    "bull": 17
+   },
+   "fed": {
+    "bear": 37,
+    "neutre": 35,
+    "bull": 28
+   },
+   "taux": {
+    "bear": 0,
+    "neutre": 95,
+    "bull": 5
+   },
+   "tech": {
+    "bear": 11,
+    "neutre": 20,
+    "bull": 69
+   },
+   "etf": {
+    "bear": null,
+    "neutre": null,
+    "bull": null
+   },
+   "adoption": {
+    "bear": 5,
+    "neutre": 14,
+    "bull": 81
+   }
+  },
+  "2022-2026": {
+   "prix": {
+    "bear": 48,
+    "neutre": 0,
+    "bull": 52
+   },
+   "inflation": {
+    "bear": 73,
+    "neutre": 25,
+    "bull": 2
+   },
+   "emploi": {
+    "bear": 15,
+    "neutre": 60,
+    "bull": 25
+   },
+   "fed": {
+    "bear": 43,
+    "neutre": 27,
+    "bull": 30
+   },
+   "taux": {
+    "bear": 17,
+    "neutre": 81,
+    "bull": 2
+   },
+   "tech": {
+    "bear": 32,
+    "neutre": 15,
+    "bull": 53
+   },
+   "etf": {
+    "bear": 27,
+    "neutre": 14,
+    "bull": 59
+   },
+   "adoption": {
+    "bear": 26,
+    "neutre": 26,
+    "bull": 47
+   }
+  }
+ },
+ "mvrv": [
+  {
+   "type": "sommet",
+   "d": "2010-11-06",
+   "prix": 0.4,
+   "mvrv": 8.19,
+   "provisoire": false
+  },
+  {
+   "type": "creux",
+   "d": "2010-12-09",
+   "prix": 0.2,
+   "mvrv": 2.71,
+   "provisoire": false
+  },
+  {
+   "type": "sommet",
+   "d": "2011-06-08",
+   "prix": 29.03,
+   "mvrv": 7.39,
+   "provisoire": false
+  },
+  {
+   "type": "creux",
+   "d": "2011-11-18",
+   "prix": 2.11,
+   "mvrv": 0.42,
+   "provisoire": false
+  },
+  {
+   "type": "sommet",
+   "d": "2013-04-09",
+   "prix": 231,
+   "mvrv": 5.64,
+   "provisoire": false
+  },
+  {
+   "type": "creux",
+   "d": "2013-04-16",
+   "prix": 68.28,
+   "mvrv": 1.81,
+   "provisoire": false
+  },
+  {
+   "type": "sommet",
+   "d": "2013-04-24",
+   "prix": 154,
+   "mvrv": 3.51,
+   "provisoire": false
+  },
+  {
+   "type": "creux",
+   "d": "2013-07-06",
+   "prix": 66.34,
+   "mvrv": 1.35,
+   "provisoire": false
+  },
+  {
+   "type": "sommet",
+   "d": "2013-12-04",
+   "prix": 1135,
+   "mvrv": 4.72,
+   "provisoire": false
+  },
+  {
+   "type": "creux",
+   "d": "2015-01-14",
+   "prix": 176,
+   "mvrv": 0.56,
+   "provisoire": false
+  },
+  {
+   "type": "sommet",
+   "d": "2017-12-16",
+   "prix": 19641,
+   "mvrv": 4.43,
+   "provisoire": false
+  },
+  {
+   "type": "creux",
+   "d": "2018-12-15",
+   "prix": 3185,
+   "mvrv": 0.69,
+   "provisoire": false
+  },
+  {
+   "type": "sommet",
+   "d": "2019-06-26",
+   "prix": 12863,
+   "mvrv": 2.57,
+   "provisoire": false
+  },
+  {
+   "type": "creux",
+   "d": "2020-03-12",
+   "prix": 4959,
+   "mvrv": 0.88,
+   "provisoire": false
+  },
+  {
+   "type": "sommet",
+   "d": "2021-04-13",
+   "prix": 63446,
+   "mvrv": 3.43,
+   "provisoire": false
+  },
+  {
+   "type": "creux",
+   "d": "2021-07-20",
+   "prix": 29767,
+   "mvrv": 1.54,
+   "provisoire": false
+  },
+  {
+   "type": "sommet",
+   "d": "2021-11-08",
+   "prix": 67542,
+   "mvrv": 2.85,
+   "provisoire": false
+  },
+  {
+   "type": "creux",
+   "d": "2022-11-09",
+   "prix": 15758,
+   "mvrv": 0.75,
+   "provisoire": false
+  },
+  {
+   "type": "sommet",
+   "d": "2025-10-06",
+   "prix": 124824,
+   "mvrv": 2.29,
+   "provisoire": false
+  },
+  {
+   "type": "creux",
+   "d": "2026-12-05",
+   "prix": 42835,
+   "mvrv": 0.83,
+   "provisoire": true
+  }
+ ],
+ "zoneLongue": {
+  "180": {
+   "zone": {
+    "jours": 775,
+    "episodes": 27,
+    "mediane": 60,
+    "gagnants": 83
+   },
+   "horsZone": {
+    "jours": 4912,
+    "episodes": 28,
+    "mediane": 27,
+    "gagnants": 62
+   }
+  },
+  "365": {
+   "zone": {
+    "jours": 775,
+    "episodes": 27,
+    "mediane": 123,
+    "gagnants": 99
+   },
+   "horsZone": {
+    "jours": 4727,
+    "episodes": 28,
+    "mediane": 76,
+    "gagnants": 66
+   }
+  }
+ }
+}
