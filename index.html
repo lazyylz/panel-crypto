@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crypto : bear ou bull ?</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--color-fg:light-dark(#1a1a19,#efeee9);--color-fg-muted:light-dark(#5f5e58,#aaa89f);--color-bg:light-dark(#fff,#171715);--color-panel:light-dark(#fff,#22221f);--color-border-line:light-dark(#d9d7cf,#45443e);--color-ok:light-dark(#24702a,#74c47a);--color-bad:light-dark(#b3261e,#f58a80)}
+body{margin:0;background:var(--color-bg);padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.pb .mode{font-size:13px;color:var(--color-fg-muted);margin:0 0 6px}.pb .carte.hors{opacity:.65}
+
+.pb{max-width:1160px;margin:0 auto;color:var(--color-fg);font-family:system-ui,sans-serif;font-size:16px;line-height:1.5}
+.pb *{box-sizing:border-box;min-width:0}
+.pb [hidden]{display:none!important}
+.pb h1{font-size:18px;font-weight:600;margin:0}
+.pb .maj{color:var(--color-fg-muted);font-size:14px;margin:2px 0 18px}
+.pb .verdict{font-size:clamp(38px,8vw,64px);line-height:1.05;font-weight:700;margin:0 0 10px;letter-spacing:-.02em}
+.pb .bear{--c:var(--color-bad)}.pb .bull{--c:var(--color-ok)}.pb .neutre{--c:var(--color-fg-muted)}
+.pb .verdict.bear,.pb .verdict.bull{color:var(--c)}
+.pb .barre{display:flex;gap:4px;margin:16px 0 8px}
+.pb .barre a{flex:1;height:26px;border-radius:4px;background:var(--c);display:block}
+.pb .barre a:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.pb .compte{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;font-weight:600}
+.pb .compte span{color:var(--c)}
+.pb .note{max-width:68ch;margin:16px 0 0}
+.pb h2{font-size:22px;line-height:1.2;margin:40px 0 4px}
+.pb .sous{color:var(--color-fg-muted);margin:0 0 14px;max-width:68ch}
+.pb .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.pb .carte{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:12px;padding:16px;display:flex;flex-direction:column;scroll-margin-top:16px}
+.pb .haut{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pb .haut h3{font-size:16px;font-weight:600;margin:0;line-height:1.3}
+.pb .badge{flex:none;border:1.5px solid var(--c);color:var(--c);border-radius:99px;padding:1px 10px;font-size:14px;font-weight:700;white-space:nowrap}
+.pb .val{font-size:32px;font-weight:700;line-height:1.1;margin:12px 0 2px;font-variant-numeric:tabular-nums}
+.pb .lib{color:var(--color-fg-muted);font-size:14px;margin:0 0 10px;line-height:1.4}
+.pb .carte p.pq{margin:0 0 10px;font-size:15px}
+.pb details{border-top:1px solid var(--color-border-line);margin-top:auto;font-size:14px}
+.pb summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.pb summary::after{content:"+";margin-left:auto;font-size:18px}.pb details[open] summary::after{content:"−"}
+.pb details p{margin:0 0 10px}
+.pb .src{font-size:13px;color:var(--color-fg-muted);border-top:1px solid var(--color-border-line);padding-top:10px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.pb .src a{color:var(--color-fg);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.pb .graphe{position:relative;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:12px;padding:16px 12px;min-height:290px}
+.pb .graphe svg{display:block;width:100%}
+.pb .graphe text{fill:var(--color-fg-muted);font-size:13px;font-family:inherit}
+.pb .bulle{position:absolute;pointer-events:none;background:var(--cds-surface-popover,var(--color-bg));border:1px solid var(--color-border-line);border-radius:8px;padding:6px 10px;font-size:14px;white-space:nowrap}
+.pb .limites li{margin-bottom:8px;max-width:72ch}.pb .limites{padding-left:20px}
+</style></head><body><main class="pb">
+<h1>Marché crypto : bear ou bull ?</h1>
+<p class="maj"><span id="maj">Chargement des données…</span><br><span id="btc"></span></p>
+<p class="verdict" id="verdict">&nbsp;</p><div class="barre" id="barre"></div><p class="compte" id="compte"></p>
+<p class="note" id="hors"></p>
+<p class="note">Ce panel décrit le contexte. Il ne dit pas quand acheter ou vendre : le prix peut déjà refléter ces nouvelles.</p>
+<h2>Économie et marchés</h2><p class="sous">Inflation, Fed et taux réagissent souvent aux mêmes causes : ne les compte pas comme trois preuves indépendantes.</p><div class="grille" id="macro"></div>
+<h2>Argent et usage dans la crypto</h2><p class="sous">Qui achète, combien de cash est disponible, et combien de nouveaux jetons arrivent.</p><div class="grille" id="flux"></div>
+<h2>Sécurité et règles</h2><p class="sous">Ce qui joue sur la confiance, plus lentement que le reste.</p><div class="grille" id="cadre"></div>
+<h2>Flux quotidiens des ETF bitcoin</h2><p class="sous">Entrées et sorties nettes par séance, en millions de dollars, mises à jour à la main. Touche une barre pour lire sa valeur. <b id="cumul"></b></p><div class="graphe" id="etf"></div>
+<h2>Comment le verdict est calculé</h2><ul class="limites">
+<li>Chaque thème reçoit bear, neutre ou bull selon une règle écrite à l'avance, visible sous « Règle » dans sa carte.</li>
+<li>Il faut au moins 3 thèmes d'écart entre bear et bull pour pencher d'un côté, sinon c'est « Mitigé ». Une donnée périmée ne compte plus.</li>
+<li>« Automatique » veut dire relevé toutes les 3 heures environ. La donnée elle-même peut être mensuelle, comme l'inflation : sa date est sur la carte.</li>
+<li>« À la main » veut dire sans source publique gratuite fiable : ETF, déblocages de jetons, réglementation.</li>
+<li>Tous les thèmes comptent pareil. C'est simple, pas forcément juste. Les seuils sont des choix de départ, non testés sur le passé.</li></ul>
+</main><script>
+{
+const $=i=>document.getElementById(i),NOM={bear:'▼ Bear',neutre:'■ Neutre',bull:'▲ Bull'},ORDRE={bear:0,neutre:1,bull:2},cls=b=>NOM[b]?b:'neutre';
+const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const jour=(s,an)=>{const [a,m,j]=s.slice(0,10).split('-').map(Number);return j+' '+MOIS[m-1]+(an?' '+a:'')};
+const nb=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('fr-FR',{maximumFractionDigits:1});
+const quand=t=>new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const auj=()=>new Date().toISOString().slice(0,10),perime=r=>r.expire<auj();
+let D=null;
+function carte(r){const hors=perime(r),c=el('article','carte '+cls(r.biais)+(hors?' hors':''));c.id='carte-'+r.id;
+ const h=el('div','haut');h.append(el('h3','',r.theme),el('span','badge',hors?'Périmé':NOM[cls(r.biais)]));
+ const d=el('details'),p1=el('p'),p2=el('p');p1.append(el('b','','Règle : '),r.regle);p2.append(el('b','','À surveiller : '),r.bascule);d.append(el('summary','','Règle et ce qui changerait'),p1,p2);
+ const s=el('div','src');for(const [n,u] of [[r.source1,r.url1],[r.source2,r.url2]])if(n&&/^https:\/\//.test(u)){const a=el('a','',n);a.href=u;a.target='_blank';a.rel='noopener';s.append(a)}
+ c.append(h,el('div','val',r.valeur),el('p','lib',r.libelle),el('p','pq',r.pourquoi),el('p','mode',r.mode==='auto'?`Automatique, vérifié le ${quand(r.verifie)}. Donnée ${/^(inflation|emploi)$/.test(r.id)?'mensuelle, '+new Date(r.date).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'}):'du '+jour(r.date,1)}.`:`À la main. Donnée du ${jour(r.date,1)}.`),d,s);return c}
+function dessine(){const T=D.themes,A=T.filter(r=>!perime(r)),n=b=>A.filter(r=>cls(r.biais)===b).length,e=n('bear')-n('bull'),v=e>=3?'bear':e<=-3?'bull':'neutre';
+ $('maj').textContent='Dernier passage : '+quand(D.genere)+(Date.now()-Date.parse(D.genere)>864e5?'. Attention, la mise à jour automatique est en retard.':'');
+ $('verdict').className='verdict '+v;$('verdict').textContent=A.length<6?'Données insuffisantes':{bear:'Plutôt baissier',bull:'Plutôt haussier',neutre:'Mitigé'}[v];
+ $('barre').replaceChildren(...[...A].sort((a,b)=>ORDRE[cls(a.biais)]-ORDRE[cls(b.biais)]).map(r=>{const a=el('a',cls(r.biais));a.href='#carte-'+r.id;a.setAttribute('aria-label',r.theme+' : '+cls(r.biais));return a}));
+ $('compte').replaceChildren(...['bear','neutre','bull'].map(b=>{const p=el('span','',NOM[b]+' : '+n(b));p.className=b;return p}));
+ const x=T.filter(perime);$('hors').hidden=!x.length;$('hors').textContent='Non compté car trop ancien : '+x.map(r=>r.theme).join(', ')+'.';
+ for(const b of ['macro','flux','cadre']){const o=new Set([...$(b).querySelectorAll('details[open]')].map(k=>k.parentNode.id));$(b).replaceChildren(...T.filter(r=>r.bloc===b).map(carte));$(b).querySelectorAll('details').forEach(k=>k.open=o.has(k.parentNode.id))}
+ etf()}
+function etf(){const R=D.etf.map(r=>({d:r.date,v:r.flux_musd})),g=$('etf');$('cumul').textContent=`Du ${jour(R[0].d)} au ${jour(R[R.length-1].d,1)} : ${nb(R.reduce((s,r)=>s+r.v,0))} M$.`;
+ const W=Math.max(260,g.clientWidth-26),H=260,L=48,NS='http://www.w3.org/2000/svg',lo=Math.floor(Math.min(0,...R.map(r=>r.v))/200)*200,hi=Math.ceil(Math.max(0,...R.map(r=>r.v))/200)*200||200,y=v=>8+(hi-v)/(hi-lo)*(H-32),w=(W-L)/R.length;
+ const s=document.createElementNS(NS,'svg'),add=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;s.append(e);return e};
+ for(const [k,v] of [['width',W],['height',H],['role','img'],['aria-label','Flux nets quotidiens des ETF bitcoin américains']])s.setAttribute(k,v);
+ const pas=(hi-lo)>1600?400:200;for(let t=lo;t<=hi;t+=pas){add('line',{x1:L,x2:W,y1:y(t),y2:y(t),stroke:t?'var(--color-border-line)':'var(--color-fg-muted)'});add('text',{x:L-6,y:y(t)+4,'text-anchor':'end'},t?nb(t):'0')}
+ const k=Math.ceil(R.length/Math.max(2,Math.floor((W-L)/70)));
+ const bars=R.map((r,i)=>{if(i%k===0)add('text',{x:Math.max(L+20,Math.min(W-22,L+w*(i+.5))),y:H-4,'text-anchor':'middle'},jour(r.d));return add('rect',{x:L+w*(i+.12),width:w*.76,y:y(Math.max(0,r.v)),height:Math.max(1,Math.abs(y(r.v)-y(0))),rx:2,fill:r.v<0?'var(--color-bad)':'var(--color-ok)'})});
+ const b=el('div','bulle');b.hidden=true;g.replaceChildren(s,b);
+ const m=e=>{const i=Math.max(0,Math.min(R.length-1,Math.floor((e.clientX-s.getBoundingClientRect().left-L)/w)));b.textContent=jour(R[i].d)+' : '+nb(R[i].v)+' M$';b.hidden=false;b.style.top='10px';b.style.left=Math.max(4,Math.min(L+w*i-40,g.clientWidth-b.offsetWidth-6))+'px';bars.forEach((q,j)=>q.style.opacity=j===i?1:.45)};
+ s.onpointermove=s.onpointerdown=m;s.onpointerleave=()=>{b.hidden=true;bars.forEach(q=>q.style.opacity=1)}}
+async function charge(){try{const r=await fetch('data/live.json?t='+Date.now());if(!r.ok)throw 0;D=await r.json();dessine()}catch{if(!D)$('maj').textContent='Les données n’ont pas pu être chargées. Recharge la page.'}}
+async function btc(){try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur&include_24hr_change=true');if(!r.ok)throw 0;const b=(await r.json()).bitcoin;$('btc').textContent=`Bitcoin en direct : ${Math.round(b.eur).toLocaleString('fr-FR')} € (${nb(b.eur_24h_change)} % en 24 h, CoinGecko, ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})})`}catch{$('btc').textContent=$('btc').textContent||'Prix du bitcoin indisponible pour le moment.'}}
+charge();btc();setInterval(charge,600000);setInterval(btc,120000);let l=innerWidth;addEventListener('resize',()=>{if(D&&innerWidth!==l){l=innerWidth;etf()}});
+}
+</script></body></html>

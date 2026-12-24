@@ -1,0 +1,39 @@
+name: Mettre à jour le panel
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: panel
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test
+      - run: node scripts/update.mjs
+      - name: Garder l'historique (un enregistrement par jour au plus)
+        run: |
+          if [ "$(git log -1 --format='%cs %cn' -- data/live.json)" != "$(date -u +%F) github-actions[bot]" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/live.json
+            git commit -m "Données du $(date -u +%F)" && git push
+          fi
+      - run: mkdir _site && cp -r index.html data _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: pages
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,255 @@
+{
+ "genere": "2026-12-24T15:20:00Z",
+ "themes": [
+  {
+   "id": "inflation",
+   "bloc": "macro",
+   "theme": "Inflation américaine",
+   "biais": "bear",
+   "valeur": "2,9 %",
+   "libelle": "inflation sous-jacente (hors énergie et alimentation) sur 1 an, novembre",
+   "pourquoi": "Elle était à 2,6 % en septembre. L'inflation totale reste à 3,7 %. Plus elle résiste, moins la Fed peut baisser ses taux.",
+   "regle": "Bear si l'inflation sous-jacente sur 1 an dépasse 3 % ou a pris au moins 0,2 point en 3 mois. Bull si elle est sous 2,5 % et recule. Sinon neutre.",
+   "bascule": "Un recul sur plusieurs mois. Prochaine publication : 13 janvier.",
+   "date": "2026-12-10",
+   "source1": "BLS (officiel)",
+   "url1": "https://www.bls.gov/news.release/cpi.htm",
+   "source2": "MasEconomics",
+   "url2": "https://maseconomics.com/us-cpi-november-2026/",
+   "mode": "manuel",
+   "expire": "2027-01-20"
+  },
+  {
+   "id": "emploi",
+   "bloc": "macro",
+   "theme": "Emploi américain",
+   "biais": "neutre",
+   "valeur": "−6 000",
+   "libelle": "emplois créés en novembre, chômage à 4,0 %",
+   "pourquoi": "Signal double : les embauches calent, ce qui peut freiner la Fed, mais le chômage reste bas (4,5 % un an plus tôt).",
+   "regle": "Bear si le chômage est au moins 0,5 point au-dessus de son plus bas sur 12 mois. Bull si 50 000 à 200 000 emplois sont créés et que le chômage ne monte pas. Sinon neutre.",
+   "bascule": "Le prochain rapport, le 8 janvier.",
+   "date": "2026-12-04",
+   "source1": "BLS (officiel)",
+   "url1": "https://www.bls.gov/news.release/empsit.nr0.htm",
+   "source2": "",
+   "url2": "",
+   "mode": "manuel",
+   "expire": "2027-01-15"
+  },
+  {
+   "id": "fed",
+   "bloc": "macro",
+   "theme": "Décisions de la Fed",
+   "biais": "bear",
+   "valeur": "4,00-4,25 %",
+   "libelle": "taux directeur, relevé de 0,25 point le 9 décembre",
+   "pourquoi": "La banque centrale américaine monte ses taux et sa prévision médiane pour fin 2027 est de 4,6 %. L'argent plus cher pèse sur les actifs risqués.",
+   "regle": "Bear si le dernier changement de taux, dans les 6 derniers mois, est une hausse. Bull si c'est une baisse. Neutre sans changement depuis 6 mois.",
+   "bascule": "Une baisse de taux, ou 6 mois sans hausse. Prochaine réunion : 26-27 janvier.",
+   "date": "2026-12-09",
+   "source1": "Advisor Perspectives",
+   "url1": "https://www.advisorperspectives.com/dshort/updates/2026/12/09/feds-interest-rate-decision-december-9-2026",
+   "source2": "Chase",
+   "url2": "https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points",
+   "mode": "manuel",
+   "expire": "2027-01-28"
+  },
+  {
+   "id": "taux",
+   "bloc": "macro",
+   "theme": "Taux et liquidité mondiale",
+   "biais": "bear",
+   "valeur": "5,02 %",
+   "libelle": "taux américain à 10 ans, 23 décembre",
+   "pourquoi": "Un placement sans crypto rapporte environ 5 %, ce qui rend le risque moins attirant. La liquidité mondiale progresse encore de 4,4 % sur un an, mais recule de 0,11 % sur la semaine.",
+   "regle": "Bear si le 10 ans dépasse 4,5 % sans avoir perdu 0,25 point en 30 jours. Bull s'il a perdu 0,25 point et que le bilan de la Fed grossit sur 3 mois. Sinon neutre.",
+   "bascule": "Un 10 ans qui repasse sous 4,5 %.",
+   "date": "2026-12-23",
+   "source1": "Babypips",
+   "url1": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-23",
+   "source2": "Liquidity Dashboard",
+   "url2": "https://liquiditydashboard.net/dashboard",
+   "mode": "manuel",
+   "expire": "2027-01-03"
+  },
+  {
+   "id": "tech",
+   "bloc": "macro",
+   "theme": "Bourse tech",
+   "biais": "neutre",
+   "valeur": "−9,3 %",
+   "libelle": "écart du Nasdaq avec son record du 6 octobre",
+   "pourquoi": "Le Nasdaq a repris 1,14 % le 23 décembre, à 25 029 points. Il remonte, mais n'a pas effacé sa chute.",
+   "regle": "Bull à moins de 5 % du plus haut sur 1 an. Bear à plus de 10 % dessous. Entre les deux, neutre.",
+   "bascule": "Au-dessus de 26 220 points : bull. Sous 24 840 : bear.",
+   "date": "2026-12-23",
+   "source1": "Motley Fool (clôture)",
+   "url1": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-anthropic-rises-on-bullish-sentiment-from-wall-street-analysts/",
+   "source2": "24/7 Wall St. (record)",
+   "url2": "https://247wallst.com/investing/2026/12/17/the-nasdaq-is-back-in-the-green-for-2026-but-tech-stocks-are-still-22-off-their-high/",
+   "mode": "manuel",
+   "expire": "2027-01-03"
+  },
+  {
+   "id": "etf",
+   "bloc": "flux",
+   "theme": "Flux des ETF bitcoin",
+   "biais": "bear",
+   "valeur": "−1,98 Md$",
+   "libelle": "sorties nettes du 1er au 23 décembre, ETF américains",
+   "pourquoi": "Ces fonds cotés détiennent du bitcoin : quand les clients sortent, les fonds en vendent. Le 23 décembre est légèrement positif (+19,8 M$), trop peu pour changer la tendance.",
+   "regle": "Bear sous −500 M$ sur le mois. Bull au-dessus de +500 M$. Entre les deux, neutre.",
+   "bascule": "Un cumul mensuel qui repasse au-dessus de −500 M$.",
+   "date": "2026-12-23",
+   "source1": "BTC-Pulse (données Farside)",
+   "url1": "https://btc-pulse.com/bitcoin/bitcoin-etf-flows-december-2026/",
+   "source2": "CoinTurk (23 déc.)",
+   "url2": "https://en.coin-turk.com/us-spot-bitcoin-etfs-post-19-8-million-inflow-after-77-million-outflow/",
+   "mode": "manuel",
+   "expire": "2026-12-31"
+  },
+  {
+   "id": "adoption",
+   "bloc": "flux",
+   "theme": "Adoption",
+   "biais": "neutre",
+   "valeur": "277 Md$",
+   "libelle": "stablecoins en circulation, −0,95 % sur 30 jours",
+   "pourquoi": "Les stablecoins (jetons calés sur le dollar) sont le cash du marché, et ce cash diminue un peu. En face, les adresses bitcoin actives montent à 661 000 par jour (+1,3 % sur la semaine).",
+   "regle": "Bull si les stablecoins gagnent plus de 1 % en 30 jours. Bear s'ils perdent plus de 1 %. Entre les deux, neutre.",
+   "bascule": "Tout près du seuil bear : 0,05 point suffit.",
+   "date": "2026-12-23",
+   "source1": "DefiLlama",
+   "url1": "https://defillama.com/stablecoins",
+   "source2": "Glassnode",
+   "url2": "https://research.glassnode.com/btc-market-pulse-week-52-2026/",
+   "mode": "manuel",
+   "expire": "2027-01-03"
+  },
+  {
+   "id": "unlocks",
+   "bloc": "flux",
+   "theme": "Nouveaux jetons en circulation",
+   "biais": "neutre",
+   "valeur": "834 M$",
+   "libelle": "déblocages attendus sur les 30 prochains jours",
+   "pourquoi": "Peu d'effet sur l'ensemble du marché, mais fort sur certains jetons : ONDO débloque 1,94 milliard de jetons le 18 janvier, soit 35 à 40 % de son offre en circulation selon la source.",
+   "regle": "Bear si plus de 2 Md$ arrivent en 30 jours. Sinon neutre pour le marché. Alerte sur un jeton si plus de 5 % de son offre arrive.",
+   "bascule": "Pour un achat, regarde le calendrier du jeton visé, pas ce total.",
+   "date": "2026-12-23",
+   "source1": "DefiLlama",
+   "url1": "https://defillama.com/unlocks",
+   "source2": "CoinGlass (ONDO)",
+   "url2": "https://www.coinglass.com/currencies/ONDO/vesting",
+   "mode": "manuel",
+   "expire": "2027-01-23"
+  },
+  {
+   "id": "hacks",
+   "bloc": "cadre",
+   "theme": "Piratages",
+   "biais": "bear",
+   "valeur": "> 10 Md$",
+   "libelle": "volés de janvier à début décembre 2026, un record",
+   "pourquoi": "C'est plus du double de 2025. Le vol chez Binance, le 29 octobre, pèse à lui seul environ 6,4 Md$. Sans lui, le total dépasse quand même l'année précédente hors son plus gros vol.",
+   "regle": "Bear si les vols des 12 derniers mois dépassent ceux des 12 mois d'avant. Bull s'ils baissent d'au moins 25 %. Sinon neutre.",
+   "bascule": "Plusieurs mois calmes en 2027.",
+   "date": "2026-12-24",
+   "source1": "Trending Topics (Chainalysis)",
+   "url1": "https://www.trendingtopics.eu/chainalysis-crypto-theft-2026-record/",
+   "source2": "CCN",
+   "url2": "https://www.ccn.com/news/crypto/crypto-hacks-2026-how-much-money-stolen/",
+   "mode": "manuel",
+   "expire": "2027-01-31"
+  },
+  {
+   "id": "regulation",
+   "bloc": "cadre",
+   "theme": "Réglementation américaine",
+   "biais": "neutre",
+   "valeur": "49 contre 50",
+   "libelle": "vote du Sénat sur le CLARITY Act le 15 septembre, il fallait 60 voix",
+   "pourquoi": "La grande loi crypto est bloquée. En face, les régulateurs (SEC et CFTC) avancent leurs propres règles, plutôt favorables, mais ce ne sont encore que des propositions.",
+   "regle": "Bull si une loi ou une règle favorable est définitivement adoptée. Bear si une règle restrictive l'est. Sinon neutre.",
+   "bascule": "Une règle finale de la SEC, ou un nouveau vote en 2027.",
+   "date": "2026-12-24",
+   "source1": "Orrick (cabinet d'avocats)",
+   "url1": "https://www.orrick.com/en/Insights/2026/10/The-CLARITY-Act-Stalls-in-the-Senate-Whats-Next-for-Digital-Asset-Regulation",
+   "source2": "Hokanews",
+   "url2": "https://www.hokanews.com/2026/12/us-regulators-advance-2027-crypto-rules.html",
+   "mode": "manuel",
+   "expire": "2027-02-07"
+  }
+ ],
+ "etf": [
+  {
+   "date": "2026-12-01",
+   "flux_musd": -314.4
+  },
+  {
+   "date": "2026-12-02",
+   "flux_musd": 190.2
+  },
+  {
+   "date": "2026-12-03",
+   "flux_musd": -715.6
+  },
+  {
+   "date": "2026-12-04",
+   "flux_musd": -535.7
+  },
+  {
+   "date": "2026-12-07",
+   "flux_musd": 214.0
+  },
+  {
+   "date": "2026-12-08",
+   "flux_musd": 418.2
+  },
+  {
+   "date": "2026-12-09",
+   "flux_musd": 177.1
+  },
+  {
+   "date": "2026-12-10",
+   "flux_musd": -40.8
+  },
+  {
+   "date": "2026-12-11",
+   "flux_musd": -197.2
+  },
+  {
+   "date": "2026-12-14",
+   "flux_musd": -293.2
+  },
+  {
+   "date": "2026-12-15",
+   "flux_musd": -250.8
+  },
+  {
+   "date": "2026-12-16",
+   "flux_musd": -281.6
+  },
+  {
+   "date": "2026-12-17",
+   "flux_musd": -89.4
+  },
+  {
+   "date": "2026-12-18",
+   "flux_musd": 12.6
+  },
+  {
+   "date": "2026-12-21",
+   "flux_musd": -216.6
+  },
+  {
+   "date": "2026-12-22",
+   "flux_musd": -77.3
+  },
+  {
+   "date": "2026-12-23",
+   "flux_musd": 19.8
+  }
+ ]
+}
