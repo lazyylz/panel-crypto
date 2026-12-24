@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-24T17:36:14.249Z",
+ "genere": "2026-12-24T17:38:46.115Z",
  "themes": [
   {
    "id": "prix",
@@ -19,7 +19,7 @@
    "biais": "bear",
    "avis": -1,
    "date": "2026-12-23",
-   "verifie": "2026-12-24T17:36:14.249Z",
+   "verifie": "2026-12-24T17:38:46.115Z",
    "expire": "2026-12-28"
   },
   {
@@ -40,7 +40,7 @@
    "biais": "bear",
    "avis": -1,
    "date": "2026-11-01",
-   "verifie": "2026-12-24T17:36:14.249Z",
+   "verifie": "2026-12-24T17:38:46.115Z",
    "expire": "2027-01-03"
   },
   {
@@ -61,7 +61,7 @@
    "biais": "neutre",
    "avis": 0,
    "date": "2026-11-01",
-   "verifie": "2026-12-24T17:36:14.249Z",
+   "verifie": "2026-12-24T17:38:46.115Z",
    "expire": "2027-01-03"
   },
   {
@@ -82,7 +82,7 @@
    "biais": "bear",
    "avis": -1,
    "date": "2026-12-24",
-   "verifie": "2026-12-24T17:36:14.249Z",
+   "verifie": "2026-12-24T17:38:46.115Z",
    "expire": "2027-01-03"
   },
   {
@@ -103,7 +103,7 @@
    "biais": "bear",
    "avis": -1,
    "date": "2026-12-22",
-   "verifie": "2026-12-24T17:36:14.249Z",
+   "verifie": "2026-12-24T17:38:46.115Z",
    "expire": "2027-01-03"
   },
   {
@@ -124,7 +124,7 @@
    "biais": "neutre",
    "avis": 0,
    "date": "2026-12-23",
-   "verifie": "2026-12-24T17:36:14.249Z",
+   "verifie": "2026-12-24T17:38:46.115Z",
    "expire": "2027-01-03"
   },
   {
@@ -145,7 +145,7 @@
    "biais": "bear",
    "avis": -1,
    "date": "2026-12-23",
-   "verifie": "2026-12-24T17:36:14.249Z",
+   "verifie": "2026-12-24T17:38:46.115Z",
    "expire": "2027-01-02"
   },
   {
@@ -166,7 +166,7 @@
    "biais": "bear",
    "avis": -1,
    "date": "2026-12-24",
-   "verifie": "2026-12-24T17:36:14.249Z",
+   "verifie": "2026-12-24T17:38:46.115Z",
    "expire": "2026-12-29"
   },
   {
@@ -187,7 +187,7 @@
    "biais": "bear",
    "avis": -1,
    "date": "2026-12-22",
-   "verifie": "2026-12-24T17:36:14.249Z",
+   "verifie": "2026-12-24T17:38:46.115Z",
    "expire": "2027-01-03"
   },
   {
@@ -238,7 +238,7 @@
    "allume": true,
    "condition": "MVRV sous 1",
    "actuel": "MVRV à 0,95",
-   "sens": "Le MVRV compare le prix au prix moyen payé par les détenteurs. Sous 1, le détenteur moyen est en perte : le bitcoin est peu cher par rapport à son histoire, mais il peut encore baisser.",
+   "sens": "Le MVRV divise le prix par le prix moyen auquel les bitcoins ont changé de mains pour la dernière fois. Sous 1, le détenteur moyen est en perte. C'est rare et souvent proche d'un creux, mais le prix peut encore baisser.",
    "expire": "2026-12-28"
   },
   {
@@ -247,7 +247,7 @@
    "allume": false,
    "condition": "stablecoins en hausse sur 30 jours, et pas plus de 500 M$ sortis des ETF",
    "actuel": "stablecoins −1,47 %, ETF −3,2 Md$",
-   "sens": "Une reprise durable a besoin de cash qui entre.",
+   "sens": "Pour que la hausse dure, il faut du cash qui entre.",
    "expire": "2026-12-29"
   },
   {
@@ -256,7 +256,7 @@
    "allume": false,
    "condition": "taux à 10 ans sous 4,5 % (ou en net recul), et Nasdaq à moins de 5 % de son plus haut",
    "actuel": "10 ans à 5,02 %, Nasdaq à −9,3 %",
-   "sens": "La crypto monte rarement longtemps quand la Bourse et les taux jouent contre elle.",
+   "sens": "La crypto suit souvent la Bourse tech, et des taux élevés rendent le risque moins attirant.",
    "expire": "2027-01-03"
   },
   {
