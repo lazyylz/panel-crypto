@@ -18,7 +18,13 @@
    "zone": {
     "d": "2018-11-20",
     "avance": 25,
-    "restait": -26
+    "restait": -26,
+    "fin": "2019-04-02",
+    "jours": 134
+   },
+   "double": {
+    "d": "2019-05-11",
+    "jours": 147
    },
    "sortieBaissier": {
     "d": "2018-12-15",
@@ -62,7 +68,13 @@
    "zone": {
     "d": "2020-03-13",
     "avance": -1,
-    "restait": 0
+    "restait": 0,
+    "fin": "2020-03-19",
+    "jours": 6
+   },
+   "double": {
+    "d": "2020-05-07",
+    "jours": 56
    },
    "sortieBaissier": {
     "d": "2020-03-12",
@@ -104,6 +116,10 @@
    "mvrv": 1.6,
    "signes": 2,
    "zone": null,
+   "double": {
+    "d": "2021-10-15",
+    "jours": 87
+   },
    "sortieBaissier": {
     "d": "2021-07-20",
     "jours": 0,
@@ -146,7 +162,13 @@
    "zone": {
     "d": "2022-06-14",
     "avance": 148,
-    "restait": -29
+    "restait": -29,
+    "fin": "2023-01-13",
+    "jours": 179
+   },
+   "double": {
+    "d": "2023-10-23",
+    "jours": 348
    },
    "sortieBaissier": {
     "d": "2023-01-13",
@@ -190,8 +212,11 @@
    "zone": {
     "d": "2026-12-05",
     "avance": 0,
-    "restait": 0
+    "restait": 0,
+    "fin": "2026-12-23",
+    "jours": 19
    },
+   "double": null,
    "sortieBaissier": null,
    "haussier": null,
    "deux": null,
@@ -426,13 +451,6 @@
  },
  "alertes": {
   "deux": [
-   {
-    "d": "2018-01-01",
-    "prix": 13465,
-    "actuel": 249,
-    "a180": -53,
-    "pire": -56
-   },
    {
     "d": "2018-09-07",
     "prix": 6409,
