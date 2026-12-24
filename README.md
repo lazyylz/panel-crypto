@@ -7,6 +7,7 @@ Page statique pour GitHub Pages : https://lazyylz.github.io/panel-crypto/. Aucun
 - `scripts/update.mjs` : relève les sources toutes les 3 heures environ et écrit `data/live.json`, `data/historique.json` et `data/test.json`.
 - `scripts/sources.mjs` lit les sources, `scripts/textes.mjs` écrit les phrases, `scripts/passe.mjs` fait le test sur le passé.
 - `index.html` : la page.
+- `polices/` : Sofia Sans Condensed et Instrument Sans, licence SIL OFL 1.1 (textes joints). `icones/` : icône du site.
 - `TEST.md` : protocole fixé avant le test, puis résultats.
 
 ## Le score
