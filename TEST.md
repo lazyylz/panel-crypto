@@ -58,3 +58,42 @@ Dans cette zone, le prix a fait +72 % en 180 jours (médiane, 89 % de hausses) c
 - Un seul cycle avec les flux des ETF.
 - Bitcoin seulement. Rien n'a été testé sur d'autres jetons.
 - Un backtest ne garantit rien.
+
+---
+
+# Deuxième question : existe-t-il des signes qui tournent plus tôt ?
+
+Protocole écrit le 24 décembre 2026, avant tout calcul sur ces indicateurs. Demande : des signes plus précoces, dont ceux qu'affichent CryptoQuant et CoinGlass.
+
+## Candidats, avec leurs réglages habituels, sans en essayer d'autres
+| Indicateur | Allumé quand | Historique |
+|---|---|---|
+| Moyenne 50 jours | clôture au-dessus | 2010 |
+| Moyenne 100 jours (proche du prix d'achat des détenteurs récents) | clôture au-dessus | 2010 |
+| RSI 14 jours | repasse au-dessus de 30 | 2010 |
+| MACD hebdomadaire (12, 26, 9) | au-dessus de son signal | 2010 |
+| Rebond de 20 % | 20 % au-dessus du plus bas de 90 jours | 2010 |
+| MVRV | repasse au-dessus de 1 | 2010 |
+| Rubans de hachage (mineurs) | moyenne 30 jours repasse au-dessus de la moyenne 60 jours | 2010 |
+| Multiple de Puell (revenus des mineurs) | repasse au-dessus de 0,5 | 2011 |
+| Solde des plateformes | plus de bitcoins sortis qu'entrés sur 30 jours | 2011 |
+| Adresses actives | moyenne 30 jours au-dessus de la moyenne 365 jours | 2010 |
+| Taux de financement Binance | moyenne 7 jours redevient positive | 2020 |
+| AHR999 | repasse au-dessus de 0,45 | 2011 |
+
+Un signe « repasse » reste allumé 30 jours. Les données de la chaîne servent avec un jour de retard.
+
+Non testables ici, faute d'historique gratuit : SOPR, prix d'achat exact des détenteurs récents, prime Coinbase, liquidations, intérêt ouvert.
+
+## Comment les juger
+- **Avance** : nombre de jours entre chaque creux confirmé (2018, 2020, 2021, 2022) et le premier jour allumé, comparé à « 2 signes sur 3 » du panel. Un signe déjà allumé le jour du creux n'apprend rien.
+- **Réussite** : part des allumages (après 30 jours éteints) où le prix est plus haut 180 jours après.
+- **Faux départ** : allumage suivi, dans les 180 jours, d'une clôture au moins 20 % plus bas.
+
+Un candidat est retenu s'il remplit les quatre conditions :
+1. plus tôt que « 2 signes sur 3 » sur au moins 3 creux sur 4 (2 sur 3 si l'historique commence en 2020) ;
+2. réussite au moins égale à celle de « 2 signes sur 3 » ;
+3. pas plus de faux départs, en proportion ;
+4. réussite supérieure à celle d'un jour quelconque aussi avant 2018, quand les données existent.
+
+Avec 12 candidats, un ou deux peuvent réussir par chance. Un candidat retenu serait affiché pour information, sans entrer dans le score.
