@@ -35,7 +35,7 @@ jobs:
             git commit -m "Données du $(date -u +%F)"
             git push || echo "::warning::Historique non enregistré, la page est quand même publiée"
           fi
-      - run: mkdir _site && cp -r index.html data _site/
+      - run: mkdir _site && cp -r index.html data _site/ && cp scripts/score.mjs _site/score.js
       - uses: actions/configure-pages@v5
         with:
           enablement: true

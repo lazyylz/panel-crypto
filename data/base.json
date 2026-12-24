@@ -2,7 +2,6 @@
  {
   "id": "prix",
   "famille": "prix",
-  "bloc": "flux",
   "mode": "auto",
   "theme": "Tendance du bitcoin",
   "regle": "Bull si le bitcoin clôture au-dessus de sa moyenne des 200 derniers jours. Bear s'il clôture dessous.",
@@ -14,7 +13,6 @@
  {
   "id": "inflation",
   "famille": "economie",
-  "bloc": "macro",
   "mode": "auto",
   "theme": "Inflation américaine",
   "regle": "Bear si l'inflation sous-jacente sur 1 an dépasse 3 % ou a pris au moins 0,2 point en 3 mois. Bull si elle est sous 2,5 % et recule. Sinon neutre.",
@@ -26,7 +24,6 @@
  {
   "id": "emploi",
   "famille": "economie",
-  "bloc": "macro",
   "mode": "auto",
   "theme": "Emploi américain",
   "regle": "Bear si le chômage est au moins 0,5 point au-dessus de son plus bas sur 12 mois. Bull si 50 000 à 200 000 emplois sont créés et que le chômage ne monte pas. Sinon neutre.",
@@ -38,7 +35,6 @@
  {
   "id": "fed",
   "famille": "economie",
-  "bloc": "macro",
   "mode": "auto",
   "theme": "Décisions de la Fed",
   "regle": "Bear si le dernier changement de taux, dans les 6 derniers mois, est une hausse. Bull si c'est une baisse. Neutre sans changement depuis 6 mois.",
@@ -50,7 +46,6 @@
  {
   "id": "taux",
   "famille": "economie",
-  "bloc": "macro",
   "mode": "auto",
   "theme": "Taux et liquidité",
   "regle": "Bear si le 10 ans dépasse 4,5 % sans avoir perdu 0,25 point en 30 jours. Bull s'il a perdu 0,25 point et que le bilan de la Fed grossit sur 3 mois. Sinon neutre.",
@@ -62,7 +57,6 @@
  {
   "id": "tech",
   "famille": "tech",
-  "bloc": "macro",
   "mode": "auto",
   "theme": "Bourse tech",
   "regle": "Bull à moins de 5 % du plus haut sur 1 an. Bear à plus de 10 % dessous. Entre les deux, neutre.",
@@ -74,7 +68,6 @@
  {
   "id": "etf",
   "famille": "argent",
-  "bloc": "flux",
   "mode": "auto",
   "theme": "Flux des ETF bitcoin",
   "regle": "Bear si plus de 500 M$ sont sortis en 30 jours glissants. Bull si plus de 500 M$ sont entrés. Entre les deux, neutre.",
@@ -86,7 +79,6 @@
  {
   "id": "adoption",
   "famille": "argent",
-  "bloc": "flux",
   "mode": "auto",
   "theme": "Adoption : stablecoins",
   "regle": "Bull si les stablecoins gagnent plus de 1 % en 30 jours. Bear s'ils perdent plus de 1 %. Entre les deux, neutre.",
@@ -98,7 +90,6 @@
  {
   "id": "hacks",
   "famille": "hors",
-  "bloc": "cadre",
   "mode": "auto",
   "theme": "Piratages",
   "regle": "Bear si les vols des 12 derniers mois dépassent ceux des 12 mois d'avant. Bull s'ils baissent d'au moins 25 %. Sinon neutre.",
@@ -110,7 +101,6 @@
  {
   "id": "unlocks",
   "famille": "hors",
-  "bloc": "flux",
   "mode": "manuel",
   "theme": "Nouveaux jetons en circulation",
   "regle": "Bear si plus de 2 Md$ arrivent en 30 jours. Sinon neutre pour le marché. Alerte sur un jeton si plus de 5 % de son offre arrive.",
@@ -130,7 +120,6 @@
  {
   "id": "regulation",
   "famille": "hors",
-  "bloc": "cadre",
   "mode": "manuel",
   "theme": "Réglementation américaine",
   "regle": "Bull si une loi ou une règle favorable est définitivement adoptée. Bear si une règle restrictive l'est. Sinon neutre.",

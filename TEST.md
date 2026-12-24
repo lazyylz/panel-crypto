@@ -28,3 +28,33 @@ Si le score n'apporte rien, c'est écrit. Les réglages ne sont pas retouchés p
 
 ## Hors test
 Piratages, nouveaux jetons et réglementation : ils sortent du score. Les flux des ETF n'existent que depuis janvier 2024, donc un seul cycle.
+
+---
+
+# Résultats, relevés le 24 décembre 2026
+
+Données du 1er janvier 2018 au 23 décembre 2026. Les chiffres sont recalculés à chaque relevé dans `data/test.json` : ils peuvent bouger un peu.
+
+**Conclusion : le score décrit le climat, il ne prévoit pas la suite. Aucune règle n'a été changée après le test.**
+
+1. **Aux creux.** Score de −1 (décembre 2018), −1 (mars 2020), +1 (juillet 2021), −4 (novembre 2022). 2 signes sur 3 allumés 94, 48, 0 et 90 jours après, avec un prix remonté de 25, 77, 0 et 48 %.
+2. **180 jours après** (médiane, part de hausses) : verdict baissier +18 % et 59 %, mitigé +16 % et 57 %, haussier +7 % et 54 %, jour quelconque +11 % et 56 %. Après 90 jours : +4 %, +6 %, −1 % et +2 %.
+3. **Alertes.** 2 signes sur 3 : 12 allumages, prix plus haut 180 jours après dans 8 cas sur 11. 3 signes sur 3 : 9 cas sur 13. Les 4 allumages de 2 signes depuis le sommet d'octobre 2025 sont tous sous leur prix de départ.
+4. **Suivre le score** (0,5 % par ordre). Garder : ×3,17, pire chute −81 %. Moyenne 200 jours seule : ×3,74, −60 %. Investi sauf baissier : ×4,35, −80 %. Investi seulement si haussier : ×3,30, −60 %.
+5. **Par période**, dans le même ordre. 2018-2021 : ×3,13, ×2,02, ×2,86, ×2,07. 2022-2026 : ×0,99, ×1,85, ×1,48, ×1,60. L'avantage n'existe que sur la seconde.
+6. **Sensibilité.** Investi sauf baissier va de ×3,25 à ×7,56 selon la variante, investi seulement si haussier de ×1,16 à ×5,81. Résultat instable. Des variantes font mieux que les règles du panel : les adopter après coup serait de la suroptimisation.
+7. **Chance.** Les mêmes décisions décalées au hasard font aussi bien dans 18 % des tirages (sauf baissier), 19 % (si haussier), 14 % (moyenne 200 jours). Rien ne se distingue nettement du hasard.
+
+## Ajouté ou corrigé après les premiers résultats
+- Ajouté, pour décrire seulement : le comportement aux sommets, les entrées en zone basse depuis 2010, le test de chance sur la zone basse, la durée passée en zone basse, le temps mis pour doubler.
+- Corrigé : le 1er janvier 2018 était compté comme un allumage de 2 signes sur 3, alors qu'ils étaient déjà allumés en décembre 2017. C'était contraire à la question 3. Le résultat passe de 8 cas sur 12 à 8 sur 11.
+
+## Zone basse
+Dans cette zone, le prix a fait +72 % en 180 jours (médiane, 89 % de hausses) contre +5 % en dehors. Placée au hasard dans le temps, elle fait aussi bien dans 0,7 % des cas. À lire avec prudence : 3 baisses seulement depuis 2018, un indicateur connu parce qu'il a bien marqué les anciens creux, et des pertes de 11 à 56 % après l'entrée lors des 5 épisodes de 2011 à 2022.
+
+## Limites
+- Peu de cycles, donc peu de cas indépendants.
+- La famille « argent » était bull 81 % du temps en 2018-2021, et les taux neutres 95 % du temps : ils apprennent peu sur cette période.
+- Un seul cycle avec les flux des ETF.
+- Bitcoin seulement. Rien n'a été testé sur d'autres jetons.
+- Un backtest ne garantit rien.

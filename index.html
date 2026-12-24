@@ -2,96 +2,303 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crypto : bear ou bull ?</title>
 <meta name="robots" content="noindex">
 <style>
-:root{color-scheme:light dark;--color-fg:light-dark(#1a1a19,#efeee9);--color-fg-muted:light-dark(#5f5e58,#aaa89f);--color-bg:light-dark(#fff,#171715);--color-panel:light-dark(#fff,#22221f);--color-border-line:light-dark(#d9d7cf,#45443e);--color-ok:light-dark(#24702a,#74c47a);--color-bad:light-dark(#b3261e,#f58a80)}
-body{margin:0;background:var(--color-bg);padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
-.pb .mode{font-size:13px;color:var(--color-fg-muted);margin:0 0 6px}.pb .carte.hors{opacity:.65}
-
-.pb{max-width:1160px;margin:0 auto;color:var(--color-fg);font-family:system-ui,sans-serif;font-size:16px;line-height:1.5}
-.pb *{box-sizing:border-box;min-width:0}
-.pb [hidden]{display:none!important}
-.pb h1{font-size:18px;font-weight:600;margin:0}
-.pb .maj{color:var(--color-fg-muted);font-size:14px;margin:2px 0 18px}
-.pb .verdict{font-size:clamp(38px,8vw,64px);line-height:1.05;font-weight:700;margin:0 0 10px;letter-spacing:-.02em}
-.pb .bear{--c:var(--color-bad)}.pb .bull{--c:var(--color-ok)}.pb .neutre{--c:var(--color-fg-muted)}
-.pb .verdict.bear,.pb .verdict.bull{color:var(--c)}
-.pb .barre{display:flex;gap:4px;margin:16px 0 8px}
-.pb .barre a{flex:1;height:26px;border-radius:4px;background:var(--c);display:block}
-.pb .barre a:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
-.pb .compte{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;font-weight:600}
-.pb .compte span{color:var(--c)}
-.pb .note{max-width:68ch;margin:16px 0 0}
-.pb h2{font-size:22px;line-height:1.2;margin:40px 0 4px}
-.pb .sous{color:var(--color-fg-muted);margin:0 0 14px;max-width:68ch}
-.pb .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
-.pb .carte{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:12px;padding:16px;display:flex;flex-direction:column;scroll-margin-top:16px}
-.pb .haut{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.pb .haut h3{font-size:16px;font-weight:600;margin:0;line-height:1.3}
-.pb .badge{flex:none;border:1.5px solid var(--c);color:var(--c);border-radius:99px;padding:1px 10px;font-size:14px;font-weight:700;white-space:nowrap}
-.pb .val{font-size:32px;font-weight:700;line-height:1.1;margin:12px 0 2px;font-variant-numeric:tabular-nums}
-.pb .lib{color:var(--color-fg-muted);font-size:14px;margin:0 0 10px;line-height:1.4}
-.pb .carte p.pq{margin:0 0 10px;font-size:15px}
-.pb details{border-top:1px solid var(--color-border-line);margin-top:auto;font-size:14px}
-.pb summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
-.pb summary::after{content:"+";margin-left:auto;font-size:18px}.pb details[open] summary::after{content:"−"}
-.pb details p{margin:0 0 10px}
-.pb .src{font-size:13px;color:var(--color-fg-muted);border-top:1px solid var(--color-border-line);padding-top:10px;display:flex;flex-wrap:wrap;gap:4px 14px}
-.pb .src a{color:var(--color-fg);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
-.pb .graphe{position:relative;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:12px;padding:16px 12px;min-height:290px}
-.pb .graphe svg{display:block;width:100%}
-.pb .graphe text{fill:var(--color-fg-muted);font-size:13px;font-family:inherit}
-.pb .bulle{position:absolute;pointer-events:none;background:var(--cds-surface-popover,var(--color-bg));border:1px solid var(--color-border-line);border-radius:8px;padding:6px 10px;font-size:14px;white-space:nowrap}
-.pb .limites li{margin-bottom:8px;max-width:72ch}.pb .limites{padding-left:20px}
-</style></head><body><main class="pb">
+:root{color-scheme:light dark;--fg:light-dark(#1a1a19,#efeee9);--mute:light-dark(#5f5e58,#aaa89f);--bg:light-dark(#fff,#171715);--panel:light-dark(#fff,#22221f);--line:light-dark(#d9d7cf,#45443e);--ok:light-dark(#24702a,#74c47a);--bad:light-dark(#b3261e,#f58a80);--gris:light-dark(#8b8980,#8d8b82);--bleu:light-dark(#1d5fb8,#8db8f5);--bleu-fond:light-dark(#dbe8fa,#22344d)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));overflow-x:clip}
+main{max-width:1160px;margin:0 auto}
+[hidden]{display:none!important}
+h1{font-size:18px;font-weight:600;margin:0}
+h2{font-size:24px;line-height:1.2;margin:48px 0 6px}
+h3{font-size:18px;line-height:1.3;margin:28px 0 8px}
+p{margin:0 0 10px}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,svg:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
+.maj,.sous,.lib,.mode{color:var(--mute)}.maj{font-size:14px;margin:2px 0 18px}.sous,.note{max-width:70ch}
+.bear{--c:var(--bad)}.bull{--c:var(--ok)}.neutre{--c:var(--mute)}.vide{--c:var(--mute)}
+.verdict{font-size:clamp(38px,8vw,64px);line-height:1.05;font-weight:700;margin:0 0 6px;letter-spacing:-.02em}
+.verdict.bear,.verdict.bull{color:var(--c)}
+.score{font-size:18px;margin:0 0 14px}
+.familles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}
+.familles a{border:1.5px solid var(--c);border-radius:10px;padding:10px 12px;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:4px;line-height:1.25}
+.familles b{color:var(--c);white-space:nowrap}
+@media(max-width:640px){.familles{grid-template-columns:repeat(2,1fr)}}
+.aller{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin:18px 0 0}.aller a{padding:6px 0}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.carte,.signe,.graphe{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.carte{display:flex;flex-direction:column;scroll-margin-top:12px}.hors{opacity:.65}
+.haut{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.haut h4{font-size:16px;font-weight:600;margin:0;line-height:1.3}
+.badge{flex:none;border:1.5px solid var(--c);color:var(--c);border-radius:99px;padding:1px 10px;font-size:14px;font-weight:700;white-space:nowrap}
+.badge.on{--c:var(--bleu);background:var(--bleu-fond)}
+.val{font-size:32px;font-weight:700;line-height:1.1;margin:12px 0 2px;font-variant-numeric:tabular-nums}
+.lib{font-size:14px;line-height:1.4}.pq{font-size:15px}.mode{font-size:13px;margin:0 0 6px}
+details{font-size:14px}.carte details{border-top:1px solid var(--line);margin-top:auto}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:18px}details[open]>summary::after{content:"−"}
+.src{font-size:13px;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-wrap:wrap;gap:4px 14px}.src a{padding:4px 0}
+.etat{font-size:20px;font-weight:600;line-height:1.3;max-width:50ch;margin:0 0 14px}
+.signes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-bottom:14px}
+.signe p{margin:8px 0 0;font-size:15px}.signe .now{font-size:18px;font-weight:600;line-height:1.3}
+.periodes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+button{font:inherit;font-size:15px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.graphe{position:relative;padding:12px}
+.graphe svg{display:block;width:100%;touch-action:pan-y}
+.graphe text{fill:var(--mute);font-size:13px;font-family:inherit}.graphe text.fort{fill:var(--fg);font-weight:600;paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.lecture{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0 0 8px;font-variant-numeric:tabular-nums;min-height:3em;align-content:flex-start}.lecture b{font-weight:700}
+.legende{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute);margin:10px 0 14px;padding:0;list-style:none}
+.legende i{display:inline-block;vertical-align:middle;margin-right:6px}
+.recit p{max-width:72ch}.recit h3{margin-top:20px}
+.bulle{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+@media(max-width:720px){thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}td{display:flex;justify-content:space-between;gap:16px;border:0;padding:3px 0;text-align:right}td:empty{display:none}td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none;max-width:48%}td:first-child{font-weight:700}td:first-child::before{content:none}}
+ul.points{padding-left:20px;margin:0}.chiffres{border-top:1px solid var(--line);font-size:16px}.chiffres:last-of-type{border-bottom:1px solid var(--line)}.chiffres>:last-child{margin-bottom:16px}.points li{margin-bottom:10px;max-width:74ch}
+</style></head><body><main>
 <h1>Marché crypto : bear ou bull ?</h1>
 <p class="maj"><span id="maj">Chargement des données…</span><br><span id="btc"></span></p>
-<p class="verdict" id="verdict">&nbsp;</p><div class="barre" id="barre"></div><p class="compte" id="compte"></p>
-<p class="note" id="hors"></p>
-<p class="note">Ce panel décrit le contexte. Il ne dit pas quand acheter ou vendre : le prix peut déjà refléter ces nouvelles.</p>
-<h2>Économie et marchés</h2><p class="sous">Inflation, Fed et taux réagissent souvent aux mêmes causes : ne les compte pas comme trois preuves indépendantes.</p><div class="grille" id="macro"></div>
-<h2>Argent et usage dans la crypto</h2><p class="sous">Qui achète, combien de cash est disponible, et combien de nouveaux jetons arrivent.</p><div class="grille" id="flux"></div>
-<h2>Sécurité et règles</h2><p class="sous">Ce qui joue sur la confiance, plus lentement que le reste.</p><div class="grille" id="cadre"></div>
-<h2>Flux quotidiens des ETF bitcoin</h2><p class="sous">Entrées et sorties nettes par séance, en millions de dollars, mises à jour à la main. Touche une barre pour lire sa valeur. <b id="cumul"></b></p><div class="graphe" id="etf"></div>
-<h2>Comment le verdict est calculé</h2><ul class="limites">
-<li>Chaque thème reçoit bear, neutre ou bull selon une règle écrite à l'avance, visible sous « Règle » dans sa carte.</li>
-<li>Il faut au moins 3 thèmes d'écart entre bear et bull pour pencher d'un côté, sinon c'est « Mitigé ». Une donnée périmée ne compte plus.</li>
-<li>« Automatique » veut dire relevé toutes les 3 heures environ. La donnée elle-même peut être mensuelle, comme l'inflation : sa date est sur la carte.</li>
-<li>« À la main » veut dire sans source publique gratuite fiable : ETF, déblocages de jetons, réglementation.</li>
-<li>Tous les thèmes comptent pareil. C'est simple, pas forcément juste. Les seuils sont des choix de départ, non testés sur le passé.</li></ul>
-</main><script>
-{
-const $=i=>document.getElementById(i),NOM={bear:'▼ Bear',neutre:'■ Neutre',bull:'▲ Bull'},ORDRE={bear:0,neutre:1,bull:2},cls=b=>NOM[b]?b:'neutre';
-const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-const jour=(s,an)=>{const [a,m,j]=s.slice(0,10).split('-').map(Number);return j+' '+MOIS[m-1]+(an?' '+a:'')};
-const nb=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('fr-FR',{maximumFractionDigits:1});
-const quand=t=>new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const auj=()=>new Date().toISOString().slice(0,10),perime=r=>r.expire<auj();
-let D=null;
-function carte(r){const hors=perime(r),c=el('article','carte '+cls(r.biais)+(hors?' hors':''));c.id='carte-'+r.id;
- const h=el('div','haut');h.append(el('h3','',r.theme),el('span','badge',hors?'Périmé':NOM[cls(r.biais)]));
- const d=el('details'),p1=el('p'),p2=el('p');p1.append(el('b','','Règle : '),r.regle);p2.append(el('b','','À surveiller : '),r.bascule);d.append(el('summary','','Règle et ce qui changerait'),p1,p2);
- const s=el('div','src');for(const [n,u] of [[r.source1,r.url1],[r.source2,r.url2]])if(n&&/^https:\/\//.test(u)){const a=el('a','',n);a.href=u;a.target='_blank';a.rel='noopener';s.append(a)}
- c.append(h,el('div','val',r.valeur),el('p','lib',r.libelle),el('p','pq',r.pourquoi),el('p','mode',r.mode==='auto'?`Automatique, vérifié le ${quand(r.verifie)}. Donnée ${/^(inflation|emploi)$/.test(r.id)?'mensuelle, '+new Date(r.date).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'}):'du '+jour(r.date,1)}.`:`À la main. Donnée du ${jour(r.date,1)}.`),d,s);return c}
-function dessine(){const T=D.themes,A=T.filter(r=>!perime(r)),n=b=>A.filter(r=>cls(r.biais)===b).length,e=n('bear')-n('bull'),v=e>=3?'bear':e<=-3?'bull':'neutre';
- $('maj').textContent='Dernier passage : '+quand(D.genere)+(Date.now()-Date.parse(D.genere)>864e5?'. Attention, la mise à jour automatique est en retard.':'');
- $('verdict').className='verdict '+v;$('verdict').textContent=A.length<6?'Données insuffisantes':{bear:'Plutôt baissier',bull:'Plutôt haussier',neutre:'Mitigé'}[v];
- $('barre').replaceChildren(...[...A].sort((a,b)=>ORDRE[cls(a.biais)]-ORDRE[cls(b.biais)]).map(r=>{const a=el('a',cls(r.biais));a.href='#carte-'+r.id;a.setAttribute('aria-label',r.theme+' : '+cls(r.biais));return a}));
- $('compte').replaceChildren(...['bear','neutre','bull'].map(b=>{const p=el('span','',NOM[b]+' : '+n(b));p.className=b;return p}));
- const x=T.filter(perime);$('hors').hidden=!x.length;$('hors').textContent='Non compté car trop ancien : '+x.map(r=>r.theme).join(', ')+'.';
- for(const b of ['macro','flux','cadre']){const o=new Set([...$(b).querySelectorAll('details[open]')].map(k=>k.parentNode.id));$(b).replaceChildren(...T.filter(r=>r.bloc===b).map(carte));$(b).querySelectorAll('details').forEach(k=>k.open=o.has(k.parentNode.id))}
- etf()}
-function etf(){const R=D.etf.map(r=>({d:r.date,v:r.flux_musd})),g=$('etf');$('cumul').textContent=`Du ${jour(R[0].d)} au ${jour(R[R.length-1].d,1)} : ${nb(R.reduce((s,r)=>s+r.v,0))} M$.`;
- const W=Math.max(260,g.clientWidth-26),H=260,L=48,NS='http://www.w3.org/2000/svg',lo=Math.floor(Math.min(0,...R.map(r=>r.v))/200)*200,hi=Math.ceil(Math.max(0,...R.map(r=>r.v))/200)*200||200,y=v=>8+(hi-v)/(hi-lo)*(H-32),w=(W-L)/R.length;
- const s=document.createElementNS(NS,'svg'),add=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;s.append(e);return e};
- for(const [k,v] of [['width',W],['height',H],['role','img'],['aria-label','Flux nets quotidiens des ETF bitcoin américains']])s.setAttribute(k,v);
- const pas=(hi-lo)>1600?400:200;for(let t=lo;t<=hi;t+=pas){add('line',{x1:L,x2:W,y1:y(t),y2:y(t),stroke:t?'var(--color-border-line)':'var(--color-fg-muted)'});add('text',{x:L-6,y:y(t)+4,'text-anchor':'end'},t?nb(t):'0')}
- const k=Math.ceil(R.length/Math.max(2,Math.floor((W-L)/70)));
- const bars=R.map((r,i)=>{if(i%k===0)add('text',{x:Math.max(L+20,Math.min(W-22,L+w*(i+.5))),y:H-4,'text-anchor':'middle'},jour(r.d));return add('rect',{x:L+w*(i+.12),width:w*.76,y:y(Math.max(0,r.v)),height:Math.max(1,Math.abs(y(r.v)-y(0))),rx:2,fill:r.v<0?'var(--color-bad)':'var(--color-ok)'})});
- const b=el('div','bulle');b.hidden=true;g.replaceChildren(s,b);
- const m=e=>{const i=Math.max(0,Math.min(R.length-1,Math.floor((e.clientX-s.getBoundingClientRect().left-L)/w)));b.textContent=jour(R[i].d)+' : '+nb(R[i].v)+' M$';b.hidden=false;b.style.top='10px';b.style.left=Math.max(4,Math.min(L+w*i-40,g.clientWidth-b.offsetWidth-6))+'px';bars.forEach((q,j)=>q.style.opacity=j===i?1:.45)};
- s.onpointermove=s.onpointerdown=m;s.onpointerleave=()=>{b.hidden=true;bars.forEach(q=>q.style.opacity=1)}}
-async function charge(){try{const r=await fetch('data/live.json?t='+Date.now());if(!r.ok)throw 0;D=await r.json();dessine()}catch{if(!D)$('maj').textContent='Les données n’ont pas pu être chargées. Recharge la page.'}}
-async function btc(){try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur&include_24hr_change=true');if(!r.ok)throw 0;const b=(await r.json()).bitcoin;$('btc').textContent=`Bitcoin en direct : ${Math.round(b.eur).toLocaleString('fr-FR')} € (${nb(b.eur_24h_change)} % en 24 h, CoinGecko, ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})})`}catch{$('btc').textContent=$('btc').textContent||'Prix du bitcoin indisponible pour le moment.'}}
-charge();btc();setInterval(charge,600000);setInterval(btc,120000);let l=innerWidth;addEventListener('resize',()=>{if(D&&innerWidth!==l){l=innerWidth;etf()}});
+<p class="verdict" id="verdict">&nbsp;</p>
+<p class="score" id="score"></p>
+<div class="familles" id="familles"></div>
+<p class="note" id="perimes" hidden></p>
+<p class="note">Le score décrit le climat du moment. Dans le test depuis 2018, il n'a pas permis de prévoir la suite. Ce n'est pas un signal d'achat ou de vente.</p>
+<nav class="aller" aria-label="Sections"><a href="#signes">Signes de retournement</a><a href="#historique">Depuis 2018</a><a href="#test">Ce que dit le test</a><a href="#themes">Les thèmes</a><a href="#methode">Méthode</a></nav>
+
+<h2 id="signes">Signes de retournement</h2>
+<p class="etat" id="etat"></p>
+<div class="signes" id="liste-signes"></div>
+<h3>Ce que ces signes ont valu dans le passé</h3>
+<ul class="points" id="fiabilite"></ul>
+
+<h2 id="historique">Le bitcoin depuis 2018</h2>
+<p class="sous">Choisis une période, puis glisse sur le graphique pour lire une date.</p>
+<div class="periodes" id="periodes" role="group" aria-label="Période"></div>
+<div class="graphe"><p class="lecture" id="lecture" aria-live="polite"></p><div id="histo"></div></div>
+<ul class="legende">
+<li><i style="width:18px;height:3px;background:var(--fg)"></i>prix de clôture (échelle logarithmique)</li>
+<li><i style="width:18px;height:0;border-top:2px dashed var(--gris)"></i>moyenne des 200 derniers jours</li>
+<li><i style="width:14px;height:14px;background:var(--bleu-fond)"></i>zone basse</li>
+<li><i style="color:var(--bleu);font-style:normal">▲</i>2 signes sur 3 s'allument</li>
+<li><i style="width:10px;height:10px;border-radius:9px;background:var(--bad)"></i>sommet</li>
+<li><i style="width:10px;height:10px;border-radius:9px;background:var(--ok)"></i>creux</li>
+<li><i style="width:8px;height:10px;background:var(--bad);margin-right:2px"></i><i style="width:8px;height:10px;background:var(--gris);margin-right:2px"></i><i style="width:8px;height:10px;background:var(--ok)"></i>verdict baissier, mitigé, haussier</li>
+</ul>
+<div class="recit" id="recit"></div>
+<p class="sous" style="margin-top:14px">Chaque jour est calculé avec les données connues ce jour-là : le dernier point peut différer d'un cran du score affiché en haut. Un sommet est retenu si le prix perd ensuite la moitié, un creux si le prix double ensuite. Ces dates ne se connaissent qu'après coup.</p>
+
+<h2 id="test">Ce que dit le test du score</h2>
+<p class="sous">Même score, recalculé pour chaque jour depuis le 1er janvier 2018.</p>
+<ul class="points" id="conclusions"></ul>
+<details class="chiffres" style="margin-top:18px"><summary>Le prix 180 jours plus tard, en chiffres</summary><div id="suites"></div></details>
+<details class="chiffres"><summary>Suivre le score au lieu de garder du bitcoin, en chiffres</summary><div id="strategies"></div><p class="sous" style="margin-top:12px">Ordres passés au prix du lendemain, avec 0,5 % de coût par ordre (frais, écart achat-vente, glissement). Hors impôts. L'argent hors du marché ne rapporte rien.</p></details>
+
+<h2 id="themes">Les thèmes, un par un</h2>
+<div id="groupes"></div>
+<h3>Flux quotidiens des ETF bitcoin</h3>
+<p class="sous">Entrées et sorties nettes par séance, en millions de dollars. Touche une barre pour lire sa valeur. <b id="cumul"></b></p>
+<div class="graphe" id="etf"></div>
+
+<h2 id="methode">Méthode et limites</h2>
+<ul class="points">
+<li><b>Une voix par famille.</b> Prix, économie, Bourse tech et argent comptent chacun pour −1, 0 ou +1. L'inflation, l'emploi, la Fed et les taux partagent une seule voix, car ils bougent souvent ensemble. Il faut au moins 2 d'écart entre leurs avis pour qu'elle penche.</li>
+<li><b>Verdict.</b> À partir de −2 : plutôt baissier. À partir de +2 : plutôt haussier. Entre les deux : mitigé.</li>
+<li><b>Hors score.</b> Les piratages regardent en arrière, les déblocages touchent surtout certains jetons, et la réglementation demande un jugement. Ils restent affichés, sans voter.</li>
+<li><b>Règles figées avant le test.</b> Le score, les signes et les réglages ont été <a href="https://github.com/lazyylz/panel-crypto/blob/main/TEST.md">enregistrés avec le protocole</a> avant le premier calcul, et n'ont pas été retouchés ensuite. La même page dit ce qui a été ajouté après.</li>
+<li><b>Peu de cas.</b> Il n'y a que quelques grands creux depuis 2011. Même un bon résultat reste fragile.</li>
+<li><b>Limites des données.</b> Les flux des ETF n'existent que depuis janvier 2024. Les stablecoins ont grossi presque sans arrêt avant 2022, donc la famille « argent » disait bull la plupart du temps. L'emploi est pris dans sa version révisée, un peu différente de celle connue à l'époque.</li>
+<li><b>Bitcoin seulement.</b> Rien de tout cela n'a été testé sur XRP ou sur d'autres jetons.</li>
+<li><b>Mise à jour.</b> Relevé automatique toutes les 3 heures environ. Une donnée trop vieille ne compte plus.</li>
+<li><b>Sources.</b> Prix et MVRV : <a href="https://coinmetrics.io/community-network-data/">Coin Metrics</a> (licence CC BY-NC 4.0). Les autres sources sont sur chaque carte.</li>
+</ul>
+</main>
+<script type="module">
+import {score as calculeScore, FAMILLES, plus} from './score.js';
+const $ = i => document.getElementById(i), NOM = {bear: '▼ Bear', neutre: '■ Neutre', bull: '▲ Bull'}, BIAIS = {'-1': 'bear', 0: 'neutre', 1: 'bull'};
+const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], LONG = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const jour = (s, an) => { const [a, m, j] = s.slice(0, 10).split('-').map(Number); return (j === 1 ? '1er' : j) + ' ' + MOIS[m - 1] + (an ? ' ' + a : ''); };
+const date = s => { const [a, m, j] = s.split('-').map(Number); return (j === 1 ? '1er' : j) + ' ' + LONG[m - 1] + ' ' + a; };
+const ent = v => Math.round(v).toLocaleString('fr-FR'), dol = v => ent(v) + ' $';
+const sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString('fr-FR', {maximumFractionDigits: 1});
+const dec = (v, n = 2) => v.toLocaleString('fr-FR', {minimumFractionDigits: n, maximumFractionDigits: n});
+const pc = v => sg(v) + ' %', pl = (n, m) => n + ' ' + m + (n > 1 ? 's' : '');
+const quand = t => new Date(t).toLocaleString('fr-FR', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'});
+// Espaces insécables : « 89 % », « 6 741 $ », « Règle : » ne se coupent pas en fin de ligne.
+const fr = s => typeof s === 'string' ? s.replace(/ (?=[%$€»:;?!]|M\$|Md\$|k\$)/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u202f') : s;
+const el = (t, c, ...x) => { const e = document.createElement(t); if (c) e.className = c; e.append(...x.filter(k => k !== null && k !== undefined).map(fr)); return e; };
+{ const w = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT); while (w.nextNode()) w.currentNode.data = fr(w.currentNode.data); }
+const NS = 'http://www.w3.org/2000/svg', sv = (p, t, a, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x !== undefined) e.textContent = x; p.append(e); return e; };
+const auj = () => new Date().toISOString().slice(0, 10), perime = r => r.expire < auj();
+const nomVerdict = v => v === null ? 'Données insuffisantes' : {bear: 'Plutôt baissier', neutre: 'Mitigé', bull: 'Plutôt haussier'}[BIAIS[v]];
+let D = null, H = null, T = null;
+
+/* ---------- Score ---------- */
+function haut() {
+  const avis = Object.fromEntries(D.themes.map(t => [t.id, perime(t) ? null : t.avis])), s = calculeScore(avis), b = s.verdict === null ? 'neutre' : BIAIS[s.verdict];
+  $('maj').textContent = 'Dernier passage : ' + quand(D.genere) + (Date.now() - Date.parse(D.genere) > 864e5 ? '. Attention, la mise à jour automatique est en retard.' : '');
+  $('verdict').className = 'verdict ' + b; $('verdict').textContent = nomVerdict(s.verdict);
+  $('score').textContent = fr(s.verdict === null ? 'Pas de verdict : il faut au moins 3 familles à jour sur 4.' : `Score : ${sg(s.total)}, sur une échelle de −${s.sur} à +${s.sur}`);
+  $('familles').replaceChildren(...Object.entries(FAMILLES).map(([id, f]) => { const v = s.familles[id], a = el('a', v === null ? 'vide' : BIAIS[v], el('span', '', f.nom), el('b', '', v === null ? 'Périmé' : NOM[BIAIS[v]])); a.href = '#famille-' + id; return a; }));
+  const p = D.themes.filter(perime); $('perimes').hidden = !p.length; $('perimes').textContent = 'Trop ancien pour compter : ' + p.map(t => t.theme).join(', ') + '.';
+  $('groupes').replaceChildren(...[...Object.entries(FAMILLES), ['hors', {nom: 'Hors score, à surveiller'}]].map(([id, f]) => {
+    const v = s.familles[id], h = el('h3', '', f.nom + (id === 'hors' ? '' : ' : ')); if (id !== 'hors') h.append(el('span', v === null ? 'vide' : BIAIS[v], v === null ? 'périmé' : NOM[BIAIS[v]])); h.lastChild.style && (h.lastChild.style.color = 'var(--c)');
+    const g = el('section', '', h, el('div', 'grille', ...D.themes.filter(t => t.famille === id).map(carte))); g.id = 'famille-' + id; return g;
+  }));
 }
+function carte(r) {
+  const vieux = perime(r), c = el('article', 'carte ' + r.biais + (vieux ? ' hors' : ''));
+  const d = el('details', '', el('summary', '', 'Règle et ce qui changerait'), el('p', '', el('b', '', 'Règle : '), r.regle), el('p', '', el('b', '', 'À surveiller : '), r.bascule));
+  const src = el('div', 'src'); for (const [n, u] of [[r.source1, r.url1], [r.source2, r.url2]]) if (n && /^https:\/\//.test(u)) { const a = el('a', '', n); a.href = u; a.target = '_blank'; a.rel = 'noopener'; src.append(a); }
+  const mensuel = /^(inflation|emploi)$/.test(r.id) ? 'mensuelle, ' + LONG[+r.date.slice(5, 7) - 1] + ' ' + r.date.slice(0, 4) : 'du ' + jour(r.date, 1);
+  c.append(el('div', 'haut', el('h4', '', r.theme), el('span', 'badge', vieux ? 'Périmé' : NOM[r.biais])), el('div', 'val', r.valeur), el('p', 'lib', r.libelle), el('p', 'pq', r.pourquoi), el('p', 'mode', r.mode === 'auto' ? `Automatique, vérifié le ${quand(r.verifie)}. Donnée ${mensuel}.` : `À la main. Donnée ${mensuel}.`), d, src);
+  return c;
+}
+
+/* ---------- Signes ---------- */
+const chuteEnCours = () => T.sommets.find(s => s.provisoire);
+function signes() {
+  const S = D.signes.map(s => ({...s, on: perime(s) ? null : s.allume})), z = S.find(s => s.id === 'zone'), n = S.filter(s => s.id !== 'zone' && s.on).length;
+  $('etat').textContent = fr((z.on === null ? 'Zone basse : donnée absente. ' : z.on ? 'Zone basse atteinte. ' : 'Pas en zone basse. ') + (n === 3 ? "3 signes sur 3 : les conditions d'une reprise sont réunies, sans garantie." : n === 2 ? 'Reprise possible, pas confirmée : 2 signes sur 3.' : `Reprise non confirmée : ${pl(n, 'signe')} sur 3.`));
+  $('liste-signes').replaceChildren(...S.map(s => el('article', 'signe', el('div', 'haut', el('h4', '', s.nom), el('span', 'badge ' + (s.on ? 'on' : 'vide'), s.on === null ? 'Inconnu' : s.on ? 'Allumé' : 'Éteint')), el('p', 'now', s.actuel), el('p', '', el('b', '', 'Il faut : '), s.condition + '.'), el('p', 'sous', s.sens))));
+  if (!T) return;
+  const e = T.entreesZone.filter(x => x.a365 !== null), pire = e.map(x => Math.abs(x.pire)), recente = T.entreesZone.find(x => x.a365 === null), c = T.creux.filter(x => !x.provisoire && x.deux?.jours > 0), J = c.map(x => x.deux.jours), M = c.map(x => x.deux.hausse);
+  const bilan = (n, l) => { const f = l.filter(x => x.a180 !== null), b = f.filter(x => x.a180 > 0).length; return `${n} signes sur 3 : ${l.length} allumages depuis 2018, prix plus haut 180 jours après dans ${b} cas sur ${f.length}` + (f.length < l.length ? ` (${l.length - f.length} trop récent pour juger).` : '.'); };
+  const top = chuteEnCours(), L = top ? T.alertes.deux.filter(x => x.d > top.sommet) : [], faux = L.filter(x => x.actuel < 0);
+  $('fiabilite').replaceChildren(
+    el('li', '', el('b', '', 'La zone basse arrive tôt. '), `Entre ${e[0].d.slice(0, 4)} et ${e[e.length - 1].d.slice(0, 4)}, le bitcoin y est entré ${e.length} fois. Un an après l'entrée, il était plus haut ${e.filter(x => x.a365 > 0).length} fois sur ${e.length}. Mais il avait d'abord encore perdu entre ${Math.min(...pire)} % et ${Math.max(...pire)} %.` + (recente ? ` L'entrée actuelle date du ${date(recente.d)}.` : '')),
+    el('li', '', el('b', '', 'La confirmation arrive tard. '), `Après les creux de ${c.map(x => x.creux.slice(0, 4)).join(', ').replace(/, (\d+)$/, ' et $1')}, 2 signes sur 3 se sont allumés ${Math.min(...J)} à ${Math.max(...J)} jours plus tard. Le prix était déjà remonté de ${Math.min(...M)} à ${Math.max(...M)} %.`),
+    el('li', '', el('b', '', 'Elle se trompe aussi. '), `${bilan(2, T.alertes.deux)} ${bilan(3, T.alertes.trois)} Un jour pris au hasard donne déjà ${T.suites[180].tous.gagnants} % de hausses.` + (faux.length > 1 && faux.length === L.length ? ` Depuis le sommet du ${date(top.sommet)}, 2 signes se sont allumés ${L.length} fois : à chaque fois, le prix est aujourd'hui plus bas.` : '')));
+}
+
+/* ---------- Historique ---------- */
+// Les textes des périodes passées sont figés. Tous les chiffres viennent de data/historique.json et data/test.json.
+const PERIODES = [{nom: 'Tout', de: '2018-01-01'},
+  {nom: '2018-2019', de: '2018-08-01', a: '2019-07-31', titre: 'Fin du bear market de 2018, accumulation, reprise', texte: "Du 6 septembre au 13 novembre 2018, le prix est resté entre 6 159 $ et 6 741 $. Ce calme ressemblait à un plancher. Il a cédé, et le prix a encore perdu la moitié en un mois. La vraie accumulation est venue après, de décembre à mars, sous 4 200 $."},
+  {nom: '2020', de: '2019-12-01', a: '2020-12-31', titre: 'Choc du Covid', texte: "Un krach éclair, pas une fin de bear market classique. Le bitcoin a perdu 38 % le 12 mars 2020, au lendemain de l'annonce de la pandémie. Pas de longue accumulation : 6 jours en zone basse, et le prix avait doublé 56 jours après le creux.", source: ['OMS, 11 mars 2020', 'https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020']},
+  {nom: '2021', de: '2021-01-01', a: '2022-01-31', titre: 'Deux sommets, un creux entre les deux', texte: "Après −53 %, le prix est reparti vers un nouveau sommet sans jamais passer en zone basse. Attendre ce signe aurait fait rater la reprise. Pendant la baisse, le 21 mai 2021, la Chine a appelé à réprimer le minage et les échanges de bitcoin.", source: ['CoinDesk, 21 mai 2021', 'https://sg.finance.yahoo.com/news/bitcoin-falls-china-calls-crackdown-151524970.html']},
+  {nom: '2022-2023', de: '2022-04-01', a: '2023-12-31', titre: 'Fin du bear market de 2022, accumulation, reprise', texte: "Du 18 juin au 7 novembre 2022, le prix est resté entre 18 507 $ et 24 426 $. Puis il a perdu 23 % en deux jours, pendant l'effondrement de la plateforme FTX, en faillite le 11 novembre. Le prix est remonté à 29 913 $ dès le 12 avril 2023, puis n'a plus avancé pendant six mois.", source: ['CFTC, régulateur américain', 'https://www.cftc.gov/PressRoom/SpeechesTestimony/johnsonstatment080824']},
+  {nom: '2024-2025', de: '2024-01-01', a: '2025-12-31', titre: "Bull market et sommet d'octobre 2025", texte: "Les ETF bitcoin sont autorisés aux États-Unis le 10 janvier 2024, avec un bitcoin à 46 818 $. Il culmine à 124 824 $ le 6 octobre 2025. Le score était haussier ce jour-là : il n'a pas prévenu.", source: ['SEC, 10 janvier 2024', 'https://www.sec.gov/newsroom/speeches-statements/gensler-statement-spot-bitcoin-011023']},
+  {nom: 'Maintenant', de: '2025-09-01', titre: 'La baisse actuelle', texte: "Le rebond d'août à octobre 2026 est monté jusqu'à 86 521 $ avant d'échouer. Début décembre 2026, le prix a chuté brutalement et a touché moins de 41 000 $ en séance. La presse cite des positions à levier liquidées, des sorties des ETF et la peur de l'informatique quantique.", source: ['Crypto Briefing, 5 décembre 2026', 'https://www.cryptobriefing.com/bitcoin-falls-below-41000-first-time-since-2024/']}];
+let per = 0, pos = null;
+const idx = d => Math.round((Date.parse(d) - Date.parse(H.debut)) / 864e5), dat = i => plus(H.debut, i), signe = i => H.score[i] === null ? null : H.score[i] >= 2 ? 1 : H.score[i] <= -2 ? -1 : 0;
+const scoreTexte = i => H.score[i] === null ? 'absent' : `${sg(H.score[i])}, ${nomVerdict(signe(i)).toLowerCase()}`;
+function periodes() {
+  $('periodes').replaceChildren(...PERIODES.map((p, i) => { const b = el('button', '', p.nom); b.type = 'button'; b.setAttribute('aria-pressed', i === per); b.onclick = () => { per = i; pos = null; periodes(); histo(); recit(); $('periodes').children[i].focus({preventScroll: true}); }; return b; }));
+}
+function lecture(i) {
+  const s = H.signes[i], n = [2, 4, 8].filter(k => s & k).length, F = Object.values(FAMILLES);
+  $('lecture').replaceChildren(el('b', '', date(dat(i))), el('span', '', dol(H.prix[i])), el('span', '', `Score ${scoreTexte(i)}`), el('span', '', H.mvrv[i] === null ? 'MVRV absent' : `MVRV ${dec(H.mvrv[i])}`, s & 1 ? ', zone basse' : ''), el('span', '', `${pl(n, 'signe')} sur 3`),
+    el('span', 'sous', F.map((x, k) => x.nom.split(' ')[0] + '\u00a0' + ['▼', '■', '▲', '?'][Math.floor(H.familles[i] / 4 ** (F.length - 1 - k)) % 4]).join('  ')));
+}
+function histo() {
+  const {de, a} = PERIODES[per], i0 = Math.max(0, idx(de)), i1 = Math.min(H.prix.length - 1, a ? idx(a) : H.prix.length - 1), n = i1 - i0, P = H.prix;
+  const boite = $('histo'), W = Math.max(280, boite.clientWidth), L = 52, DR = W - 8, haut = 14, HT = W < 600 ? 330 : 420, bas = HT - 40;
+  let lo = Infinity, hi = 0; for (let i = i0; i <= i1; i++) { lo = Math.min(lo, P[i]); hi = Math.max(hi, P[i]); }
+  lo *= W < 600 && n > 900 ? .66 : .84; hi *= 1.18; const x = i => L + (i - i0) / n * (DR - L), y = v => haut + Math.log(hi / v) / Math.log(hi / lo) * (bas - haut);
+  const s = document.createElementNS(NS, 'svg'); for (const [k, v] of Object.entries({width: W, height: HT, viewBox: `0 0 ${W} ${HT}`, role: 'img', tabindex: 0, 'aria-label': `Prix du bitcoin du ${date(dat(i0))} au ${date(dat(i1))}, avec le verdict du score. Flèches gauche et droite pour lire une date.`})) s.setAttribute(k, v);
+  // Suites de jours identiques : bandes de zone basse et ruban du verdict.
+  const bandes = (f, fait) => { for (let i = i0; i <= i1; i++) { const v = f(i); let j = i; while (j < i1 && f(j + 1) === v) j++; fait(v, x(i), x(Math.min(j + 1, i1))); i = j; } };
+  bandes(i => H.signes[i] & 1, (v, g, d) => v && sv(s, 'rect', {x: g, width: Math.max(1.5, d - g), y: haut, height: bas - haut, fill: 'var(--bleu-fond)'}));
+  const pas = hi / lo > 12 ? [1e3, 3e3, 1e4, 3e4, 1e5] : hi / lo > 6 ? [2e3, 5e3, 1e4, 2e4, 5e4, 1e5] : [3e3, 4e3, 6e3, 8e3, 1e4, 15e3, 2e4, 3e4, 4e4, 6e4, 8e4, 1e5, 12e4];
+  for (const v of pas) if (v > lo && v < hi) { sv(s, 'line', {x1: L, x2: DR, y1: y(v), y2: y(v), stroke: 'var(--line)'}); sv(s, 'text', {x: L - 6, y: y(v) + 4, 'text-anchor': 'end'}, fr(v / 1e3 + ' k$')); }
+  const an = n > 900, k = an ? 12 : n > 500 ? 3 : n > 330 ? 2 : 1, larg = an ? 38 : 76; let dernier = -99;
+  for (let i = i0; i <= i1; i++) { const d = dat(i), X = x(i); if (d.slice(8) !== '01' || (+d.slice(5, 7) - 1) % k) continue; sv(s, 'line', {x1: X, x2: X, y1: bas + 12, y2: bas + 17, stroke: 'var(--gris)'}); if (X - dernier < larg || X > W - larg / 2 || X < L - (an ? 1 : -14)) continue; dernier = X; sv(s, 'text', {x: X, y: HT - 6, 'text-anchor': 'middle'}, an ? d.slice(0, 4) : MOIS[+d.slice(5, 7) - 1] + ' ' + d.slice(2, 4)); }
+  bandes(signe, (v, g, d) => v !== null && sv(s, 'rect', {x: g, width: Math.max(.6, d - g), y: bas + 1, height: 10, fill: v > 0 ? 'var(--ok)' : v < 0 ? 'var(--bad)' : 'var(--gris)'}));
+  let m = '', c = '', somme = 0;
+  for (let i = 0; i <= i1; i++) { somme += P[i] - (i >= 200 ? P[i - 200] : 0); if (i < i0) continue; c += (c ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(P[i]).toFixed(1); const v = somme / 200; if (i >= 199 && v > lo && v < hi) m += (m ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }
+  if (m) sv(s, 'path', {d: m, fill: 'none', stroke: 'var(--gris)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4'});
+  sv(s, 'path', {d: c, fill: 'none', stroke: 'var(--fg)', 'stroke-width': n > 1500 ? 1.4 : 2, 'stroke-linejoin': 'round'});
+  const cur = sv(s, 'line', {y1: haut, y2: bas + 12, stroke: 'var(--bleu)', 'stroke-width': 1.5}), pt = sv(s, 'circle', {r: 5, fill: 'var(--bleu)', stroke: 'var(--panel)', 'stroke-width': 1.5});
+  // Repères, sans chevauchement
+  const pris = [], libre = b => b.x0 >= L && b.x1 <= W && b.y0 >= 0 && b.y1 < bas && !pris.some(q => b.x0 < q.x1 && b.x1 > q.x0 && b.y0 < q.y1 && b.y1 > q.y0), dans = e => idx(e.d) >= i0 && idx(e.d) <= i1;
+  for (const e of T ? T.alertes.deux.filter(dans) : []) { const X = x(idx(e.d)), Y = y(P[idx(e.d)]); sv(s, 'path', {d: `M${X - 6} ${Y + 17}L${X} ${Y + 7}L${X + 6} ${Y + 17}Z`, fill: 'var(--bleu)', stroke: 'var(--panel)', 'stroke-width': 1}); pris.push({x0: X - 6, x1: X + 6, y0: Y + 6, y1: Y + 18}); }
+  for (const e of H.cycles.filter(dans)) {
+    const X = x(idx(e.d)), Y = y(P[idx(e.d)]), bs = e.type === 'creux', v = ent(e.v) + ' $'; sv(s, 'circle', {cx: X, cy: Y, r: 4.5, fill: bs ? 'var(--ok)' : 'var(--bad)', stroke: 'var(--panel)', 'stroke-width': 1.5}); pris.push({x0: X - 5, x1: X + 5, y0: Y - 5, y1: Y + 5});
+    pose: for (const t of W < 600 && an ? [v] : [(bs ? 'creux ' : 'sommet ') + v, v]) { const l = t.length * 7.3, g = Math.max(L + 2, Math.min(W - l, X - l / 2)); for (const [x0, b] of [[g, Y + (bs ? 22 : -11)], [X + 9, Y + 5], [X - l - 9, Y + 5], [g, Y + (bs ? 38 : -27)]]) { const r = {x0, x1: x0 + l, y0: b - 12, y1: b + 3}; if (libre(r)) { sv(s, 'text', {x: x0 + l / 2, y: b, 'text-anchor': 'middle', class: 'fort'}, fr(t)); pris.push(r); break pose; } } }
+  }
+  const va = i => { pos = Math.max(i0, Math.min(i1, i)); cur.setAttribute('x1', x(pos)); cur.setAttribute('x2', x(pos)); pt.setAttribute('cx', x(pos)); pt.setAttribute('cy', y(P[pos])); lecture(pos); };
+  s.onpointermove = s.onpointerdown = e => va(i0 + Math.round((e.clientX - s.getBoundingClientRect().left - L) / (DR - L) * n));
+  s.onkeydown = e => { const p = {ArrowLeft: -1, ArrowRight: 1, PageUp: -30, PageDown: 30}[e.key]; if (p) { e.preventDefault(); va(pos + p); } };
+  boite.replaceChildren(s); va(pos ?? i1);
+}
+// Les étapes d'une période, dans l'ordre : ce qui s'est passé, et ce que disait le panel.
+function etapes({de, a}) {
+  const L = [], top = chuteEnCours(), add = (d, nom, repere) => { if (d >= de && (!a || d <= a)) L.push([d, nom, repere]); };
+  for (const c of T.creux) {
+    if (c.zone) { add(c.zone.d, 'Entrée en zone basse', c.zone.avance > 0 ? `encore ${pc(c.zone.restait)} avant le ${c.provisoire ? 'plus bas actuel' : 'creux'}` : c.zone.fin === H.fin ? 'toujours en cours' : 'au moment du creux'); if (c.zone.fin < H.fin) add(c.zone.fin, 'Sortie de la zone basse', `après ${pl(c.zone.jours, 'jour')} dedans`); }
+    add(c.creux, c.provisoire ? "Plus bas pour l'instant" : 'Creux', `${pc(c.chute)} depuis le sommet`);
+    if (c.double) add(c.double.d, 'Prix doublé', `${pl(c.double.jours, 'jour')} après le creux`);
+    if (c.verdict === -1 && c.sortieBaissier) add(c.sortieBaissier.d, 'Fin du verdict baissier', `${pc(c.sortieBaissier.hausse)} depuis le creux`);
+    if (c.haussier?.jours) add(c.haussier.d, 'Verdict haussier', `${pc(c.haussier.hausse)} depuis le creux`);
+  }
+  for (const [n, l] of [[2, T.alertes.deux], [3, T.alertes.trois]]) for (const x of l) add(x.d, `${n} signes sur 3 s'allument`, [x.a180 === null ? '' : `${pc(x.a180)} en 180 jours`, x.a180 === null || top && x.d > top.sommet ? `${pc(x.actuel)} aujourd'hui` : ''].filter(Boolean).join(', '));
+  for (const t of T.sommets) {
+    add(t.sommet, 'Sommet', `suivi de ${pc(t.chuteFinale)}` + (t.provisoire ? " pour l'instant" : ''));
+    if (t.finHaussier) add(t.finHaussier.d, 'Fin du verdict haussier', `${pc(t.finHaussier.perdu)} depuis le sommet`);
+    if (t.baissier) add(t.baissier.d, 'Verdict baissier', `${pc(t.baissier.perdu)} depuis le sommet`);
+  }
+  return L.sort((p, q) => p[0] < q[0] ? -1 : p[0] > q[0] ? 1 : 0);
+}
+const tableau = (tetes, lignes) => el('table', '', el('thead', '', el('tr', '', ...tetes.map(h => { const x = el('th', '', h); x.scope = 'col'; return x; }))), el('tbody', '', ...lignes.map(l => el('tr', '', ...l.map((c, i) => { const d = el('td', '', c); d.dataset.l = fr(tetes[i]); return d; })))));
+const pli = (titre, t) => { const d = el('details', 'chiffres', el('summary', '', titre), t); d.open = innerWidth > 720; return d; };
+function recit() {
+  if (!T) return; const p = PERIODES[per];
+  if (per) {
+    const t = el('p', '', p.texte); if (p.source) { const a = el('a', '', p.source[0]); a.href = p.source[1]; a.target = '_blank'; a.rel = 'noopener'; t.append(' Source\u00a0: ', a, '.'); }
+    return $('recit').replaceChildren(el('h3', '', p.titre), t, tableau(['Étape', 'Date', 'Prix', 'Repère', 'Score ce jour-là'], etapes(p).map(([d, nom, repere]) => [nom, date(d), dol(H.prix[idx(d)]), repere, scoreTexte(idx(d))])));
+  }
+  const mv = Object.fromEntries(T.mvrv.map(x => [x.d, x.mvrv])), C = T.creux, sur = C.filter(c => !c.provisoire), prov = C.find(c => c.provisoire), z = sur.filter(c => c.zone), sans = sur.filter(c => !c.zone), grands = sur.filter(c => c.chute <= -70), an = c => c.creux.slice(0, 4);
+  $('recit').replaceChildren(el('h3', '', 'Ce que montrent les cycles passés'), el('ul', 'points',
+    el('li', '', el('b', '', 'Un prix calme ne prouve pas que le creux est fait. '), "En 2018, il est resté 69 jours entre 6 159 $ et 6 741 $, puis il a perdu la moitié en un mois. En 2022, 143 jours entre 18 507 $ et 24 426 $, puis 23 % de moins en deux jours. La vraie accumulation ne se reconnaît qu'après."),
+    el('li', '', el('b', '', "Aucun cycle n'a ressemblé au précédent. "), `Jours passés en zone basse : ${z.map(c => `${c.zone.jours} autour du creux de ${an(c)}`).join(', ')}.` + (sans.length ? ` En ${sans.map(an).join(' et ')}, elle n'a pas été atteinte, et le prix est quand même reparti.` : '')),
+    prov && grands.length && prov.chute > Math.max(...grands.map(c => c.chute)) ? el('li', '', el('b', '', 'La baisse actuelle est moins profonde que les grandes précédentes. '), `${pc(prov.chute)} pour l'instant, contre ${grands.map(c => `${pc(c.chute)} en ${an(c)}`).join(' et ')}. Cela ne veut pas dire qu'elle ira aussi loin, mais rien ne l'exclut.`) : null),
+    el('div', '', pli('Les creux comparés', tableau(['Creux', 'Chute', 'Durée de la baisse', 'MVRV', 'Score ce jour-là', '2 signes sur 3', 'Prix doublé'], C.map(c => [`${jour(c.creux, 1)}, ${dol(c.prix)}` + (c.provisoire ? ' (provisoire)' : ''), pc(c.chute), pl(c.duree, 'jour'), dec(mv[c.creux] ?? c.mvrv), sg(c.score), c.deux ? (c.deux.jours ? `${pl(c.deux.jours, 'jour')} après, à ${pc(c.deux.hausse)}` : 'déjà allumés') : 'pas encore', c.double ? `${pl(c.double.jours, 'jour')} après` : 'pas encore']))),
+      pli('Les sommets comparés', tableau(['Sommet', 'MVRV', 'Score ce jour-là', 'Fin du verdict haussier', 'Chute finale'], T.sommets.map(s => [`${jour(s.sommet, 1)}, ${dol(s.prix)}`, dec(mv[s.sommet] ?? s.mvrv), sg(s.score), s.finHaussier ? `${pl(s.finHaussier.jours, 'jour')} après, à ${pc(s.finHaussier.perdu)}` : 'aucune', pc(s.chuteFinale) + (s.provisoire ? " pour l'instant" : '')])))));
+}
+
+/* ---------- Test ---------- */
+function resultats() {
+  const u = T.suites[180], g = [['Verdict baissier', 'baissier'], ['Verdict mitigé', 'mitige'], ['Verdict haussier', 'haussier'], ['Zone basse', 'zone'], ["N'importe quel jour", 'tous']];
+  $('suites').replaceChildren(tableau(['Ce jour-là', 'Évolution médiane', 'Part de hausses', 'Jours observés'], g.map(([n, k]) => [n, pc(u[k].mediane), u[k].gagnants + ' %', ent(u[k].jours)])));
+  const st = T.strategies.tout, f = [['Garder du bitcoin', 'garder'], ['Suivre la moyenne 200 jours seule', 'moyenne'], ['Investi, sauf verdict baissier', 'saufBaissier'], ['Investi seulement si haussier', 'siHaussier']];
+  $('strategies').replaceChildren(tableau(['Façon de faire', '1 000 $ de 2018 deviennent', 'Pire chute en route', 'Ordres'], f.map(([n, k]) => [n, dol(st[k].multiple * 1000), pc(st[k].chute), ent(st[k].ordres)])));
+  document.querySelectorAll('#suites,#strategies').forEach(d => { if (innerWidth > 720) d.parentElement.open = true; });
+  const sb = T.sensibilite.map(x => x.saufBaissier.multiple), p = T.sommets.map(s => s.finHaussier?.perdu).filter(x => x !== undefined).map(Math.abs), A = T.strategies['2018-2021'];
+  $('conclusions').replaceChildren(
+    el('li', '', el('b', '', 'Le score ne prévoit pas la suite. '), `180 jours après un verdict baissier, le prix avait fait ${pc(u.baissier.mediane)} (médiane), contre ${pc(u.haussier.mediane)} après un verdict haussier. Un score capable de prévoir aurait donné l'inverse.`),
+    el('li', '', el('b', '', 'Le suivre a rapporté plus que garder, mais ce peut être de la chance. '), `Investi sauf verdict baissier, 1 000 $ de 2018 deviennent ${dol(st.saufBaissier.multiple * 1000)}, contre ${dol(st.garder.multiple * 1000)} en gardant. Les mêmes décisions décalées au hasard font aussi bien ${T.hasard.saufBaissier} fois sur 100. Et de 2018 à 2021, il a fait moins bien que garder (×${dec(A.saufBaissier.multiple)} contre ×${dec(A.garder.multiple)}).`),
+    el('li', '', el('b', '', 'Il ne prévient pas des sommets. '), `Il était à ${[...new Set(T.sommets.map(s => sg(s.score)))].join(' ou ')} à chacun des ${T.sommets.length} sommets. Il a quitté « haussier » après une perte de ${Math.min(...p)} à ${Math.max(...p)} %.`),
+    el('li', '', el('b', '', 'La zone basse est le signe le plus intéressant. '), `Dans cette zone, le prix a fait ${pc(u.zone.mediane)} en 180 jours (médiane). Placée au hasard, elle fait aussi bien ${T.hasard.zone < 1 ? "moins d'une fois" : 'environ ' + Math.round(T.hasard.zone) + ' fois'} sur 100. Mais ces ${ent(u.zone.jours)} jours viennent de quelques baisses seulement, et le MVRV est connu justement parce qu'il a bien marqué les anciens creux.`),
+    el('li', '', el('b', '', 'Les réglages changent beaucoup le résultat. '), `Selon la variante, 1 000 $ deviennent entre ${dol(Math.min(...sb) * 1000)} et ${dol(Math.max(...sb) * 1000)}. Certaines variantes font mieux que les règles du panel. Les choisir après coup serait de la suroptimisation, donc les règles n'ont pas bougé.`));
+}
+
+/* ---------- ETF ---------- */
+function etf() {
+  const R = D.etf.filter(r => r.date > plus(D.etf[D.etf.length - 1].date, -30)).map(r => ({d: r.date, v: r.flux_musd})), g = $('etf');
+  $('cumul').textContent = `Du ${jour(R[0].d)} au ${jour(R[R.length - 1].d, 1)} : ${sg(R.reduce((s, r) => s + r.v, 0))} M$.`;
+  const W = Math.max(260, g.clientWidth - 26), h = 260, L = 48, lo = Math.floor(Math.min(0, ...R.map(r => r.v)) / 200) * 200, hi = Math.ceil(Math.max(0, ...R.map(r => r.v)) / 200) * 200 || 200, y = v => 8 + (hi - v) / (hi - lo) * (h - 32), w = (W - L) / R.length;
+  const s = document.createElementNS(NS, 'svg'); for (const [k, v] of Object.entries({width: W, height: h, viewBox: `0 0 ${W} ${h}`, role: 'img', 'aria-label': 'Flux nets quotidiens des ETF bitcoin américains'})) s.setAttribute(k, v);
+  const pas = hi - lo > 1600 ? 400 : 200; for (let t = Math.ceil(lo / pas) * pas; t <= hi; t += pas) { sv(s, 'line', {x1: L, x2: W, y1: y(t), y2: y(t), stroke: t ? 'var(--line)' : 'var(--mute)'}); sv(s, 'text', {x: L - 6, y: y(t) + 4, 'text-anchor': 'end'}, t ? sg(t) : '0'); }
+  const k = Math.ceil(R.length / Math.max(2, Math.floor((W - L) / 72)));
+  const bars = R.map((r, i) => { if (i % k === 0) sv(s, 'text', {x: Math.max(L + 22, Math.min(W - 24, L + w * (i + .5))), y: h - 4, 'text-anchor': 'middle'}, jour(r.d)); return sv(s, 'rect', {x: L + w * (i + .12), width: w * .76, y: y(Math.max(0, r.v)), height: Math.max(1, Math.abs(y(r.v) - y(0))), rx: 2, fill: r.v < 0 ? 'var(--bad)' : 'var(--ok)'}); });
+  const b = el('div', 'bulle'); b.hidden = true; g.replaceChildren(s, b);
+  s.onpointermove = s.onpointerdown = e => { const i = Math.max(0, Math.min(R.length - 1, Math.floor((e.clientX - s.getBoundingClientRect().left - L) / w))); b.textContent = jour(R[i].d) + ' : ' + sg(R[i].v) + ' M$'; b.hidden = false; b.style.top = '10px'; b.style.left = Math.max(4, Math.min(L + w * i - 40, g.clientWidth - b.offsetWidth - 6)) + 'px'; bars.forEach((q, j) => q.style.opacity = j === i ? 1 : .45); };
+  s.onpointerleave = () => { b.hidden = true; bars.forEach(q => q.style.opacity = 1); };
+}
+
+/* ---------- Chargement ---------- */
+const json = async f => { const r = await fetch(`data/${f}.json?t=${Math.floor(Date.now() / 6e4)}`); if (!r.ok) throw Error(f); return r.json(); };
+async function charge() {
+  try { const d = await json('live'); if (D?.genere === d.genere && H) return; D = d; haut(); etf(); if (T) signes(); } catch (e) { console.error(e); if (!D) $('maj').textContent = "Les données n'ont pas pu être chargées. Recharge la page."; return; }
+  try { [H, T] = await Promise.all([json('historique'), json('test')]); periodes(); histo(); recit(); resultats(); } catch (e) { console.error(e); if (!H) $('histo').textContent = "L'historique n'a pas pu être chargé."; }
+  signes();
+}
+async function btc() {
+  try { const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur&include_24hr_change=true'); if (!r.ok) throw 0; const b = (await r.json()).bitcoin; $('btc').textContent = `Bitcoin en direct : ${ent(b.eur)} € (${sg(b.eur_24h_change)} % en 24 h, CoinGecko, ${new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})})`; }
+  catch { $('btc').textContent ||= 'Prix du bitcoin en direct indisponible pour le moment.'; }
+}
+charge(); btc(); setInterval(charge, 6e5); setInterval(btc, 12e4);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { charge(); btc(); } });
+let l = innerWidth; addEventListener('resize', () => { if (innerWidth !== l) { l = innerWidth; if (D) etf(); if (H) histo(); } });
 </script></body></html>
