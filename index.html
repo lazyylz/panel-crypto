@@ -158,8 +158,8 @@ function carte(r) {
 /* ---------- Signes ---------- */
 const chuteEnCours = () => T.sommets.find(s => s.provisoire);
 function signes() {
-  const S = D.signes.map(s => ({...s, on: perime(s) ? null : s.allume})), z = S.find(s => s.id === 'zone'), n = S.filter(s => s.id !== 'zone' && s.on).length;
-  $('etat').textContent = fr((z.on === null ? 'Zone basse : donnée absente. ' : z.on ? 'Zone basse atteinte. ' : 'Pas en zone basse. ') + (n === 3 ? "3 signes sur 3 : les conditions d'une reprise sont réunies, sans garantie." : n === 2 ? 'Reprise possible, pas confirmée : 2 signes sur 3.' : `Reprise non confirmée : ${pl(n, 'signe')} sur 3.`));
+  const S = D.signes.map(s => ({...s, on: perime(s) ? null : s.allume})), z = S.find(s => s.id === 'zone'), n = S.filter(s => s.id !== 'zone' && s.on).length, inconnus = S.filter(s => s.id !== 'zone' && s.on === null).length;
+  $('etat').textContent = fr((z.on === null ? 'Zone basse : donnée absente. ' : z.on ? 'Zone basse atteinte. ' : 'Pas en zone basse. ') + (n === 3 ? "3 signes sur 3 : les conditions d'une reprise sont réunies, sans garantie." : n === 2 ? 'Reprise possible, pas confirmée : 2 signes sur 3.' : `Reprise non confirmée : ${pl(n, 'signe')} sur 3.`) + (inconnus ? ` Donnée trop ancienne pour ${pl(inconnus, 'signe')}.` : ''));
   $('liste-signes').replaceChildren(...S.map(s => el('article', 'signe', el('div', 'haut', el('h4', '', s.nom), el('span', 'badge ' + (s.on ? 'on' : 'vide'), s.on === null ? 'Inconnu' : s.on ? 'Allumé' : 'Éteint')), el('p', 'now', s.actuel), el('p', '', el('b', '', 'Il faut : '), s.condition + '.'), el('p', 'sous', s.sens))));
   if (!T) return;
   const e = T.entreesZone.filter(x => x.a365 !== null), pire = e.map(x => Math.abs(x.pire)), recente = T.entreesZone.find(x => x.a365 === null), c = T.creux.filter(x => !x.provisoire && x.deux?.jours > 0), J = c.map(x => x.deux.jours), M = c.map(x => x.deux.hausse);
@@ -215,7 +215,7 @@ function histo() {
   for (const e of T ? T.alertes.deux.filter(dans) : []) { const X = x(idx(e.d)), Y = y(P[idx(e.d)]); sv(s, 'path', {d: `M${X - 6} ${Y + 17}L${X} ${Y + 7}L${X + 6} ${Y + 17}Z`, fill: 'var(--bleu)', stroke: 'var(--panel)', 'stroke-width': 1}); pris.push({x0: X - 6, x1: X + 6, y0: Y + 6, y1: Y + 18}); }
   for (const e of H.cycles.filter(dans)) {
     const X = x(idx(e.d)), Y = y(P[idx(e.d)]), bs = e.type === 'creux', v = ent(e.v) + ' $'; sv(s, 'circle', {cx: X, cy: Y, r: 4.5, fill: bs ? 'var(--ok)' : 'var(--bad)', stroke: 'var(--panel)', 'stroke-width': 1.5}); pris.push({x0: X - 5, x1: X + 5, y0: Y - 5, y1: Y + 5});
-    pose: for (const t of W < 600 && an ? [v] : [(bs ? 'creux ' : 'sommet ') + v, v]) { const l = t.length * 7.3, g = Math.max(L + 2, Math.min(W - l, X - l / 2)); for (const [x0, b] of [[g, Y + (bs ? 22 : -11)], [X + 9, Y + 5], [X - l - 9, Y + 5], [g, Y + (bs ? 38 : -27)]]) { const r = {x0, x1: x0 + l, y0: b - 12, y1: b + 3}; if (libre(r)) { sv(s, 'text', {x: x0 + l / 2, y: b, 'text-anchor': 'middle', class: 'fort'}, fr(t)); pris.push(r); break pose; } } }
+    pose: for (const t of W < 600 && an ? [v] : [(e.confirme ? bs ? 'creux ' : 'sommet ' : bs ? 'plus bas ' : 'plus haut ') + v, v]) { const l = t.length * 7.3, g = Math.max(L + 2, Math.min(W - l, X - l / 2)); for (const [x0, b] of [[g, Y + (bs ? 22 : -11)], [X + 9, Y + 5], [X - l - 9, Y + 5], [g, Y + (bs ? 38 : -27)]]) { const r = {x0, x1: x0 + l, y0: b - 12, y1: b + 3}; if (libre(r)) { sv(s, 'text', {x: x0 + l / 2, y: b, 'text-anchor': 'middle', class: 'fort'}, fr(t)); pris.push(r); break pose; } } }
   }
   const va = i => { pos = Math.max(i0, Math.min(i1, i)); cur.setAttribute('x1', x(pos)); cur.setAttribute('x2', x(pos)); pt.setAttribute('cx', x(pos)); pt.setAttribute('cy', y(P[pos])); lecture(pos); };
   s.onpointermove = s.onpointerdown = e => va(i0 + Math.round((e.clientX - s.getBoundingClientRect().left - L) / (DR - L) * n));
