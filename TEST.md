@@ -97,3 +97,35 @@ Un candidat est retenu s'il remplit les quatre conditions :
 4. réussite supérieure à celle d'un jour quelconque aussi avant 2018, quand les données existent.
 
 Avec 12 candidats, un ou deux peuvent réussir par chance. Un candidat retenu serait affiché pour information, sans entrer dans le score.
+
+## Résultats de la deuxième question, 24 décembre 2026
+
+**Aucun candidat ne remplit les quatre conditions. Rien n'est ajouté au score ni aux signes.** Plus un signe tourne tôt, plus il se trompe.
+
+Retard en jours après chaque creux, puis fiabilité depuis 2018. « Déjà » : allumé avant le creux, donc sans information.
+
+| Indicateur | 2018 | 2020 | 2021 | 2022 | Réussite | Faux départs | Réussite avant 2018 |
+|---|---|---|---|---|---|---|---|
+| **2 signes sur 3 (panel)** | 94 | 48 | déjà | 90 | 8/11 (73 %) | 3/12 (25 %) | pas de données |
+| Moyenne 200 jours (dans le panel) | 108 | 48 | 20 | 65 | 5/7 (71 %) | 4/8 (50 %) | 2/4 |
+| Moyenne 50 jours | 22 | 35 | 5 | 56 | 12/20 (60 %) | 10/21 (48 %) | 9/11 |
+| Moyenne 100 jours | 66 | 48 | 10 | 64 | 9/14 (64 %) | 8/15 (53 %) | 6/8 |
+| RSI 14 jours au-dessus de 30 | déjà | 7 | 175 | 1 | 8/15 (53 %) | 8/15 (53 %) | 9/13 |
+| MACD hebdomadaire | 64 | déjà | 33 | déjà | 6/11 (55 %) | 6/11 (55 %) | 5/7 |
+| Rebond de 20 % | 5 | 7 | 6 | 65 | 10/15 (67 %) | 9/16 (56 %) | 7/8 |
+| MVRV au-dessus de 1 | 109 | 2 | 364 | déjà | 3/4 (75 %) | 1/4 (25 %) | 3/5 |
+| Rubans de hachage | 27 | 44 | 19 | 67 | 11/15 (73 %) | 7/15 (47 %) | 5/6 |
+| Puell au-dessus de 0,5 | 8 | 6 | déjà | déjà | 4/5 (80 %) | 1/5 (20 %) | 2/3 |
+| Sorties des plateformes | 40 | déjà | 10 | déjà | 12/19 (63 %) | 10/19 (53 %) | 10/14 |
+| Adresses actives | 67 | déjà | 260 | 7 | 7/9 (78 %) | 3/9 (33 %) | pas de données |
+| Financement positif | pas de données | 15 | déjà | 15 | 7/11 (64 %) | 3/11 (27 %) | pas de données |
+| AHR999 au-dessus de 0,45 | déjà | 12 | 373 | déjà | 7/8 (88 %) | 7/10 (70 %) | 4/4 |
+
+Un jour quelconque : 56 % de hausses à 180 jours depuis 2018, 75 % avant 2018.
+
+- **Les plus proches.** Les rubans de hachage passent les conditions 1, 2 et 4, mais avec presque deux fois plus de faux départs. Le financement passe la condition 1 et rate de peu les conditions 2 et 3, sur deux creux seulement.
+- **Le piège des signes rapides.** Pendant les baisses de 2018, 2021-2022 et 2025-2026, la moyenne 50 jours s'est allumée 9 fois avant le plus bas, et le prix a ensuite perdu 20 à 57 %.
+- **Seuil de faux départ.** Avec 10 ou 15 % au lieu de 20 %, le classement change un peu et l'avantage de « 2 signes sur 3 » se réduit (58 et 50 % de faux départs). Peu de cas, donc ces écarts sont fragiles.
+- **Non testés.** SOPR, prime Coinbase et liquidations : pas d'historique long gratuit. Seul repère trouvé : au creux de 2022, [Glassnode](https://research.glassnode.com/the-week-onchain-week-06-2023/) ne voyait le SOPR des détenteurs récents durablement au-dessus de 1 que début février 2023, soit au même moment que « 2 signes sur 3 ».
+
+Données : [Coin Metrics](https://github.com/coinmetrics/data) jusqu'au 23 mai 2026 pour les mineurs, les adresses et les plateformes, et jusqu'au 23 décembre 2026 pour le prix et le MVRV ; [Binance](https://data.binance.vision/) de janvier 2020 à novembre 2026 pour le financement. Les retards et la fiabilité de la moyenne 50 jours, des rubans et du financement ont été recalculés par un second programme, avec le même résultat.
