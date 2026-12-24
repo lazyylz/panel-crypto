@@ -19,6 +19,8 @@ jobs:
       url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -30,10 +32,13 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/live.json
-            git commit -m "Données du $(date -u +%F)" && git push
+            git commit -m "Données du $(date -u +%F)" 
+            git push || echo "::warning::Historique non enregistré, la page est quand même publiée"
           fi
       - run: mkdir _site && cp -r index.html data _site/
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
       - id: pages
         uses: actions/deploy-pages@v4
