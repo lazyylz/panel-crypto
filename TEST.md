@@ -1,4 +1,44 @@
-# Test sur le passé : protocole fixé avant de regarder les résultats
+# Version 3 : trois lectures séparées, sans note globale
+
+Protocole écrit le 25 décembre 2026, avant de programmer la version 3 et avant de calculer ses résultats. La version 2 (le score) et ses résultats sont conservés plus bas, sans retouche.
+
+## Pourquoi changer
+- **Problème.** Le score de la version 2 suivait moins bien les cycles que sa seule composante « prix ».
+- **Preuves.** Pendant les 5 grandes baisses depuis 2018, il disait « plutôt baissier » 23 % des jours. Le prix était sous sa moyenne 200 jours 73 % des jours. Il changeait d'avis 16 fois par an. Les 3 confirmations répétaient ses familles.
+- **Changement.** Trois lectures indépendantes : tendance, valorisation, contexte. Plus de total, plus de confirmations.
+- **Bénéfice attendu.** Moins d'éléments, aucun doublon, moins de changements d'avis.
+- **Nouveaux risques.** La moyenne 200 jours est en retard. Deux lectures peuvent se contredire, et c'est voulu.
+
+## Les règles
+- **Tendance.** Clôture du dernier dimanche (heure UTC) comparée à la moyenne des 200 clôtures qui finissent ce jour-là. Au-dessus : haussière. En dessous : baissière. La lecture ne change qu'une fois par semaine au plus.
+- **Valorisation.** MVRV sous 1 : basse. À partir de 2,07 : élevée. Entre les deux : intermédiaire. 2,07 est la limite du quart des jours les plus chers du 1er janvier 2018 au 24 décembre 2026. C'est un repère de description, figé ici, pas un seuil testé.
+- **Contexte.** Les 7 thèmes de la version 2, avec les mêmes seuils : inflation, emploi, Fed, taux, Bourse tech, ETF, stablecoins. Chacun est favorable, neutre ou défavorable au risque. Ils sont comptés, jamais additionnés en verdict.
+- **Donnée absente ou trop vieille.** Elle est affichée comme absente. Aucune autre donnée ne parle à sa place.
+
+## Ce que j'avais déjà vu
+Le passé depuis 2018 n'est pas une donnée neuve. L'audit du 25 décembre avait déjà mesuré la moyenne 200 jours lue le dimanche : 3,7 changements par an depuis 2018 et 2,5 de 2011 à 2017. La moyenne 200 jours et le MVRV sont connus parce qu'ils ont bien marqué les anciens cycles. Le vrai test commence le jour de la mise en ligne de cette version, dans `data/journal.jsonl`.
+
+## Questions, fixées avant le calcul
+1. **Retard.** À chaque sommet et à chaque creux, combien de jours avant que la tendance change, et quelle part du mouvement est déjà passée ?
+2. **Faux départs.** Un faux départ est un passage à « haussière » qui repasse à « baissière » à un prix plus bas. Combien sur combien ?
+3. **Suivre la tendance ou garder.** Décision à la clôture du dimanche, ordre à la clôture du lundi, 0,5 % par ordre. Multiple et pire chute, en partant de 2018, 2020, 2022, 2023 et 2025, et à part de 2011 à 2017.
+4. **Hasard.** Écart annuel entre suivre et garder, avec une fourchette à 90 % : 2 000 tirages par blocs de 90 jours consécutifs. Si la fourchette contient zéro, la conclusion est « le test ne permet pas de conclure ».
+5. **Sensibilité.** Lecture un autre jour de la semaine, moyenne sur 150 ou 250 jours, coût de 0 ou 1 % par ordre.
+6. **MVRV sous 1.** Résultat par entrée dans la zone (deux entrées sont séparées d'au moins 60 jours), et non par jour passé dedans.
+7. **XRP.** Mêmes règles de tendance, sans réglage propre. Comparaison avec le bitcoin entre les mêmes dates.
+
+Le contexte n'est pas testé comme signal. Les règles ne seront pas retouchées après avoir vu les réponses.
+
+---
+
+# Version 2 (retirée le 25 décembre 2026)
+
+> **Lecture corrigée le 25 décembre 2026.** Le texte ci-dessous est celui d'origine. Trois formules étaient trompeuses :
+> - « Le score ne prévoit pas la suite » : la bonne formule est « le test ne permet pas de conclure ». L'écart de 11 points entre verdict baissier et haussier a une fourchette à 90 % de −37 à +69 points.
+> - « +72 % en 180 jours » en zone basse compte chaque jour passé dans la zone, donc surtout quelques longs séjours. Par entrée (2011, 2014, 2018, 2020, 2022), c'est +4, −21, +90, +82 et −23 % : 3 hausses sur 5, médiane +4 %.
+> - « Protocole fixé avant » : vrai, mais les règles ont été choisies en 2026, en connaissant le passé et des indicateurs déjà célèbres.
+
+## Protocole de la version 2, fixé avant de regarder les résultats
 
 Écrit le 24 décembre 2026. Les règles et réglages sont ceux de `scripts/score.mjs`, enregistrés dans le dépôt avant le premier calcul sur l'historique.
 
