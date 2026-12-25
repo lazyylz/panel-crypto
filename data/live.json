@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-25T01:24:33.515Z",
+ "genere": "2026-12-25T22:34:55.649Z",
  "themes": [
   {
    "id": "prix",
@@ -18,7 +18,7 @@
    "biais": "bear",
    "avis": -1,
    "date": "2026-12-24",
-   "verifie": "2026-12-25T01:24:33.515Z",
+   "verifie": "2026-12-25T22:34:55.649Z",
    "expire": "2026-12-29"
   },
   {
@@ -38,7 +38,7 @@
    "biais": "bear",
    "avis": -1,
    "date": "2026-11-01",
-   "verifie": "2026-12-25T01:24:33.515Z",
+   "verifie": "2026-12-25T22:34:55.649Z",
    "expire": "2027-01-04"
   },
   {
@@ -58,7 +58,7 @@
    "biais": "neutre",
    "avis": 0,
    "date": "2026-11-01",
-   "verifie": "2026-12-25T01:24:33.515Z",
+   "verifie": "2026-12-25T22:34:55.649Z",
    "expire": "2027-01-04"
   },
   {
@@ -77,8 +77,8 @@
    "bascule": "Une baisse de taux, ou 6 mois sans hausse.",
    "biais": "bear",
    "avis": -1,
-   "date": "2026-12-24",
-   "verifie": "2026-12-25T01:24:33.515Z",
+   "date": "2026-12-25",
+   "verifie": "2026-12-25T22:34:55.649Z",
    "expire": "2027-01-04"
   },
   {
@@ -98,7 +98,7 @@
    "biais": "bear",
    "avis": -1,
    "date": "2026-12-22",
-   "verifie": "2026-12-25T01:24:33.515Z",
+   "verifie": "2026-12-25T22:34:55.649Z",
    "expire": "2027-01-04"
   },
   {
@@ -111,14 +111,14 @@
    "url1": "https://fred.stlouisfed.org/series/NASDAQCOM",
    "source2": "",
    "url2": "",
-   "valeur": "−9,3 %",
+   "valeur": "−8,7 %",
    "libelle": "écart du Nasdaq avec son plus haut sur 1 an (6 octobre 2026)",
-   "pourquoi": "Clôture à 25 029 points le 23 décembre 2026. La crypto suit souvent la Bourse tech, surtout quand elle baisse.",
+   "pourquoi": "Clôture à 25 187 points le 24 décembre 2026. La crypto suit souvent la Bourse tech, surtout quand elle baisse.",
    "bascule": "Au-dessus de 26 220 points : bull. Sous 24 840 : bear.",
    "biais": "neutre",
    "avis": 0,
-   "date": "2026-12-23",
-   "verifie": "2026-12-25T01:24:33.515Z",
+   "date": "2026-12-24",
+   "verifie": "2026-12-25T22:34:55.649Z",
    "expire": "2027-01-04"
   },
   {
@@ -131,15 +131,15 @@
    "url1": "https://bitcoinnewsoffice.com/etf-flows/",
    "source2": "Farside",
    "url2": "https://farside.co.uk/btc/",
-   "valeur": "−2,8 Md$",
+   "valeur": "−2,5 Md$",
    "libelle": "sorties nettes sur 30 jours glissants, ETF bitcoin américains",
-   "pourquoi": "Ces fonds cotés détiennent du bitcoin : quand les clients sortent, les fonds en vendent. Dernière séance, le 23 décembre 2026 : +19,8 M$.",
+   "pourquoi": "Ces fonds cotés détiennent du bitcoin : quand les clients sortent, les fonds en vendent. Dernière séance, le 24 décembre 2026 : +281,7 M$.",
    "bascule": "Un cumul sur 30 jours qui repasse au-dessus de −500 M$.",
    "biais": "bear",
    "avis": -1,
-   "date": "2026-12-23",
-   "verifie": "2026-12-25T01:24:33.515Z",
-   "expire": "2027-01-02"
+   "date": "2026-12-24",
+   "verifie": "2026-12-25T22:34:55.649Z",
+   "expire": "2027-01-03"
   },
   {
    "id": "adoption",
@@ -152,13 +152,13 @@
    "source2": "Blockchain.com",
    "url2": "https://www.blockchain.com/explorer/charts/n-unique-addresses",
    "valeur": "279 Md$",
-   "libelle": "stablecoins en circulation, −1,00 % sur 30 jours",
+   "libelle": "stablecoins en circulation, −0,98 % sur 30 jours",
    "pourquoi": "Les stablecoins (jetons calés sur le dollar) sont le cash du marché crypto. Adresses bitcoin utilisées : 547 517 par jour en moyenne sur 7 relevés (+11,6 % par rapport aux 7 d'avant). Elles sont là pour information et ne comptent pas dans l'avis.",
    "bascule": "Une variation de plus de 1 % en 30 jours, dans un sens ou dans l'autre.",
    "biais": "neutre",
    "avis": 0,
    "date": "2026-12-25",
-   "verifie": "2026-12-25T01:24:33.515Z",
+   "verifie": "2026-12-25T22:34:55.649Z",
    "expire": "2026-12-30"
   },
   {
@@ -173,12 +173,12 @@
    "url2": "",
    "valeur": "9,0 Md$",
    "libelle": "volés sur 12 mois, selon la liste de DefiLlama",
-   "pourquoi": "Contre 2,7 Md$ les 12 mois d'avant. Plus gros vol : Binance CEX (6,4 Md$). Sur les 30 derniers jours : 110 M$. Les totaux varient d'une source à l'autre.",
+   "pourquoi": "Contre 2,7 Md$ les 12 mois d'avant. Plus gros vol : Binance CEX (6,4 Md$). Sur les 30 derniers jours : 114 M$. Les totaux varient d'une source à l'autre.",
    "bascule": "Plusieurs mois calmes.",
    "biais": "bear",
    "avis": -1,
-   "date": "2026-12-22",
-   "verifie": "2026-12-25T01:24:33.515Z",
+   "date": "2026-12-25",
+   "verifie": "2026-12-25T22:34:55.649Z",
    "expire": "2027-01-04"
   },
   {
@@ -226,16 +226,16 @@
    "nom": "Zone basse",
    "allume": true,
    "condition": "MVRV sous 1",
-   "actuel": "MVRV à 0,95",
+   "actuel": "MVRV à 1,00",
    "sens": "Le MVRV divise le prix par le prix moyen auquel les bitcoins ont changé de mains pour la dernière fois. Sous 1, le détenteur moyen est en perte. C'est rare et souvent proche d'un creux, mais le prix peut encore baisser.",
-   "expire": "2026-12-28"
+   "expire": "2026-12-29"
   },
   {
    "id": "argent",
    "nom": "L'argent revient",
    "allume": false,
    "condition": "stablecoins en hausse sur 30 jours, et pas plus de 500 M$ sortis des ETF",
-   "actuel": "stablecoins −1,00 %, ETF −2,8 Md$",
+   "actuel": "stablecoins −0,98 %, ETF −2,5 Md$",
    "sens": "Pour que la hausse dure, il faut du cash qui entre.",
    "expire": "2026-12-30"
   },
@@ -244,7 +244,7 @@
    "nom": "Le contexte se détend",
    "allume": false,
    "condition": "taux à 10 ans sous 4,5 % (ou en net recul), et Nasdaq à moins de 5 % de son plus haut",
-   "actuel": "10 ans à 5,02 %, Nasdaq à −9,3 %",
+   "actuel": "10 ans à 5,02 %, Nasdaq à −8,7 %",
    "sens": "La crypto suit souvent la Bourse tech, et des taux élevés rendent le risque moins attirant.",
    "expire": "2027-01-04"
   },
@@ -378,6 +378,10 @@
   {
    "date": "2026-12-23",
    "flux_musd": 19.8
+  },
+  {
+   "date": "2026-12-24",
+   "flux_musd": 281.7
   }
  ]
 }
