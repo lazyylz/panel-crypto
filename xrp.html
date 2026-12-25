@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>XRP : où en est-on ?</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#130e0c" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="preload" href="polices/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="polices/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="commun.js"><link rel="modulepreload" href="regles.js"><link rel="stylesheet" href="style.css">
+</head><body><main>
+<header class="une" id="une">
+<div class="cadre tete"><nav class="pages" aria-label="Pages"><a href="./">Bitcoin et marché</a><a href="xrp.html" aria-current="page">XRP</a></nav><p class="maj" id="maj">Chargement des données…</p></div>
+<div class="cadre titre"><h1>Où en est XRP ?</h1><p class="direct" id="direct"></p></div>
+<div class="cadre trio" id="trio"></div>
+<p class="cadre manques" id="manques" hidden></p>
+<svg class="courbe" id="courbe" viewBox="0 0 1000 1000" preserveAspectRatio="none" role="img" aria-label="Prix de XRP"></svg>
+<div class="socle"><div class="cadre"><div class="bouts" id="bouts"></div></div></div>
+</header>
+<nav class="aller" aria-label="Sections"><div class="cadre"><a href="#duel">Face au bitcoin</a><a href="#historique">Historique</a><a href="#test">Test</a><a href="#limites">Ce qui manque</a></div></nav>
+<p class="cadre avertir"><span id="avertir">Cette page décrit XRP. Elle ne dit pas quand acheter ou vendre.</span></p>
+
+<section class="part" id="duel" style="padding-top:24px"><div class="cadre">
+<div class="tete-part"><h2>XRP face au bitcoin</h2><p class="sous">Les deux courbes partent de 100 au début de la période. Glisse dessus pour lire une date.</p></div>
+<div class="periodes" id="p-duel" role="group" aria-label="Période"></div>
+<div class="lecture" id="l-duel" aria-live="polite" style="min-height:66px"></div>
+<div class="trace" id="g-duel"></div>
+<ul class="legende"><li><i style="width:20px;height:3px;background:var(--bear)"></i>XRP</li><li><i style="width:20px;height:3px;background:var(--encre)"></i>bitcoin</li></ul>
+<div class="duo" style="margin-top:44px"><div><h3>Mouvement par mouvement</h3><p class="sous" style="margin-top:10px">Entre les grands sommets et creux du bitcoin, qui ne se connaissent qu'après coup.</p></div><div><div id="phases"></div><ul class="points" id="lecon" style="margin-top:24px"></ul></div></div>
+</div></section>
+
+<section class="part" id="historique" style="padding-top:0"><div class="cadre">
+<div class="tete-part"><h2>XRP depuis 2018</h2><p class="sous">Même règle de tendance que pour le bitcoin, sans réglage propre à XRP.</p></div>
+<div class="periodes" id="p-histo" role="group" aria-label="Période"></div>
+<div class="lecture" id="l-histo" aria-live="polite" style="min-height:66px"></div>
+<div class="trace" id="g-histo"></div>
+<ul class="legende">
+<li><i style="width:20px;height:3px;background:var(--encre)"></i>prix de clôture (échelle logarithmique)</li>
+<li><i style="width:20px;height:0;border-top:2px dashed var(--neutre)"></i>moyenne des 200 derniers jours</li>
+<li><i style="width:10px;height:10px;border-radius:9px;background:var(--bear)"></i>sommet</li>
+<li><i style="width:10px;height:10px;border-radius:9px;background:var(--bull)"></i>creux</li>
+<li><span style="display:flex;gap:2px"><i style="width:9px;height:11px;background:var(--bear)"></i><i style="width:9px;height:11px;background:var(--bull)"></i></span>tendance baissière, haussière</li>
+</ul>
+</div></section>
+
+<section class="part" id="test" style="padding-top:0"><div class="cadre duo">
+<div class="tete-part"><h2>Ce que vaut la tendance sur XRP</h2><p class="sous">Calculé depuis le 1er janvier 2018, avec les mêmes règles et les mêmes coûts que pour le bitcoin.</p></div>
+<div id="resultats"></div>
+</div></section>
+
+<section class="bande part" id="limites"><div class="cadre">
+<h2>Ce que cette page ne dit pas</h2>
+<ul class="points methode">
+<li><b>Pas de lecture « bas ou élevé ».</b> <span id="mvrv"></span></li>
+<li><b>Le poids de Ripple.</b> L'entreprise déclarait détenir environ 36,8 milliards de XRP au 30 septembre 2026, dont 31,7 milliards bloqués, sur 100 milliards créés au départ. Jusqu'à 1 milliard se débloque chaque mois, et une grande partie est rebloquée. Ce que Ripple vend ou garde pèse sur le prix, et cette page ne le mesure pas. Sources : <a href="https://finance.biggo.com/news/81f04945-23b0-4933-8463-48adf4a5abb8">BigGo Finance, 17 décembre 2026</a>, <a href="https://crypto-economy.com/ripple-re-locks-700m-xrp-until-2029/">Crypto Economy</a>.</li>
+<li><b>Le contexte.</b> La macro et la liquidité sont les mêmes pour tous : elles sont sur la <a href="./#contexte">page principale</a>. Leur effet propre sur XRP n'a pas été testé.</li>
+<li><b>Peu de recul.</b> XRP a une seule histoire, avec un procès de plusieurs années et des hausses très courtes. Aucun résultat ici ne garantit la suite.</li>
+<li><b>Journal.</b> La tendance et le prix de XRP sont enregistrés dans le même <a href="./#journal">journal</a> que le bitcoin, sans réécriture.</li>
+<li><b>Source.</b> Prix et MVRV : <a href="https://coinmetrics.io/community-network-data/">Coin Metrics</a> (licence CC BY-NC 4.0). Prix en direct : CoinGecko.</li>
+</ul>
+</div></section>
+</main>
+<script type="module">
+import {plus} from './regles.js';
+import * as C from './commun.js';
+const {$, el, fr, dol, pc, pl, ent, sg, dec, jour, date, absent, point, tableau, json, BIAIS} = C;
+let D = null, H = null, B = null;
+const idx = d => C.idx(H, d), dat = i => C.dat(H, i), evol = (v, a, b) => Math.round((v[b] / v[a] - 1) * 100), etendue = l => `${Math.min(...l)} à ${Math.max(...l)}`, x2 = v => '×' + dec(v);
+
+/* ---------- Premier écran ---------- */
+function haut() {
+  const X = D.xrp ?? {}, t = absent(X.tendance) ? null : X.tendance, ph = H?.test.phases, top = ph?.filter(p => p.sens === 'sommet').at(-1), fin = H ? H.prix.length - 1 : 0, a = top && idx(top.de);
+  $('une').className = 'une ' + (t ? BIAIS[t.avis] : 'neutre'); $('maj').textContent = C.majTexte(D.genere, t?.jour.d);
+  $('trio').replaceChildren(
+    C.lecture('Tendance', t ? C.TENDANCE[t.avis] : 'Absente', t ? C.ditTendance(t, 'XRP') : 'Le prix de XRP manque.'),
+    C.lecture('Face au bitcoin', H ? pc(evol(H.prix, a, fin)) : '…', H ? `depuis le ${jour(top.de, 1)}, sommet du bitcoin. Lui : ${pc(evol(H.btc, a, fin))}.` : ''),
+    C.lecture('Valorisation', 'Pas de lecture', 'La mesure utilisée pour le bitcoin ne marche pas pour XRP.'));
+  C.manques([['prix de XRP', X.tendance]]);
+  if (H) $('avertir').textContent = fr(`Cette page décrit XRP. Elle ne dit pas quand acheter ou vendre. La règle de tendance s'est souvent trompée ici : ${H.test.passages.faux} faux départs sur ${H.test.passages.finis} depuis 2018.`);
+}
+
+/* ---------- Face au bitcoin ---------- */
+const DUEL = [{nom: 'Tout', de: '2018-01-01'}, {nom: '2018-2019', de: '2018-12-15', a: '2020-03-12'}, {nom: '2020-2021', de: '2020-03-12', a: '2021-11-08'}, {nom: '2022-2025', de: '2022-11-09', a: '2025-10-06'}, {nom: 'Maintenant', de: '2025-10-06'}], HISTO = [{nom: 'Tout', de: '2018-01-01'}, {nom: '2018-2019', de: '2018-01-01', a: '2019-12-31'}, {nom: '2020-2021', de: '2020-01-01', a: '2021-12-31'}, {nom: '2022-2023', de: '2022-01-01', a: '2023-12-31'}, {nom: '2024-2025', de: '2024-01-01', a: '2025-12-31'}, {nom: 'Maintenant', de: '2025-07-01'}];
+let pd = 0, ph = 0, posD = null, posH = null;
+const bornes = p => ({i0: Math.max(0, idx(p.de)), i1: Math.min(H.prix.length - 1, p.a ? idx(p.a) : H.prix.length - 1)});
+function duel() {
+  C.boutons($('p-duel'), DUEL.map(p => p.nom), pd, i => { pd = i; posD = null; duel(); }); const {i0, i1} = bornes(DUEL[pd]);
+  C.grapheDuo($('g-duel'), H, {i0, i1, pos: posD, series: [{v: H.btc, trait: 'var(--encre)', nom: 'Bitcoin'}, {v: H.prix, trait: 'var(--bear)', nom: 'XRP'}], va: i => { posD = i; $('l-duel').replaceChildren(el('div', 'lu', el('b', '', `XRP ${pc(evol(H.prix, i0, i))}`), el('span', '', `bitcoin ${pc(evol(H.btc, i0, i))}`)), el('span', '', `du ${date(dat(i0))} au ${date(dat(i))}`)); }});
+}
+function histo() {
+  C.boutons($('p-histo'), HISTO.map(p => p.nom), ph, i => { ph = i; posH = null; histo(); }); const {i0, i1} = bornes(HISTO[ph]);
+  C.graphePrix($('g-histo'), H, {i0, i1, pos: posH, nom: 'Prix de XRP', va: i => { posH = i; $('l-histo').replaceChildren(el('div', 'lu', el('b', '', dol(H.prix[i])), el('span', '', date(dat(i)))), el('span', '', `Tendance ${H.tendance[i] === null ? 'absente' : C.TENDANCE[H.tendance[i]].toLowerCase()}`)); }});
+}
+function phases() {
+  const P = H.test.phases, finis = P.filter(p => !p.provisoire), b = finis.filter(p => p.sens === 'creux'), h = finis.filter(p => p.sens === 'sommet'), mieux = b.filter(p => p.xrp > p.btc).length;
+  $('phases').replaceChildren(tableau(['Période', 'Bitcoin', 'XRP'], P.map(p => [`${jour(p.de, 1)} au ${jour(p.a, 1)}` + (p.provisoire ? ' (provisoire)' : ''), pc(p.btc), pc(p.xrp)])));
+  $('lecon').replaceChildren(
+    point("Une reprise du bitcoin n'entraîne pas forcément XRP.", `Pendant ${b.length} grandes hausses du bitcoin, XRP a fait mieux ${mieux} fois. La première, de décembre 2018 à juin 2019, l'a presque laissé sur place : ${pc(b[0].xrp)} contre ${pc(b[0].btc)}.`),
+    point('Dans les baisses, XRP ne protège pas.', `Il a perdu ${etendue(h.map(p => Math.abs(p.xrp)))} % pendant celles du bitcoin. Détenir les deux, c'est surtout prendre deux fois le même risque.`));
+}
+
+/* ---------- Test ---------- */
+function resultats() {
+  const T = H.test, S = T.sommets.filter(s => s.bascule), P = T.passages, h = T.hasard, d = T.departs, zero = h.bas < 0 && h.haut > 0;
+  $('resultats').replaceChildren(el('ul', 'points',
+    point('Elle se trompe encore plus que sur le bitcoin.', `La tendance de XRP est devenue haussière ${P.finis} fois, puis de nouveau baissière. Dans ${P.faux} cas, le prix avait baissé entre les deux. Elle change de sens ${dec(P.parAn, 1)} fois par an environ.`),
+    point('Elle arrive tard.', `Après les ${S.length} sommets de XRP, elle est devenue baissière quand le prix avait déjà perdu ${etendue(S.map(s => Math.abs(s.bascule.perdu)))} %.`),
+    point(d[0].suivre.multiple < d[0].garder.multiple ? 'La suivre a fait pire que garder depuis 2018.' : 'La suivre a fait mieux que garder depuis 2018.', `Écart moyen : ${sg(h.ecart)} points par an, entre ${sg(h.bas)} et ${sg(h.haut)} dans 90 % des tirages au hasard. ${zero ? 'Zéro est dedans : le test ne permet pas de conclure.' : ''}`)),
+    el('div', 'tableau', tableau(['Départ', 'Garder XRP', 'Pire chute', 'Suivre la tendance', 'Pire chute en suivant', 'Ordres'], d.map(x => [`1er janvier ${x.de.slice(0, 4)}`, x2(x.garder.multiple), pc(x.garder.chute), x2(x.suivre.multiple), pc(x.suivre.chute), ent(x.suivre.ordres)])), el('p', 'sous apres', 'Sous ×1, on perd : ×0,50 veut dire que la moitié de la mise a disparu. Ordre à la clôture du lundi, 0,5 % de coût par ordre, hors impôts.')));
+  const m = D.xrp?.mvrv; $('mvrv').textContent = fr(`Le MVRV de XRP est passé sous 1 pendant ${T.sousUn} % des jours depuis 2018, contre ${B ? B.zone.part : 'environ 10'} % pour le bitcoin. Pour lui, ce seuil ne signale donc rien de rare. Il est aussi faussé par les jetons de Ripple, qui bougent sans être vendus.` + (absent(m) ? ' Donnée absente aujourd\'hui.' : ` Pour information : ${dec(m.mvrv)} le ${date(m.d)}.`));
+}
+async function charge() {
+  try { const d = await json('live'); if (D?.genere === d.genere && H) return; D = d; haut(); } catch (e) { console.error(e); if (!D) $('maj').textContent = "Les données n'ont pas pu être chargées. Recharge la page."; return; }
+  try { [H, B] = await Promise.all([json('xrp'), json('test').catch(() => null)]); haut(); const top = H.test.phases.filter(p => p.sens === 'sommet').at(-1); C.courbeHaute(H, idx(top.de), 'le ', 'Prix de XRP'); duel(); histo(); phases(); resultats(); } catch (e) { console.error(e); if (!H) { for (const g of ['g-histo', 'g-duel', 'resultats']) $(g)?.replaceChildren(C.el('p', 'echec', "L'historique n'a pas pu être chargé. Recharge la page.")); $('courbe').style.display = $('bouts').style.display = 'none'; } }
+}
+const prix = () => C.direct('ripple', 'XRP');
+charge(); prix(); setInterval(charge, 6e5); setInterval(prix, 12e4);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { charge(); prix(); } });
+C.redessine(() => { if (H) { duel(); histo(); C.centre($('p-duel')); C.centre($('p-histo')); } }); C.suivreSections();
+</script></body></html>
