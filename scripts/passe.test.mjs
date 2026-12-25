@@ -66,5 +66,5 @@ test('Farside : parenthèses négatives, séance incomplète et lignes de total 
 test('contrôle des ETF : accord, écart, fonds manquant, source de contrôle absente', () => {
   const s = [1, 2, 3, 4].map((v, i) => ({d: plus('2026-12-15', i), v, complet: true}));
   assert.equal(controleEtf(s, s).ok, true); assert.equal(controleEtf(s, s.map((x, i) => i ? x : {...x, v: 50})).ok, false);
-  assert.equal(controleEtf(s, undefined).ok, null); assert.match(controleEtf(s, undefined).texte, /impossible/); assert.equal(controleEtf(s.map((x, i) => ({...x, complet: i !== 2})), s).ok, false);
+  assert.equal(controleEtf(s, undefined).ok, null); assert.match(controleEtf(s, undefined).texte, /une seule source, sans contrôle/); assert.equal(controleEtf(s.map((x, i) => ({...x, complet: i !== 2})), s).ok, false);
 });
