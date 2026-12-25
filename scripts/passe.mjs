@@ -1,13 +1,16 @@
-// Le test sur le passé décrit dans TEST.md. Mêmes règles que le panel, sans copie.
-import {etat, plus, REGLAGES, FAMILLES} from './score.mjs';
+// Le test sur le passé de la version 3, décrit dans TEST.md. Mêmes règles que le panel, sans copie.
+import {etat, lectures, valorisation, plus, REGLAGES, VERSION} from './regles.mjs';
 
-export const COUT = 0.005;
+export const COUT = 0.005, DEBUT = '2018-01-01';
 const arr = (v, n = 1) => v === null || !Number.isFinite(v) ? null : Math.round(v * 10 ** n) / 10 ** n;
 const mediane = l => { if (!l.length) return null; const s = [...l].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-const nbSignes = s => (s.argent ? 1 : 0) + (s.contexte ? 1 : 0) + (s.prix ? 1 : 0);
+const jours = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const evol = (a, b, n = 0) => arr((b / a - 1) * 100, n), net = v => v < 100 ? arr(v, 4) : Math.round(v);
 
-export function serie(S, debut, options) {
-  return S.btc.filter(x => x.d >= debut).map(x => { const e = etat(S, x.d, options); return {d: x.d, p: x.v, total: e.total, verdict: e.verdict, familles: e.familles, signes: e.signes, n: nbSignes(e.signes), mvrv: e.themes.valorisation?.mvrv ?? null, themes: e.themes}; });
+// Un jour garde la lecture du dernier dimanche connu : [{d, p, tendance, mvrv, valo}].
+export function parJour(prix, mvrv = [], R = REGLAGES) {
+  const L = lectures(prix, R), M = new Map(mvrv.map(x => [x.d, x])); let k = -1;
+  return prix.map(x => { while (k + 1 < L.length && L[k + 1].d <= x.d) k++; const m = M.get(plus(x.d, -1)); return {d: x.d, p: x.v, tendance: k < 0 ? null : L[k].avis, mvrv: m?.v ?? null, valo: m ? valorisation([m], R).etat : null}; });
 }
 
 // Sommets (suivis d'une perte d'au moins 50 %) et creux (suivis d'un doublement), en prix de clôture.
@@ -21,137 +24,122 @@ export function cycles(btc) {
   return r;
 }
 
-const jours = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
-// Ce que disait le panel à chaque creux, et quand il a changé ensuite.
+/* ---------- 1. Retard aux sommets et aux creux ---------- */
+
+const premier = (suite, sens) => suite.find(j => j.tendance === sens) ?? null;
 export function auxCreux(J, C) {
-  return C.map((c, i) => [c, C[i - 1], C[i + 1]]).filter(([c]) => c.type === 'creux' && c.d >= J[0].d).map(([c, avant, apres]) => {
-    const k = J.findIndex(j => j.d === c.d), fin = apres ? J.findIndex(j => j.d === apres.d) : J.length - 1, suite = J.slice(k, fin + 1);
-    const premier = f => { const j = suite.find(f); return j ? {d: j.d, jours: jours(c.d, j.d), hausse: arr((j.p / c.v - 1) * 100, 0), reste: apres ? arr((apres.v / j.p - 1) * 100, 0) : null} : null; };
-    const baisse = J.slice(Math.max(0, J.findIndex(j => j.d >= avant.d)), k + 31), z = baisse.find(j => j.signes.zone), dedans = z ? J.slice(J.indexOf(z), fin + 1).filter(j => j.signes.zone) : [];
-    return {creux: c.d, prix: Math.round(c.v), provisoire: !c.confirme, sommet: avant.d, prixSommet: Math.round(avant.v), chute: arr((c.v / avant.v - 1) * 100, 0), duree: jours(avant.d, c.d),
-      score: J[k].total, verdict: J[k].verdict, mvrv: arr(J[k].mvrv, 2), signes: J[k].n,
-      zone: z ? {d: z.d, avance: jours(z.d, c.d), restait: z.d < c.d ? arr((c.v / z.p - 1) * 100, 0) : 0, fin: dedans[dedans.length - 1].d, jours: dedans.length} : null,
+  return C.map((c, i) => [c, C[i - 1], C[i + 1]]).filter(([c, a]) => c.type === 'creux' && a && c.d >= J[0].d).map(([c, avant, apres]) => {
+    const k = J.findIndex(j => j.d === c.d), fin = apres ? J.findIndex(j => j.d === apres.d) : J.length - 1, b = premier(J.slice(k, fin + 1), 1);
+    const baisse = J.slice(Math.max(0, J.findIndex(j => j.d >= avant.d)), k + 31), z = baisse.find(j => j.valo === 'basse'), dedans = z ? J.slice(J.indexOf(z), fin + 1).filter(j => j.valo === 'basse') : [];
+    return {creux: c.d, prix: net(c.v), provisoire: !c.confirme, sommet: avant.d, prixSommet: net(avant.v), chute: evol(avant.v, c.v), duree: jours(avant.d, c.d), tendance: J[k].tendance, mvrv: arr(J[k].mvrv, 2),
+      zone: z ? {d: z.d, avance: jours(z.d, c.d), restait: z.d < c.d ? evol(z.p, c.v) : 0, fin: dedans[dedans.length - 1].d, jours: dedans.length} : null,
       double: c.confirme ? {d: c.confirme, jours: jours(c.d, c.confirme)} : null,
-      sortieBaissier: premier(j => j.verdict !== null && j.verdict >= 0), haussier: premier(j => j.verdict === 1), deux: premier(j => j.n >= 2), trois: premier(j => j.n === 3),
-      sommetSuivant: apres?.d ?? null, hausseTotale: apres ? arr((apres.v / c.v - 1) * 100, 0) : null};
+      bascule: b ? {d: b.d, jours: jours(c.d, b.d), hausse: evol(c.v, b.p), reste: apres ? evol(b.p, apres.v) : null} : null, sommetSuivant: apres?.d ?? null, hausseTotale: apres ? evol(c.v, apres.v) : null};
   });
 }
-
-// Même question aux sommets : le panel a-t-il prévenu ?
 export function auxSommets(J, C) {
   return C.map((c, i) => [c, C[i + 1]]).filter(([c, b]) => c.type === 'sommet' && b && c.d >= J[0].d).map(([c, b]) => {
-    const k = J.findIndex(j => j.d === c.d), suite = J.slice(k, J.findIndex(j => j.d === b.d) + 1);
-    const premier = f => { const j = suite.find(f); return j ? {d: j.d, jours: jours(c.d, j.d), perdu: arr((j.p / c.v - 1) * 100, 0)} : null; };
-    return {sommet: c.d, prix: Math.round(c.v), score: J[k].total, verdict: J[k].verdict, mvrv: arr(J[k].mvrv, 2), finHaussier: premier(j => j.verdict < 1), baissier: premier(j => j.verdict === -1), chuteFinale: arr((b.v / c.v - 1) * 100, 0), provisoire: !b.confirme};
+    const k = J.findIndex(j => j.d === c.d), t = premier(J.slice(k, J.findIndex(j => j.d === b.d) + 1), -1);
+    return {sommet: c.d, prix: net(c.v), tendance: J[k].tendance, mvrv: arr(J[k].mvrv, 2), bascule: t ? {d: t.d, jours: jours(c.d, t.d), perdu: evol(c.v, t.p)} : null, chuteFinale: evol(c.v, b.v), provisoire: !b.confirme};
   });
 }
-// Acheter dès l'entrée dans la zone basse : ce qui suit. Deux entrées sont séparées d'au moins 60 jours hors zone.
+// Part des jours où la tendance était du bon côté, entre des sommets et des creux datés après coup.
+export function accord(J, C) {
+  const n = {sommet: [0, 0], creux: [0, 0]};
+  C.forEach((c, i) => { const fin = C[i + 1]?.d; if (!fin) return; for (const j of J) if (j.d >= c.d && j.d < fin && j.tendance !== null) { n[c.type][1]++; if (j.tendance === (c.type === 'sommet' ? -1 : 1)) n[c.type][0]++; } });
+  return {baisses: arr(n.sommet[0] / n.sommet[1] * 100, 0), hausses: arr(n.creux[0] / n.creux[1] * 100, 0)};
+}
+
+/* ---------- 2. Faux départs ---------- */
+
+// Chaque passage à « haussière », jusqu'au retour à « baissière ». Faux départ : le prix a baissé entre les deux.
+export function passages(J) {
+  const r = []; let changements = 0;
+  for (let i = 1; i < J.length; i++) {
+    if (J[i - 1].tendance === null || J[i].tendance === J[i - 1].tendance) continue; changements++;
+    if (J[i].tendance === 1) r.push({d: J[i].d, prix: net(J[i].p), fin: null, evolution: null}); else if (r.length) Object.assign(r[r.length - 1], {fin: J[i].d, evolution: evol(r[r.length - 1].prix, J[i].p)});
+  }
+  const finis = r.filter(x => x.fin);
+  return {liste: r, changements, parAn: arr(changements / (J.length / 365.25)), finis: finis.length, faux: finis.filter(x => x.evolution < 0).length};
+}
+
+/* ---------- 3 à 5. Suivre la tendance ou garder ---------- */
+
+// Décision à la clôture, ordre au prix du lendemain, coût à chaque ordre. Hors du marché, l'argent ne rapporte rien.
+function courbe(p, veut, cout) {
+  const r = [1]; let dedans = false, ordres = 0, actifs = 0;
+  for (let i = 1; i < p.length; i++) {
+    let c = r[i - 1]; if (dedans) { c *= p[i] / p[i - 1]; actifs++; }
+    if (veut[i - 1] !== dedans) { c *= 1 - cout; dedans = veut[i - 1]; ordres++; }
+    r.push(c);
+  }
+  return {r, ordres, actifs};
+}
+export function simule(p, veut, cout = COUT) {
+  const {r, ordres, actifs} = courbe(p, veut, cout); let haut = 1, chute = 0;
+  for (const c of r) { if (c > haut) haut = c; if (c / haut - 1 < chute) chute = c / haut - 1; }
+  return {multiple: arr(r[r.length - 1], 2), chute: arr(chute * 100, 0), ordres, investi: arr(actifs / (p.length - 1) * 100, 0)};
+}
+const suivre = J => J.map(j => j.tendance === 1), garder = J => J.map(() => true), prix = J => J.map(j => j.p);
+export const compare = (J, cout = COUT) => ({de: J[0].d, a: J[J.length - 1].d, garder: simule(prix(J), garder(J), cout), suivre: simule(prix(J), suivre(J), cout)});
+// Écart annuel entre suivre et garder, avec sa fourchette : on recompose l'histoire en tirant au hasard des blocs de jours consécutifs.
+export function fourchette(J, {bloc = 90, tirages = 2000, cout = COUT} = {}) {
+  const p = prix(J), log = r => r.slice(1).map((x, i) => Math.log(x / r[i])), a = log(courbe(p, suivre(J), cout).r), b = log(courbe(p, garder(J), cout).r), n = a.length;
+  let g = 12345; const tire = () => { g = (g + 0x6D2B79F5) | 0; let t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const cumul = l => { const r = [0]; for (const x of l) r.push(r[r.length - 1] + x); return r; }, A = cumul([...a, ...a]), B = cumul([...b, ...b]), an = s => (Math.exp(s / n * 365.25) - 1) * 100;
+  const l = []; for (let k = 0; k < tirages; k++) { let x = 0, y = 0; for (let m = 0; m < n; m += bloc) { const o = Math.floor(tire() * n), q = Math.min(bloc, n - m); x += A[o + q] - A[o]; y += B[o + q] - B[o]; } l.push(an(x) - an(y)); }
+  l.sort((x, y) => x - y); return {ecart: arr(an(A[n]) - an(B[n]), 0), bas: arr(l[Math.floor(tirages * .05)], 0), haut: arr(l[Math.ceil(tirages * .95) - 1], 0)};
+}
+const NOMS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+export function sensibilite(serie, debut) {
+  const f = (nom, v, cout) => { const s = compare(parJour(serie, [], {...REGLAGES, ...v}).filter(j => j.d >= debut), cout).suivre; return {nom, multiple: s.multiple, chute: s.chute, ordres: s.ordres}; };
+  return [...NOMS.slice(1).map((n, i) => f(`lue le ${n}`, {lecture: i + 1})), f('moyenne 150 jours', {moyenne: 150}), f('moyenne 250 jours', {moyenne: 250}), f('sans coût', {}, 0), f('coût de 1 %', {}, .01)];
+}
+
+/* ---------- 6. MVRV sous 1, entrée par entrée ---------- */
+
 export function entreesZone(J) {
   const r = []; let dernier = -99;
   J.forEach((j, i) => {
-    if (!j.signes.zone) return;
-    if (i - dernier > 60) { const a = n => J[i + n] ? arr((J[i + n].p / j.p - 1) * 100, 0) : null; r.push({d: j.d, prix: arr(j.p, j.p < 100 ? 2 : 0), pire: arr((Math.min(...J.slice(i, i + 366).map(x => x.p)) / j.p - 1) * 100, 0), a180: a(180), a365: a(365)}); }
+    if (j.valo !== 'basse') return;
+    if (i - dernier > 60) { const a = n => J[i + n] ? evol(j.p, J[i + n].p) : null; r.push({d: j.d, prix: arr(j.p, j.p < 100 ? 2 : 0), pire: arr((Math.min(...J.slice(i, i + 366).map(x => x.p)) / j.p - 1) * 100, 0), a180: a(180), a365: a(365)}); }
     dernier = i;
   });
   return r;
 }
-// La médiane après la zone basse est-elle due au hasard ? Toutes les façons de décaler la zone dans le temps.
-export function hasardZone(J, h = 180) {
-  const z = J.map(j => j.signes.zone === true), n = J.length, ret = J.slice(0, n - h).map((j, i) => J[i + h].p / j.p - 1), m = o => mediane(ret.filter((_, i) => z[(i + o) % n]));
-  const vrai = m(0); if (vrai === null) return null; let mieux = 0, t = 0;
-  for (let o = 30; o < n - 30; o += 3) { const x = m(o); if (x !== null) { t++; if (x >= vrai) mieux++; } }
-  return arr(mieux / t * 100, 1);
-}
+const bilanZone = l => Object.fromEntries(['a180', 'a365'].map(k => { const x = l.map(e => e[k]).filter(v => v !== null); return [k, {cas: x.length, hausses: x.filter(v => v > 0).length, mediane: arr(mediane(x), 0)}]; }));
 
-function groupe(J, h, f) {
-  const l = []; let episodes = 0, dedans = false;
-  J.forEach((j, i) => { const oui = f(j); if (oui && !dedans && i + h < J.length) episodes++; dedans = oui; if (oui && i + h < J.length) l.push((J[i + h].p / j.p - 1) * 100); });
-  return {jours: l.length, episodes, mediane: arr(mediane(l), 0), gagnants: l.length ? arr(l.filter(x => x > 0).length / l.length * 100, 0) : null};
-}
-export const suites = J => Object.fromEntries([90, 180].map(h => [h, {tous: groupe(J, h, () => true), baissier: groupe(J, h, j => j.verdict === -1), mitige: groupe(J, h, j => j.verdict === 0), haussier: groupe(J, h, j => j.verdict === 1), zone: groupe(J, h, j => j.signes.zone === true), horsZone: groupe(J, h, j => j.signes.zone === false)}]));
+/* ---------- Tout ---------- */
 
-// Chaque fois que n signes s'allument après au moins 30 jours sans. J doit commencer avant `debut` : des signes déjà allumés ce jour-là ne comptent pas.
-export function alertes(J, n, debut = J[0].d) {
-  const r = []; let dernier = -99;
-  J.forEach((j, i) => {
-    if (j.n < n) return;
-    if (i - dernier > 30 && j.d >= debut) { const f = J.slice(i, i + 181); r.push({d: j.d, prix: Math.round(j.p), actuel: arr((J[J.length - 1].p / j.p - 1) * 100, 0), a180: f.length === 181 ? arr((f[180].p / j.p - 1) * 100, 0) : null, pire: arr((Math.min(...f.map(x => x.p)) / j.p - 1) * 100, 0)}); }
-    dernier = i;
-  });
-  return r;
+// Un même calcul pour le bitcoin et pour XRP.
+function etude(serie, mvrv, debut) {
+  const J = parJour(serie, mvrv), j = J.filter(x => x.d >= debut), C = cycles(serie);
+  return {J, j, C, r: {sommets: auxSommets(j, C), creux: auxCreux(j, C), accord: accord(j, C), passages: passages(j), departs: ['2018', '2020', '2022', '2023', '2025'].map(a => compare(j.filter(x => x.d >= a + '-01-01'))), hasard: fourchette(j)}};
 }
-
-// Décision à la clôture, ordre au prix du lendemain, coût à chaque ordre. Hors du marché, l'argent ne rapporte rien.
-export function simule(p, veut, cout = COUT) {
-  let cap = 1, dedans = false, haut = 1, chute = 0, ordres = 0, actifs = 0;
-  for (let i = 1; i < p.length; i++) {
-    if (dedans) { cap *= p[i] / p[i - 1]; actifs++; }
-    if (veut[i - 1] !== dedans) { cap *= 1 - cout; dedans = veut[i - 1]; ordres++; }
-    if (cap > haut) haut = cap; if (cap / haut - 1 < chute) chute = cap / haut - 1;
-  }
-  return {multiple: arr(cap, 2), chute: arr(chute * 100, 0), ordres, investi: arr(actifs / (p.length - 1) * 100, 0)};
-}
-const FACONS = {garder: () => true, moyenne: j => j.signes.prix === true, saufBaissier: j => j.verdict !== -1, siHaussier: j => j.verdict === 1};
-export function strategies(J) {
-  const p = J.map(j => j.p);
-  return Object.fromEntries(Object.entries(FACONS).map(([k, f]) => [k, simule(p, J.map(f))]));
-}
-// Même suite de décisions, décalée au hasard : part des tirages qui font au moins aussi bien.
-export function hasard(J, f, n = 1000) {
-  const p = J.map(j => j.p), v = J.map(FACONS[f]), vrai = simule(p, v).multiple; let mieux = 0, g = 12345;
-  const tire = () => { g = (g + 0x6D2B79F5) | 0; let t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  for (let k = 0; k < n; k++) { const s = 60 + Math.floor(tire() * (v.length - 120)); if (simule(p, v.map((_, i) => v[(i + s) % v.length])).multiple >= vrai) mieux++; }
-  return arr(mieux / n * 100, 0);
-}
-
-export const VARIANTES = {
-  'verdict à partir de 1': {verdict: 1}, 'verdict à partir de 3': {verdict: 3},
-  'moyenne sur 150 jours': {moyenne: 150}, 'moyenne sur 250 jours': {moyenne: 250},
-  'stablecoins à 0,5 %': {stables: 0.5}, 'stablecoins à 2 %': {stables: 2},
-  'Bourse plus sensible': {techBull: -3, techBear: -7}, 'Bourse moins sensible': {techBull: -7, techBear: -15},
-  'économie à 1': {economie: 1}, 'économie à 3': {economie: 3},
-};
-export function sensibilite(S, debut, J) {
-  const r = Object.entries(VARIANTES).map(([nom, v]) => ({nom, ...choix(strategies(serie(S, debut, {R: {...REGLAGES, ...v}})))}));
-  for (const [id, f] of Object.entries(FAMILLES)) {
-    const K = J.map(j => { const v = Object.entries(j.familles).filter(([k, x]) => k !== id && x !== null).map(x => x[1]), t = v.reduce((a, b) => a + b, 0); return {...j, verdict: t >= REGLAGES.verdict ? 1 : t <= -REGLAGES.verdict ? -1 : 0}; });
-    r.push({nom: `sans la famille « ${f.nom} »`, ...choix(strategies(K))});
-  }
-  return r;
-}
-const choix = s => ({saufBaissier: s.saufBaissier, siHaussier: s.siHaussier});
-
-// Part du temps passée dans chaque avis : une famille toujours du même côté n'apprend rien.
-export const repartition = J => Object.fromEntries(Object.keys(FAMILLES).map(f => [f, Object.fromEntries([[-1, 'bear'], [0, 'neutre'], [1, 'bull']].map(([v, n]) => [n, arr(J.filter(j => j.familles[f] === v).length / J.length * 100, 0)]))]));
-
-export const repartitionThemes = J => Object.fromEntries(['prix', 'inflation', 'emploi', 'fed', 'taux', 'tech', 'etf', 'adoption'].map(t => { const l = J.filter(j => j.themes[t]); return [t, Object.fromEntries([[-1, 'bear'], [0, 'neutre'], [1, 'bull']].map(([v, n]) => [n, l.length ? arr(l.filter(j => j.themes[t].avis === v).length / l.length * 100, 0) : null]))]; }));
-
 export function test(S) {
-  const debut = '2018-01-01', J = serie(S, debut), C = cycles(S.btc), avant = J.filter(j => j.d < '2022-01-01'), apres = J.filter(j => j.d >= '2022-01-01');
-  const long = serie(S, '2010-12-01');
-  return {
-    J, C,
-    resultats: {
-      debut, fin: J[J.length - 1].d, cout: COUT * 100,
-      creux: auxCreux(J, C), sommets: auxSommets(J, C), suites: suites(J),
-      suites2018: suites(avant)[180], suites2022: suites(apres)[180],
-      alertes: {deux: alertes(long, 2, debut), trois: alertes(long, 3, debut)},
-      strategies: {tout: strategies(J), '2018-2021': strategies(avant), '2022-2026': strategies(apres)},
-      hasard: {saufBaissier: hasard(J, 'saufBaissier'), siHaussier: hasard(J, 'siHaussier'), moyenne: hasard(J, 'moyenne'), zone: hasardZone(J)},
-      entreesZone: entreesZone(long),
-      sensibilite: sensibilite(S, debut, J), repartition: {tout: repartition(J), '2018-2021': repartition(avant), '2022-2026': repartition(apres)}, repartitionThemes: {'2018-2021': repartitionThemes(avant), '2022-2026': repartitionThemes(apres)},
-      // Le MVRV et le prix existent depuis 2010 : plus de cycles pour juger la zone basse.
-      mvrv: C.map(c => ({type: c.type, d: c.d, prix: arr(c.v, c.v < 100 ? 2 : 0), mvrv: arr(S.mvrv.find(x => x.d === c.d)?.v ?? null, 2), provisoire: !c.confirme})),
-      zoneLongue: Object.fromEntries([180, 365].map(h => [h, {zone: groupe(long, h, j => j.signes.zone === true), horsZone: groupe(long, h, j => j.signes.zone === false)}])),
-    },
-  };
+  const {J, C, r} = etude(S.btc, S.mvrv, DEBUT), avant = J.filter(x => x.d < DEBUT && x.tendance !== null), z = entreesZone(J);
+  return {version: VERSION, debut: DEBUT, fin: J[J.length - 1].d, cout: COUT * 100, ...r,
+    avant2018: {...compare(avant), accord: accord(avant, C), passages: (({liste, ...x}) => x)(passages(avant)), hasard: fourchette(avant)},
+    sensibilite: sensibilite(S.btc, DEBUT), zone: {entrees: z, ...bilanZone(z), part: arr(J.filter(x => x.d >= DEBUT && x.valo === 'basse').length / J.filter(x => x.d >= DEBUT && x.valo).length * 100, 0)},
+    mvrv: C.map(c => ({type: c.type, d: c.d, mvrv: arr(S.mvrv.find(x => x.d === c.d)?.v ?? null, 2)}))};
 }
 
-// Version compacte pour le graphique : une valeur par jour à partir de `debut`. Le MVRV est celui du jour ; les signes, eux, utilisent celui connu ce jour-là.
+// XRP : la même tendance, et l'évolution entre les sommets et les creux du bitcoin.
+export function testXrp(S) {
+  const {j, r} = etude(S.xrp.prix, S.xrp.mvrv, DEBUT), P = new Map(S.xrp.prix.map(x => [x.d, x.v])), C = cycles(S.btc).filter(c => c.d >= '2017-12-01'), fin = [S.btc[S.btc.length - 1].d, j[j.length - 1].d].sort()[0], B = S.btc.find(x => x.d === fin);
+  const pts = [...C.map(c => ({d: c.d, type: c.type, provisoire: !c.confirme, btc: c.v})), {d: fin, type: 'jour', btc: B.v}];
+  return {version: VERSION, debut: DEBUT, fin, ...r, phases: pts.slice(1).map((b, i) => { const a = pts[i]; return {de: a.d, a: b.d, sens: a.type, provisoire: !!b.provisoire || b.type === 'jour', btc: evol(a.btc, b.btc), xrp: evol(P.get(a.d), P.get(b.d))}; }).filter(x => x.de < x.a),
+    sousUn: arr(j.filter(x => x.mvrv !== null && x.mvrv < 1).length / j.filter(x => x.mvrv !== null).length * 100, 0)};
+}
+
+// Versions compactes pour les graphiques : une valeur par jour. Passé recalculé avec les règles d'aujourd'hui, à ne pas confondre avec le journal.
+const continu = J => { for (let i = 1; i < J.length; i++) if (J[i].d !== plus(J[i - 1].d, 1)) throw Error('jour manquant dans le prix : ' + J[i].d); return J; };
+const repere = (serie, debut) => cycles(serie).filter(c => c.d >= debut).map(c => ({...c, v: net(c.v)}));
 export function compact(S, debut = '2017-12-01') {
-  const J = serie(S, debut), C = cycles(S.btc), mvrv = new Map(S.mvrv.map(x => [x.d, x.v]));
-  for (let i = 1; i < J.length; i++) if (J[i].d !== plus(J[i - 1].d, 1)) throw Error('jour manquant dans le prix : ' + J[i].d);
-  const code = f => Object.keys(FAMILLES).reduce((s, k) => s * 4 + (f[k] === null ? 3 : f[k] + 1), 0);
-  return {debut, fin: J[J.length - 1].d, prix: J.map(j => Math.round(j.p)), score: J.map(j => j.verdict === null ? null : j.total), familles: J.map(j => code(j.familles)), mvrv: J.map(j => arr(mvrv.get(j.d) ?? null, 2)),
-    signes: J.map(j => (j.signes.zone ? 1 : 0) + (j.signes.argent ? 2 : 0) + (j.signes.contexte ? 4 : 0) + (j.signes.prix ? 8 : 0)), cycles: C.filter(c => c.d >= debut)};
+  const J = continu(parJour(S.btc, S.mvrv).filter(j => j.d >= debut)), mvrv = new Map(S.mvrv.map(x => [x.d, x.v])), X = J.map(j => etat(S, j.d).contexte);
+  return {version: VERSION, debut, fin: J[J.length - 1].d, prix: J.map(j => Math.round(j.p)), mvrv: J.map(j => arr(mvrv.get(j.d) ?? null, 4)), tendance: J.map(j => j.tendance), appuis: X.map(x => x.appuis), freins: X.map(x => x.freins), absents: X.map(x => x.absents.length), cycles: repere(S.btc, debut)};
+}
+export function compactXrp(S, debut = '2017-12-01') {
+  const J = continu(parJour(S.xrp.prix, S.xrp.mvrv).filter(j => j.d >= debut)), B = new Map(S.btc.map(x => [x.d, x.v]));
+  return {version: VERSION, debut, fin: J[J.length - 1].d, prix: J.map(j => arr(j.p, 4)), btc: J.map(j => Math.round(B.get(j.d) ?? 0) || null), mvrv: J.map(j => arr(j.mvrv, 3)), tendance: J.map(j => j.tendance), cycles: repere(S.xrp.prix, debut)};
 }
