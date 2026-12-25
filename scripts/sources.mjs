@@ -50,7 +50,7 @@ export function controleEtf(etf, farside, depuis = 30) {
   const fin = etf[etf.length - 1].d, trous = etf.filter(x => x.complet === false && Date.parse(x.d) > Date.parse(fin) - depuis * 864e5).map(x => x.d), F = new Map((farside ?? []).map(x => [x.d, x.v]));
   const l = etf.slice(-10).filter(x => F.has(x.d)), faux = l.filter(x => Math.abs(x.v - F.get(x.d)) > 1);
   const manque = trous.length ? ` La source signale ${trous.length} séance${trous.length > 1 ? 's' : ''} avec un fonds manquant.` : '';
-  if (l.length < 3) return {ok: trous.length ? false : null, texte: "Contrôle avec Farside impossible aujourd'hui : ces chiffres viennent d'une seule source." + manque};
+  if (l.length < 3) return {ok: trous.length ? false : null, texte: "Le site de Farside n'a pas répondu à la lecture automatique : ces chiffres viennent d'une seule source, sans contrôle." + manque};
   return {ok: !faux.length && !trous.length, texte: (faux.length ? `Attention : ${faux.length} séance${faux.length > 1 ? 's diffèrent' : ' diffère'} du tableau de Farside.` : `Vérifié avec Farside sur ${l.length} séances.`) + manque};
 }
 const lireVols = t => JSON.parse(t).map(x => ({d: jourDe(x.date), v: Number(x.amount) || 0, nom: String(x.name)}));
