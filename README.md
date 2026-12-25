@@ -1,25 +1,42 @@
-# Panel crypto : bear ou bull ?
+# Panel crypto : où en est le marché ?
 
-Page statique pour GitHub Pages : https://lazyylz.github.io/panel-crypto/. Aucune clé, aucune donnée personnelle.
+Page statique pour GitHub Pages. Aucune clé, aucune donnée personnelle.
+- Bitcoin et marché : https://lazyylz.github.io/panel-crypto/
+- XRP : https://lazyylz.github.io/panel-crypto/xrp.html
 
-## Comment ça marche
-- `scripts/score.mjs` : toutes les règles (thèmes, score, signes de retournement). La page, le relevé et le test utilisent ce même fichier.
-- `scripts/update.mjs` : relève les sources toutes les 3 heures environ et écrit `data/live.json`, `data/historique.json` et `data/test.json`.
-- `scripts/sources.mjs` lit les sources, `scripts/textes.mjs` écrit les phrases, `scripts/passe.mjs` fait le test sur le passé.
-- `index.html` : la page.
+## Trois lectures, sans note globale
+- **Tendance** : clôture du dimanche comparée à la moyenne des 200 derniers jours. Indicateur en retard : il constate, il ne prédit pas.
+- **Valorisation** : MVRV, le prix divisé par le prix moyen auquel les bitcoins ont bougé pour la dernière fois. Il dit si le prix est bas ou élevé, pas quand acheter.
+- **Contexte** : 7 thèmes de macro et de liquidité américaines, chacun frein, neutre ou appui. Ils sont comptés, jamais additionnés en verdict.
+
+Une donnée manquante est affichée comme absente. Aucune autre ne parle à sa place.
+
+## Fichiers
+- `scripts/regles.mjs` : toutes les règles. Les pages, le relevé et le test utilisent ce même fichier.
+- `scripts/versions.json` : versions des règles, avec l'empreinte du fichier de règles. Un essai échoue si les règles changent sans nouvelle version.
+- `scripts/update.mjs` : relève les sources toutes les 3 heures environ et écrit `data/`.
+- `scripts/sources.mjs` lit les sources, `scripts/textes.mjs` écrit les phrases, `scripts/passe.mjs` fait le test sur le passé, `scripts/journal.mjs` tient le journal.
+- `index.html`, `xrp.html`, `style.css`, `commun.js` : les pages.
 - `polices/` : Sofia Sans Condensed et Instrument Sans, licence SIL OFL 1.1 (textes joints). `icones/` : icône du site.
-- `TEST.md` : protocole fixé avant le test, puis résultats.
+- `TEST.md` : questions fixées avant le test, puis résultats.
 
-## Le score
-4 familles d'une voix (−1, 0 ou +1) : prix du bitcoin, économie américaine, Bourse tech, argent qui entre. À partir de −2 : plutôt baissier. À partir de +2 : plutôt haussier. Il décrit le climat, il ne prévoit pas la suite.
+## Le journal
+`data/journal.jsonl` garde ce que le site a réellement publié depuis le 25 décembre 2026 : une ligne par changement, avec toutes les données, leur date, leur état, et la version des règles.
+- Le relevé automatique est le seul à écrire dedans. **Ne jamais modifier ni supprimer une ligne.** Une erreur se corrige par une nouvelle ligne au relevé suivant.
+- Chaque ligne contient l'empreinte SHA-256 de la précédente, et chaque relevé vérifie que l'historique git du fichier ne contient que des ajouts. Une retouche est signalée sur la page.
+- L'enregistrement passe avant la publication. S'il échoue, la page précédente reste en ligne.
+- `data/historique.json` et `data/xrp.json` sont différents : c'est le passé recalculé avec les règles d'aujourd'hui.
+
+## Changer une règle
+Écrire d'abord le problème, les preuves et les questions dans `TEST.md`. Ajouter ensuite une version dans `scripts/versions.json`. Les anciennes lignes du journal gardent leur version.
 
 ## À la main
-Dans `data/base.json`, seuls `unlocks` (nouveaux jetons) et `regulation` sont tenus à la main, hors score. Corriger la valeur, le texte, `date` et `expire`. Passé `expire`, le thème est affiché comme périmé.
+Dans `data/base.json`, seuls `unlocks` (nouveaux jetons) et `regulation` sont tenus à la main, hors contexte. Corriger la valeur, le texte, `date` et `expire`. Passé `expire`, le thème est affiché comme absent. Le texte « Maintenant » de `index.html` porte sa date.
 
 ## Sources
-- Prix et MVRV du bitcoin : [Coin Metrics](https://coinmetrics.io/community-network-data/), licence CC BY-NC 4.0.
+- Prix du bitcoin et de XRP, MVRV : [Coin Metrics](https://coinmetrics.io/community-network-data/), licence CC BY-NC 4.0.
 - Inflation, emploi, Fed, taux, Nasdaq : [FRED](https://fred.stlouisfed.org/), Fed de Saint-Louis.
-- Flux des ETF : [Bitcoin News Office](https://bitcoinnewsoffice.com/etf-flows/), données Farside.
+- Flux des ETF : [Bitcoin News Office](https://bitcoinnewsoffice.com/etf-flows/), données Farside. Contrôle de copie avec [Farside](https://farside.co.uk/btc/) quand le site répond.
 - Stablecoins et piratages : [DefiLlama](https://defillama.com/). Adresses : [Blockchain.com](https://www.blockchain.com/explorer/charts).
 - Prix en direct : [CoinGecko](https://www.coingecko.com/).
 

@@ -21,21 +21,32 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: node --test
       - run: node scripts/update.mjs
-      - name: Garder l'historique (un enregistrement par jour, et à chaque modification)
+      - name: Enregistrer avant de publier
+        # Règle : rien n'est publié sans être enregistré. Si l'enregistrement échoue, la page précédente reste en ligne.
+        # Un relevé qui n'apporte rien de nouveau n'ajoute pas de ligne au journal, donc pas d'enregistrement.
         run: |
-          if [ "$GITHUB_EVENT_NAME" != schedule ] || [ "$(git log -1 --format='%cs %cn' -- data/live.json)" != "$(date -u +%F) github-actions[bot]" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data
-            git commit -m "Données du $(date -u +%F)"
-            git push || echo "::warning::Historique non enregistré, la page est quand même publiée"
+          git add data
+          if git diff --cached --quiet -- data/journal.jsonl && { [ "$GITHUB_EVENT_NAME" = schedule ] || git diff --cached --quiet; }; then
+            echo "Rien de nouveau à enregistrer"
+            exit 0
           fi
-      - run: mkdir _site && cp -r index.html data polices icones _site/ && cp scripts/score.mjs _site/score.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Relevé du $(date -u '+%F %H:%M') UTC"
+          for essai in 1 2 3; do
+            git push && exit 0
+            sleep 5
+            git pull --rebase || exit 1
+          done
+          echo "::error::Relevé non enregistré : la page n'est pas mise à jour"
+          exit 1
+      - run: mkdir _site && cp -r index.html xrp.html style.css commun.js data polices icones _site/ && cp scripts/regles.mjs _site/regles.js
       - uses: actions/configure-pages@v5
         with:
           enablement: true
