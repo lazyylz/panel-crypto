@@ -7,7 +7,11 @@ Page statique pour GitHub Pages. Aucune clé, aucune donnée personnelle.
 ## Trois lectures, sans note globale
 - **Tendance** : clôture du dimanche comparée à la moyenne des 200 derniers jours. Indicateur en retard : il constate, il ne prédit pas.
 - **Valorisation** : MVRV, le prix divisé par le prix moyen auquel les bitcoins ont bougé pour la dernière fois. Il dit si le prix est bas ou élevé, pas quand acheter.
-- **Contexte** : 7 thèmes de macro et de liquidité américaines, chacun frein, neutre ou appui. Ils sont comptés, jamais additionnés en verdict.
+- **Contexte** : 7 thèmes de macro et de liquidité américaines, chacun bear (il pèse sur les prix), neutre ou bull (il les soutient). Ils sont comptés, jamais additionnés en verdict.
+
+Sous chaque ligne, **Retournement** dit si un changement est en cours, proche ou non, et ce qu'il faudrait. C'est un constat, pas une prévision : voir la version 3.1 dans `TEST.md`.
+
+L'historique commence en 2011 pour le bitcoin et en août 2014 pour XRP. Les thèmes qui n'existaient pas encore, comme les ETF avant 2024, y sont comptés comme absents.
 
 Une donnée manquante est affichée comme absente. Aucune autre ne parle à sa place.
 
@@ -17,11 +21,11 @@ Une donnée manquante est affichée comme absente. Aucune autre ne parle à sa p
 - `scripts/update.mjs` : relève les sources toutes les 3 heures environ et écrit `data/`.
 - `scripts/sources.mjs` lit les sources, `scripts/textes.mjs` écrit les phrases, `scripts/passe.mjs` fait le test sur le passé, `scripts/journal.mjs` tient le journal.
 - `index.html`, `xrp.html`, `style.css`, `commun.js` : les pages.
-- `polices/` : Sofia Sans Condensed et Instrument Sans, licence SIL OFL 1.1 (textes joints). `icones/` : icône du site.
+- `polices/` : Atkinson Hyperlegible Next, dessinée pour les personnes malvoyantes, licence SIL OFL 1.1 (texte joint). `icones/` : icône du site.
 - `TEST.md` : questions fixées avant le test, puis résultats.
 
 ## Le journal
-`data/journal.jsonl` garde ce que le site a réellement publié depuis le 25 décembre 2026 : une ligne par changement, avec toutes les données, leur date, leur état, et la version des règles.
+`data/journal.jsonl` garde ce que le site a réellement publié depuis le 25 décembre 2026 : une ligne par changement, avec toutes les données, leur date, leur état, et la version des règles. Il n'est pas affiché sur les pages, sauf une alerte s'il a été retouché.
 - Le relevé automatique est le seul à écrire dedans. **Ne jamais modifier ni supprimer une ligne.** Une erreur se corrige par une nouvelle ligne au relevé suivant.
 - Chaque ligne contient l'empreinte SHA-256 de la précédente, et chaque relevé vérifie que l'historique git du fichier ne contient que des ajouts. Une retouche est signalée sur la page.
 - L'enregistrement passe avant la publication. S'il échoue, la page précédente reste en ligne.

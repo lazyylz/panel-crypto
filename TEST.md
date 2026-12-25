@@ -56,6 +56,26 @@ Le contexte n'a pas été testé comme signal, et la page le dit.
 
 ---
 
+# Version 3.1 : « retournement » non, proche ou en cours
+
+Ajoutée le 26 décembre 2026, à la demande de l'utilisateur du site. Les avis sont ceux de la 3.0 : les deux versions ont donné la même réponse sur 140 000 cas tirés au hasard.
+
+- **Problème.** Le site disait où en est chaque ligne, sans dire si un changement était en train de se faire, ni ce qu'il faudrait.
+- **Changement.** Un mot sous chaque ligne, calculé avec les limites déjà en place. Aucun nouvel indicateur.
+- **En cours** (tendance seulement). La dernière clôture est de l'autre côté de la moyenne 200 jours, mais pas encore celle d'un dimanche.
+- **Proche.** La donnée est tout près de sa limite. Ces marges sont des choix d'affichage, elles n'ont pas été testées : 5 % pour la tendance, 3 % pour le MVRV, 0,1 point pour l'inflation, le chômage et le taux à 10 ans, 30 jours pour la Fed, 2 points pour le Nasdaq, 250 M$ pour les ETF, 0,25 point pour les stablecoins.
+- **Risque.** Prendre « en cours » pour une prévision. Le résultat ci-dessous est donc affiché avec le mot.
+
+**Un franchissement en semaine tient-il ?** Compté une fois par semaine au plus, avec les données jusqu'au 24 décembre 2026. « Tenu » veut dire confirmé le dimanche, puis lu dans le même sens pendant 8 semaines.
+
+| | Franchissements | Confirmés le dimanche | Tenus 8 semaines |
+|---|---|---|---|
+| Bitcoin depuis 2018 | 44 | 32 | 15 sur 43 |
+| Bitcoin depuis 2011 | 65 | 47 | 20 sur 64 |
+| XRP depuis 2018 | 68 | 49 | 14 sur 67 |
+
+Le dernier cas de chaque ligne est trop récent pour être jugé. Conclusion : un retournement en cours échoue plus souvent qu'il ne tient.
+
 # Version 2 (retirée le 25 décembre 2026)
 
 > **Lecture corrigée le 25 décembre 2026.** Le texte ci-dessous est celui d'origine. Trois formules étaient trompeuses :
