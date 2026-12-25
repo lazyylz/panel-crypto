@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-24T18:51:49.590Z",
+ "genere": "2026-12-25T01:24:33.515Z",
  "themes": [
   {
    "id": "prix",
@@ -11,15 +11,15 @@
    "url1": "https://charts.coinmetrics.io/crypto-data/",
    "source2": "",
    "url2": "",
-   "valeur": "−31,5 %",
+   "valeur": "−28,2 %",
    "libelle": "écart du bitcoin avec son prix moyen des 200 derniers jours",
-   "pourquoi": "Clôture à 46 999 $ le 23 décembre 2026, pour une moyenne de 68 575 $. Ce repère de tendance longue confirme un retournement, il ne l'annonce pas.",
-   "bascule": "Une clôture au-dessus de la moyenne (68 575 $ aujourd'hui).",
+   "pourquoi": "Clôture à 49 215 $ le 24 décembre 2026, pour une moyenne de 68 505 $. Ce repère de tendance longue confirme un retournement, il ne l'annonce pas.",
+   "bascule": "Une clôture au-dessus de la moyenne (68 505 $ aujourd'hui).",
    "biais": "bear",
    "avis": -1,
-   "date": "2026-12-23",
-   "verifie": "2026-12-24T18:51:49.590Z",
-   "expire": "2026-12-28"
+   "date": "2026-12-24",
+   "verifie": "2026-12-25T01:24:33.515Z",
+   "expire": "2026-12-29"
   },
   {
    "id": "inflation",
@@ -38,8 +38,8 @@
    "biais": "bear",
    "avis": -1,
    "date": "2026-11-01",
-   "verifie": "2026-12-24T18:51:49.590Z",
-   "expire": "2027-01-03"
+   "verifie": "2026-12-25T01:24:33.515Z",
+   "expire": "2027-01-04"
   },
   {
    "id": "emploi",
@@ -58,8 +58,8 @@
    "biais": "neutre",
    "avis": 0,
    "date": "2026-11-01",
-   "verifie": "2026-12-24T18:51:49.590Z",
-   "expire": "2027-01-03"
+   "verifie": "2026-12-25T01:24:33.515Z",
+   "expire": "2027-01-04"
   },
   {
    "id": "fed",
@@ -78,8 +78,8 @@
    "biais": "bear",
    "avis": -1,
    "date": "2026-12-24",
-   "verifie": "2026-12-24T18:51:49.590Z",
-   "expire": "2027-01-03"
+   "verifie": "2026-12-25T01:24:33.515Z",
+   "expire": "2027-01-04"
   },
   {
    "id": "taux",
@@ -98,8 +98,8 @@
    "biais": "bear",
    "avis": -1,
    "date": "2026-12-22",
-   "verifie": "2026-12-24T18:51:49.590Z",
-   "expire": "2027-01-03"
+   "verifie": "2026-12-25T01:24:33.515Z",
+   "expire": "2027-01-04"
   },
   {
    "id": "tech",
@@ -118,8 +118,8 @@
    "biais": "neutre",
    "avis": 0,
    "date": "2026-12-23",
-   "verifie": "2026-12-24T18:51:49.590Z",
-   "expire": "2027-01-03"
+   "verifie": "2026-12-25T01:24:33.515Z",
+   "expire": "2027-01-04"
   },
   {
    "id": "etf",
@@ -131,14 +131,14 @@
    "url1": "https://bitcoinnewsoffice.com/etf-flows/",
    "source2": "Farside",
    "url2": "https://farside.co.uk/btc/",
-   "valeur": "−3,2 Md$",
+   "valeur": "−2,8 Md$",
    "libelle": "sorties nettes sur 30 jours glissants, ETF bitcoin américains",
    "pourquoi": "Ces fonds cotés détiennent du bitcoin : quand les clients sortent, les fonds en vendent. Dernière séance, le 23 décembre 2026 : +19,8 M$.",
    "bascule": "Un cumul sur 30 jours qui repasse au-dessus de −500 M$.",
    "biais": "bear",
    "avis": -1,
    "date": "2026-12-23",
-   "verifie": "2026-12-24T18:51:49.590Z",
+   "verifie": "2026-12-25T01:24:33.515Z",
    "expire": "2027-01-02"
   },
   {
@@ -151,15 +151,15 @@
    "url1": "https://defillama.com/stablecoins",
    "source2": "Blockchain.com",
    "url2": "https://www.blockchain.com/explorer/charts/n-unique-addresses",
-   "valeur": "278 Md$",
-   "libelle": "stablecoins en circulation, −1,46 % sur 30 jours",
+   "valeur": "279 Md$",
+   "libelle": "stablecoins en circulation, −1,00 % sur 30 jours",
    "pourquoi": "Les stablecoins (jetons calés sur le dollar) sont le cash du marché crypto. Adresses bitcoin utilisées : 547 517 par jour en moyenne sur 7 relevés (+11,6 % par rapport aux 7 d'avant). Elles sont là pour information et ne comptent pas dans l'avis.",
    "bascule": "Une variation de plus de 1 % en 30 jours, dans un sens ou dans l'autre.",
-   "biais": "bear",
-   "avis": -1,
-   "date": "2026-12-24",
-   "verifie": "2026-12-24T18:51:49.590Z",
-   "expire": "2026-12-29"
+   "biais": "neutre",
+   "avis": 0,
+   "date": "2026-12-25",
+   "verifie": "2026-12-25T01:24:33.515Z",
+   "expire": "2026-12-30"
   },
   {
    "id": "hacks",
@@ -178,8 +178,8 @@
    "biais": "bear",
    "avis": -1,
    "date": "2026-12-22",
-   "verifie": "2026-12-24T18:51:49.590Z",
-   "expire": "2027-01-03"
+   "verifie": "2026-12-25T01:24:33.515Z",
+   "expire": "2027-01-04"
   },
   {
    "id": "unlocks",
@@ -235,9 +235,9 @@
    "nom": "L'argent revient",
    "allume": false,
    "condition": "stablecoins en hausse sur 30 jours, et pas plus de 500 M$ sortis des ETF",
-   "actuel": "stablecoins −1,46 %, ETF −3,2 Md$",
+   "actuel": "stablecoins −1,00 %, ETF −2,8 Md$",
    "sens": "Pour que la hausse dure, il faut du cash qui entre.",
-   "expire": "2026-12-29"
+   "expire": "2026-12-30"
   },
   {
    "id": "contexte",
@@ -246,23 +246,19 @@
    "condition": "taux à 10 ans sous 4,5 % (ou en net recul), et Nasdaq à moins de 5 % de son plus haut",
    "actuel": "10 ans à 5,02 %, Nasdaq à −9,3 %",
    "sens": "La crypto suit souvent la Bourse tech, et des taux élevés rendent le risque moins attirant.",
-   "expire": "2027-01-03"
+   "expire": "2027-01-04"
   },
   {
    "id": "prix",
    "nom": "Le prix confirme",
    "allume": false,
    "condition": "bitcoin au-dessus de sa moyenne des 200 derniers jours",
-   "actuel": "−31,5 % par rapport à la moyenne",
+   "actuel": "−28,2 % par rapport à la moyenne",
    "sens": "Le signe le plus tardif : une partie de la hausse est déjà passée quand il s'allume.",
-   "expire": "2026-12-28"
+   "expire": "2026-12-29"
   }
  ],
  "etf": [
-  {
-   "date": "2026-11-10",
-   "flux_musd": -95
-  },
   {
    "date": "2026-11-11",
    "flux_musd": -299.8

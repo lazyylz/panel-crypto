@@ -1,6 +1,6 @@
 {
  "debut": "2018-01-01",
- "fin": "2026-12-23",
+ "fin": "2026-12-24",
  "cout": 0.5,
  "creux": [
   {
@@ -213,8 +213,8 @@
     "d": "2026-12-05",
     "avance": 0,
     "restait": 0,
-    "fin": "2026-12-23",
-    "jours": 19
+    "fin": "2026-12-24",
+    "jours": 20
    },
    "double": null,
    "sortieBaissier": null,
@@ -298,7 +298,7 @@
  "suites": {
   "90": {
    "tous": {
-    "jours": 3189,
+    "jours": 3190,
     "episodes": 1,
     "mediane": 2,
     "gagnants": 53
@@ -316,7 +316,7 @@
     "gagnants": 58
    },
    "haussier": {
-    "jours": 1402,
+    "jours": 1403,
     "episodes": 40,
     "mediane": -1,
     "gagnants": 49
@@ -328,7 +328,7 @@
     "gagnants": 70
    },
    "horsZone": {
-    "jours": 2870,
+    "jours": 2871,
     "episodes": 9,
     "mediane": 1,
     "gagnants": 51
@@ -336,13 +336,13 @@
   },
   "180": {
    "tous": {
-    "jours": 3099,
+    "jours": 3100,
     "episodes": 1,
     "mediane": 11,
     "gagnants": 56
    },
    "baissier": {
-    "jours": 469,
+    "jours": 470,
     "episodes": 28,
     "mediane": 18,
     "gagnants": 59
@@ -366,7 +366,7 @@
     "gagnants": 89
    },
    "horsZone": {
-    "jours": 2780,
+    "jours": 2781,
     "episodes": 9,
     "mediane": 5,
     "gagnants": 53
@@ -413,13 +413,13 @@
  },
  "suites2022": {
   "tous": {
-   "jours": 1638,
+   "jours": 1639,
    "episodes": 1,
    "mediane": 15,
    "gagnants": 61
   },
   "baissier": {
-   "jours": 407,
+   "jours": 408,
    "episodes": 24,
    "mediane": 17,
    "gagnants": 60
@@ -443,7 +443,7 @@
    "gagnants": 80
   },
   "horsZone": {
-   "jours": 1459,
+   "jours": 1460,
    "episodes": 6,
    "mediane": 11,
    "gagnants": 58
@@ -454,84 +454,84 @@
    {
     "d": "2018-09-07",
     "prix": 6409,
-    "actuel": 633,
+    "actuel": 668,
     "a180": -40,
     "pire": -50
    },
    {
     "d": "2019-03-19",
     "prix": 3996,
-    "actuel": 1076,
+    "actuel": 1132,
     "a180": 158,
     "pire": -2
    },
    {
     "d": "2020-04-29",
     "prix": 8762,
-    "actuel": 436,
+    "actuel": 462,
     "a180": 49,
     "pire": -2
    },
    {
     "d": "2023-02-07",
     "prix": 23266,
-    "actuel": 102,
+    "actuel": 112,
     "a180": 25,
     "pire": -13
    },
    {
     "d": "2023-04-12",
     "prix": 29913,
-    "actuel": 57,
+    "actuel": 65,
     "a180": -8,
     "pire": -16
    },
    {
     "d": "2023-05-18",
     "prix": 26843,
-    "actuel": 75,
+    "actuel": 83,
     "a180": 33,
     "pire": -7
    },
    {
     "d": "2023-10-21",
     "prix": 29923,
-    "actuel": 57,
+    "actuel": 64,
     "a180": 112,
     "pire": 0
    },
    {
     "d": "2025-04-22",
     "prix": 93496,
-    "actuel": -50,
+    "actuel": -47,
     "a180": 16,
     "pire": 0
    },
    {
     "d": "2025-12-20",
     "prix": 88292,
-    "actuel": -47,
+    "actuel": -44,
     "a180": -29,
     "pire": -31
    },
    {
     "d": "2026-03-05",
     "prix": 70987,
-    "actuel": -34,
+    "actuel": -31,
     "a180": 9,
     "pire": -18
    },
    {
     "d": "2026-04-10",
     "prix": 72945,
-    "actuel": -36,
+    "actuel": -33,
     "a180": 14,
     "pire": -20
    },
    {
     "d": "2026-08-23",
     "prix": 77593,
-    "actuel": -39,
+    "actuel": -37,
     "a180": null,
     "pire": -45
    }
@@ -540,91 +540,91 @@
    {
     "d": "2018-01-12",
     "prix": 13789,
-    "actuel": 241,
+    "actuel": 257,
     "a180": -54,
     "pire": -58
    },
    {
     "d": "2019-04-02",
     "prix": 4904,
-    "actuel": 858,
+    "actuel": 904,
     "a180": 64,
     "pire": 0
    },
    {
     "d": "2019-10-26",
     "prix": 9250,
-    "actuel": 408,
+    "actuel": 432,
     "a180": -19,
     "pire": -46
    },
    {
     "d": "2020-01-28",
     "prix": 9297,
-    "actuel": 406,
+    "actuel": 429,
     "a180": 7,
     "pire": -47
    },
    {
     "d": "2020-05-21",
     "prix": 9069,
-    "actuel": 418,
+    "actuel": 443,
     "a180": 95,
     "pire": -3
    },
    {
     "d": "2020-10-10",
     "prix": 11303,
-    "actuel": 316,
+    "actuel": 335,
     "a180": 413,
     "pire": 0
    },
    {
     "d": "2021-08-09",
     "prix": 46266,
-    "actuel": 2,
+    "actuel": 6,
     "a180": -10,
     "pire": -24
    },
    {
     "d": "2023-05-23",
     "prix": 27227,
-    "actuel": 73,
+    "actuel": 81,
     "a180": 38,
     "pire": -8
    },
    {
     "d": "2023-11-09",
     "prix": 36675,
-    "actuel": 28,
+    "actuel": 34,
     "a180": 70,
     "pire": -3
    },
    {
     "d": "2024-05-16",
     "prix": 65269,
-    "actuel": -28,
+    "actuel": -25,
     "a180": 35,
     "pire": -18
    },
    {
     "d": "2024-08-24",
     "prix": 64023,
-    "actuel": -27,
+    "actuel": -23,
     "a180": 54,
     "pire": -16
    },
    {
     "d": "2025-02-06",
     "prix": 96541,
-    "actuel": -51,
+    "actuel": -49,
     "a180": 18,
     "pire": -21
    },
    {
     "d": "2025-05-17",
     "prix": 103190,
-    "actuel": -54,
+    "actuel": -52,
     "a180": -3,
     "pire": -3
    }
@@ -633,7 +633,7 @@
  "strategies": {
   "tout": {
    "garder": {
-    "multiple": 3.17,
+    "multiple": 3.32,
     "chute": -81,
     "ordres": 1,
     "investi": 100
@@ -685,7 +685,7 @@
   },
   "2022-2026": {
    "garder": {
-    "multiple": 0.99,
+    "multiple": 1.03,
     "chute": -67,
     "ordres": 1,
     "investi": 100
@@ -711,7 +711,7 @@
   }
  },
  "hasard": {
-  "saufBaissier": 18,
+  "saufBaissier": 20,
   "siHaussier": 19,
   "moyenne": 14,
   "zone": 0.7
@@ -962,7 +962,7 @@
     "multiple": 6.03,
     "chute": -76,
     "ordres": 48,
-    "investi": 82
+    "investi": 81
    },
    "siHaussier": {
     "multiple": 1.16,
@@ -986,7 +986,7 @@
    },
    "tech": {
     "bear": 23,
-    "neutre": 17,
+    "neutre": 18,
     "bull": 60
    },
    "argent": {
@@ -1277,10 +1277,10 @@
     "gagnants": 83
    },
    "horsZone": {
-    "jours": 4912,
+    "jours": 4913,
     "episodes": 28,
     "mediane": 27,
-    "gagnants": 62
+    "gagnants": 61
    }
   },
   "365": {
@@ -1291,7 +1291,7 @@
     "gagnants": 99
    },
    "horsZone": {
-    "jours": 4727,
+    "jours": 4728,
     "episodes": 28,
     "mediane": 76,
     "gagnants": 66
