@@ -1,5 +1,5 @@
 {
- "version": "3.0",
+ "version": "3.1",
  "debut": "2018-01-01",
  "fin": "2026-12-24",
  "cout": 0.5,
@@ -483,6 +483,13 @@
    "ordres": 34
   }
  ],
+ "franchis": {
+  "cas": 44,
+  "confirmes": 32,
+  "juges": 43,
+  "tenus": 15,
+  "semaines": 8
+ },
  "zone": {
   "entrees": [
    {
