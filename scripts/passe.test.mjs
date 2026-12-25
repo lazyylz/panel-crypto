@@ -68,3 +68,9 @@ test('contrôle des ETF : accord, écart, fonds manquant, source de contrôle ab
   assert.equal(controleEtf(s, s).ok, true); assert.equal(controleEtf(s, s.map((x, i) => i ? x : {...x, v: 50})).ok, false);
   assert.equal(controleEtf(s, undefined).ok, null); assert.match(controleEtf(s, undefined).texte, /une seule source, sans contrôle/); assert.equal(controleEtf(s.map((x, i) => ({...x, complet: i !== 2})), s).ok, false);
 });
+test('franchissements : comptés une fois par semaine, confirmés le dimanche, tenus huit semaines', () => {
+  // Plat à 100, chute à 50 un mardi (franchissement confirmé et tenu), puis un seul mercredi à 150 (non confirmé).
+  const v = Array(420).fill(100), S0 = new Date('2020-01-05T00:00Z'); const d = i => new Date(+S0 + i * 864e5).toISOString().slice(0, 10);
+  for (let i = 0; i < 420; i++) v[i] = i < 233 ? 101 + i / 1000 : 50; v[233 + 120] = 150; while (new Date(d(353)).getUTCDay() === 0) throw Error('dimanche');
+  const r = P.franchissements(v.map((x, i) => ({d: d(i), v: x})), '2020-01-01'); assert.deepEqual([r.cas, r.confirmes, r.tenus, r.semaines], [2, 1, 1, 8]);
+});

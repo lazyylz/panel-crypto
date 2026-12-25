@@ -1,6 +1,6 @@
 // Règles du panel. Fonctions pures, utilisées telles quelles par la page, par le relevé et par le test sur le passé.
 // Une série est une liste [{d: 'AAAA-MM-JJ', v: nombre}] triée par date.
-// Un avis vaut -1 (frein, ou tendance baissière), 0 (neutre) ou +1 (appui, ou tendance haussière). Il n'y a pas de note globale.
+// Un avis vaut -1 (bear : baissier, ou pèse sur les prix), 0 (neutre) ou +1 (bull : haussier, ou soutient les prix). Il n'y a pas de note globale.
 
 export const plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
 const der = s => s[s.length - 1];
@@ -11,7 +11,7 @@ export function rang(s, d) { let a = 0, b = s.length; while (a < b) { const m = 
 export const valeurAu = (s, d) => s[rang(s, d) - 1];
 
 // Version des règles, enregistrée avec chaque relevé du journal. Toute modification de ce fichier demande une nouvelle version (voir versions.json).
-export const VERSION = '3.0';
+export const VERSION = '3.1';
 
 // Réglages fixés avant le test sur le passé (voir TEST.md), et non choisis d'après ses résultats.
 export const REGLAGES = {
@@ -27,6 +27,11 @@ export const REGLAGES = {
   mvrvBas: 1,               // sous 1, le détenteur moyen est en perte
   mvrvHaut: 2.07,           // limite du quart des jours les plus chers, 2018 à 2026 ; repère de description, non testé
 };
+
+// À quelle distance d'une limite une ligne est dite « proche » de changer. Repères d'affichage : ils ne changent aucun avis.
+export const PROCHE = {tendance: 5 /* % */, mvrv: .03, inflation: .1, chomage: .1, fed: 30 /* jours */, taux: .1, tech: 2, etf: 250, stables: .25};
+// Le nouvel avis si la donnée bouge de `pas` dans un sens ou dans l'autre, ou null si rien ne change.
+const vers = (f, pas) => { const a = f(0), n = [f(pas), f(-pas)].find(x => x !== a); return n ?? null; };
 
 /* ---------- Première lecture : la tendance ---------- */
 
@@ -54,6 +59,20 @@ export function valorisation(mvrv, R = REGLAGES) {
   const a = der(mvrv); return a ? {etat: a.v < R.mvrvBas ? 'basse' : a.v >= R.mvrvHaut ? 'elevee' : 'intermediaire', d: a.d, mvrv: a.v} : null;
 }
 
+/* ---------- Un changement est-il en cours ? ---------- */
+
+// Constate, ne prévoit pas. Tendance : « en cours » si le prix est passé de l'autre côté de sa moyenne depuis dimanche,
+// « proche » s'il en est à moins de 5 %, sinon « non ». `prix` est la moyenne à franchir, `effort` le chemin à faire en %.
+export function basculeTendance(t) {
+  const j = t.jour, etat = j.avis !== t.avis ? 'cours' : Math.abs(j.ecart) <= PROCHE.tendance ? 'proche' : 'non';
+  return {etat, vers: -t.avis, prix: j.moyenne, effort: (j.moyenne / j.prix - 1) * 100};
+}
+// Valorisation : lue chaque jour, donc « proche » ou « non ». `prix` est le cours qui mettrait le MVRV sur sa limite la plus proche.
+export function basculeValeur(v, cloture, R = REGLAGES) {
+  const l = Math.abs(v.mvrv - R.mvrvBas) <= Math.abs(v.mvrv - R.mvrvHaut) ? R.mvrvBas : R.mvrvHaut;
+  return {etat: Math.abs(v.mvrv / l - 1) <= PROCHE.mvrv ? 'proche' : 'non', limite: l, vers: v.etat !== 'intermediaire' ? 'intermediaire' : l === R.mvrvBas ? 'basse' : 'elevee', prix: cloture ? cloture / v.mvrv * l : null};
+}
+
 /* ---------- Troisième lecture : le contexte, thème par thème ---------- */
 
 export function inflation(coeur, R = REGLAGES) {
@@ -65,41 +84,48 @@ export function inflation(coeur, R = REGLAGES) {
   for (let i = 0; i < 3 && y === null; i++) { d = moisAvant(d, 1); y = an(d); }
   if (y === null) return null;
   const p = an(moisAvant(d, 3)), e = p === null ? null : arr(y - p);
-  return {avis: y > R.inflationHaute || (e !== null && e >= R.inflationHausse) ? -1 : y < R.inflationBasse && e !== null && e < 0 ? 1 : 0, d, an: y, avant: p};
+  const f = k => { const v = arr(y + k), h = e === null ? null : arr(e + k); return v > R.inflationHaute || (h !== null && h >= R.inflationHausse) ? -1 : v < R.inflationBasse && h !== null && h < 0 ? 1 : 0; };
+  return {avis: f(0), d, an: y, avant: p, vers: vers(f, PROCHE.inflation)};
 }
 export function emploi(postes, chomage, R = REGLAGES) {
   if (postes.length < 2 || chomage.length < 13) return null;
   const a = der(postes), n = Math.round(a.v - postes[postes.length - 2].v) * 1000;
   const u = der(chomage).v, bas = Math.min(...chomage.slice(-13).map(x => x.v)), uAvant = chomage[chomage.length - 2].v;
-  return {avis: arr(u - bas) >= R.chomageHausse ? -1 : n >= R.emploisMin && n <= R.emploisMax && u <= uAvant ? 1 : 0, d: a.d, emplois: n, chomage: u, bas};
+  const f = k => arr(u + k - bas) >= R.chomageHausse ? -1 : n >= R.emploisMin && n <= R.emploisMax && arr(u + k) <= uAvant ? 1 : 0;
+  return {avis: f(0), d: a.d, emplois: n, chomage: u, bas, vers: vers(f, PROCHE.chomage)};
 }
 export function fed(haut, R = REGLAGES) {
   if (!haut.length) return null;
   const a = der(haut); let i = haut.length - 1;
   while (i > 0 && haut[i - 1].v === a.v) i--;
   const ecart = i > 0 ? a.v - haut[i - 1].v : 0, recent = i > 0 && haut[i].d >= plus(a.d, -R.fedJours);
-  return {avis: recent ? -Math.sign(ecart) : 0, d: a.d, haut: a.v, ecart, depuis: i > 0 ? haut[i].d : null};
+  const fin = i > 0 ? plus(haut[i].d, R.fedJours + 1) : null; // jour où le dernier changement sort des 6 mois
+  return {avis: recent ? -Math.sign(ecart) : 0, d: a.d, haut: a.v, ecart, depuis: i > 0 ? haut[i].d : null, fin, vers: recent && fin <= plus(a.d, PROCHE.fed) ? 0 : null};
 }
 export function taux(dix, bilan, R = REGLAGES) {
   const a = der(dix), b = a && valeurAu(dix, plus(a.d, -30)); if (!b) return null;
   const e = arr(a.v - b.v, 2), w = der(bilan), w0 = w && valeurAu(bilan, plus(w.d, -91)), l = w0 ? (w.v / w0.v - 1) * 100 : null; // bilan absent : null, et jamais compté comme une hausse
-  return {avis: e <= -R.tauxBaisse ? (l !== null && l > 0 ? 1 : 0) : a.v > R.tauxHaut ? -1 : 0, d: a.d, taux: a.v, ecart: e, bilan: l};
+  const f = k => arr(e + k, 2) <= -R.tauxBaisse ? (l !== null && l > 0 ? 1 : 0) : arr(a.v + k, 2) > R.tauxHaut ? -1 : 0;
+  return {avis: f(0), d: a.d, taux: a.v, ecart: e, bilan: l, vers: vers(f, PROCHE.taux)};
 }
 export function tech(nasdaq, R = REGLAGES) {
   const a = der(nasdaq); if (!a) return null;
   const h = nasdaq.slice(rang(nasdaq, plus(a.d, -366))).reduce((m, x) => x.v > m.v ? x : m), e = (a.v / h.v - 1) * 100;
-  return {avis: e > R.techBull ? 1 : e < R.techBear ? -1 : 0, d: a.d, niveau: a.v, haut: h.v, dateHaut: h.d, ecart: e};
+  const f = k => e + k > R.techBull ? 1 : e + k < R.techBear ? -1 : 0;
+  return {avis: f(0), d: a.d, niveau: a.v, haut: h.v, dateHaut: h.d, ecart: e, vers: vers(f, PROCHE.tech)};
 }
 export function adoption(stables, R = REGLAGES) {
   const a = der(stables), b = a && valeurAu(stables, plus(a.d, -30)); if (!b) return null;
   const e = (a.v / b.v - 1) * 100;
-  return {avis: e > R.stables ? 1 : e < -R.stables ? -1 : 0, d: a.d, total: a.v, ecart: e};
+  const f = k => e + k > R.stables ? 1 : e + k < -R.stables ? -1 : 0;
+  return {avis: f(0), d: a.d, total: a.v, ecart: e, vers: vers(f, PROCHE.stables)};
 }
 // Somme sur 30 jours glissants : pas de remise à zéro le 1er du mois.
 export function etf(flux, date, R = REGLAGES) {
   const a = der(flux); if (!a || flux[0].d > plus(date, -30) || a.d < plus(date, -10)) return null;
   const s = arr(flux.slice(rang(flux, plus(date, -30))).reduce((t, x) => t + x.v, 0));
-  return {avis: s > R.etf ? 1 : s < -R.etf ? -1 : 0, d: a.d, somme: s, dernier: a.v};
+  const f = k => s + k > R.etf ? 1 : s + k < -R.etf ? -1 : 0;
+  return {avis: f(0), d: a.d, somme: s, dernier: a.v, vers: vers(f, PROCHE.etf)};
 }
 export const GROUPES = {
   economie: {nom: 'Économie américaine', themes: ['inflation', 'emploi', 'fed', 'taux']},

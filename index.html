@@ -1,213 +1,164 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Crypto : où en est le marché ?</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#130e0c" media="(prefers-color-scheme:dark)">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0d0814">
 <link rel="icon" href="icones/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icones/icone-180.png">
-<link rel="preload" href="polices/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="polices/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="commun.js"><link rel="modulepreload" href="regles.js"><link rel="stylesheet" href="style.css">
-</head><body><main>
-<header class="une" id="une">
-<div class="cadre tete"><nav class="pages" aria-label="Pages"><a href="./" aria-current="page">Bitcoin et marché</a><a href="xrp.html">XRP</a></nav><p class="maj" id="maj">Chargement des données…</p></div>
-<div class="cadre titre"><h1>Où en est le marché crypto ?</h1><p class="direct" id="direct"></p></div>
-<div class="cadre trio" id="trio"></div>
-<p class="cadre manques" id="manques" hidden></p>
-<svg class="courbe" id="courbe" viewBox="0 0 1000 1000" preserveAspectRatio="none" role="img" aria-label="Prix du bitcoin"></svg>
-<div class="socle"><div class="cadre"><div class="bouts" id="bouts"></div><nav class="familles" id="familles" aria-label="Le contexte, par groupe"></nav></div></div>
+</head><body><a class="saut" href="#lignes">Aller aux lignes</a><main>
+<header class="une">
+<nav class="cadre pages" aria-label="Pages"><a href="./" aria-current="page">Bitcoin et marché</a><a href="xrp.html">XRP</a></nav>
+<div class="cadre dit"><h1 id="titre">Où en est le marché crypto ?</h1><p class="suite" id="suite">Chargement des données…</p><div class="manques" id="manques" hidden></div><p class="direct" id="direct"></p></div>
+<div class="vue"><div class="courbe" id="courbe"></div><div class="cadre bouts" id="bouts"></div></div>
 </header>
-<nav class="aller" aria-label="Sections"><div class="cadre"><a href="#lectures">Lectures</a><a href="#historique">Historique</a><a href="#journal">Journal</a><a href="#test">Test</a><a href="#contexte">Contexte</a><a href="#methode">Méthode</a></div></nav>
-<p class="cadre avertir"><span>Trois lectures indépendantes, sans note globale. Elles décrivent le marché. Elles ne prévoient pas la suite et ne disent pas quand acheter ou vendre.</span></p>
+<nav class="aller" aria-label="Sections"><div class="cadre"><a href="#lignes">Lignes</a><a href="#themes">Thèmes</a><a href="#historique">Historique</a><a href="#savoir">À savoir</a></div></nav>
 
-<section class="bande part" id="lectures"><div class="cadre">
-<h2>Les trois lectures</h2>
-<p class="sous" style="margin-top:14px;font-size:18px">Elles peuvent se contredire, et c'est normal. La première dit dans quel sens va le prix, la deuxième s'il est bas ou élevé, la troisième ce qui l'entoure.</p>
-<div class="lectures" id="detail"></div>
+<section class="part" id="lignes"><div class="cadre">
+<h2>Bear, bull, et retournement</h2>
+<p class="sous">Bear : baissier, ou pèse sur les prix. Bull : haussier, ou soutient les prix. Ces lignes décrivent le marché, elles ne disent pas quand acheter.</p>
+<div class="lignes" id="trois"></div>
+<p class="sous" id="maj" style="margin-top:2rem"></p>
+</div></section>
+
+<section class="part" id="themes"><div class="cadre">
+<h2>Le contexte, thème par thème</h2>
+<p class="sous">Touche un thème pour voir le détail, la règle et la source.</p>
+<div class="groupes" id="groupes"></div>
 </div></section>
 
 <section class="part" id="historique"><div class="cadre">
-<div class="tete-part"><h2>Le bitcoin depuis 2018</h2><p class="sous">Choisis une période, puis glisse sur le graphique pour lire une date.</p></div>
-<div class="periodes" id="periodes" role="group" aria-label="Période"></div>
+<h2>Le bitcoin depuis 2011</h2>
+<p class="sous">Glisse le doigt sur le graphique pour lire une date.</p>
+<label class="periode">Période <select id="periode"></select></label>
 <div class="lecture" id="lecture" aria-live="polite"></div>
 <div class="trace" id="histo"></div>
-<ul class="legende">
-<li><i style="width:20px;height:3px;background:var(--encre)"></i>prix de clôture (échelle logarithmique)</li>
-<li><i style="width:20px;height:0;border-top:2px dashed var(--neutre)"></i>moyenne des 200 derniers jours</li>
-<li><i style="width:16px;height:16px;background:var(--zone)"></i>MVRV sous 1</li>
-<li><i style="width:10px;height:10px;border-radius:9px;background:var(--bear)"></i>sommet</li>
-<li><i style="width:10px;height:10px;border-radius:9px;background:var(--bull)"></i>creux</li>
-<li><span style="display:flex;gap:2px"><i style="width:9px;height:11px;background:var(--bear)"></i><i style="width:9px;height:11px;background:var(--bull)"></i></span>tendance baissière, haussière</li>
-</ul>
+<ul class="legende"><li><i class="t"></i>prix (échelle logarithmique)</li><li><i class="d"></i>moyenne 200 jours</li><li><i class="z"></i>prix bas (MVRV sous 1)</li><li><i class="m bear"></i>sommet</li><li><i class="m bull"></i>creux</li></ul>
 <div class="recit" id="recit"></div>
-<p class="sous apres">Ce passé est recalculé avec les règles d'aujourd'hui. Ce que la page a vraiment affiché est dans le <a href="#journal">journal</a>. Un sommet est retenu si le prix perd ensuite la moitié, un creux si le prix double ensuite : ces dates ne se connaissent qu'après coup.</p>
+<div class="plis"><details class="pli"><summary>Les grandes baisses, une par une</summary><div id="baisses"></div></details></div>
 </div></section>
 
-<section class="part" id="journal" style="padding-top:0"><div class="cadre duo">
-<div class="tete-part"><h2>Journal</h2><p class="sous">Ce que cette page a vraiment affiché. Une ligne s'ajoute toute seule quand l'affichage change. Les anciennes ne sont jamais recalculées, même si les règles changent.</p></div>
-<div><p class="integrite" id="integrite"></p><div class="tableau" id="lignes"></div><div class="liens" id="liens-journal"></div></div>
-</div></section>
-
-<section class="part" id="test" style="padding-top:0"><div class="cadre duo">
-<div class="tete-part"><h2>Ce que ces lectures ont valu</h2><p class="sous">Calculé sur le bitcoin depuis le 1er janvier 2018. Ces règles ont été choisies en 2026, en connaissant ce passé : c'est un biais, et rien ici ne garantit la suite. Le vrai test, c'est le journal.</p></div>
-<div id="resultats"></div>
-</div></section>
-
-<section class="part" id="contexte" style="padding-top:0"><div class="cadre">
-<h2>Le contexte, thème par thème</h2>
-<div class="registre" id="groupes"></div>
-<div class="duo">
-<div><h3>Flux quotidiens des ETF bitcoin</h3><p class="sous" style="margin-top:10px">Entrées et sorties nettes par séance, en millions de dollars. Touche une barre pour lire sa valeur.</p><p style="margin-top:10px"><b id="cumul"></b></p></div>
-<div class="trace etf" id="etf"></div>
+<section class="part" id="savoir"><div class="cadre deux">
+<h2>À savoir</h2>
+<div class="plis">
+<details class="pli"><summary>Comment la tendance est calculée</summary><div><p>La clôture du dimanche (heure UTC) est comparée à la moyenne des 200 dernières clôtures. Au-dessus : bull. En dessous : bear. Une seule lecture par semaine, pour éviter les allers-retours.</p><p>Cette moyenne est en retard par construction : elle constate un changement, elle ne l'annonce pas.</p></div></details>
+<details class="pli"><summary>Ce que veut dire « prix bas » ou « prix élevé »</summary><div><p>Le MVRV divise le prix par le prix moyen auquel les bitcoins ont bougé pour la dernière fois. Sous 1, le prix est bas. À partir de 2,07, il est élevé : c'était le quart des jours les plus chers de 2018 à 2026. Cette deuxième limite est un repère, elle n'a pas été testée.</p><p>Cette ligne n'est ni bear ni bull : un prix bas peut encore baisser, un prix élevé peut encore monter.</p></div></details>
+<details class="pli"><summary>Ce que veut dire « retournement »</summary><div><p>« Non » : la donnée est loin de sa limite. « Proche » : elle en est tout près. « En cours » : le prix a franchi sa moyenne depuis dimanche, et la clôture du dimanche suivant dira si ça tient.</p><p id="fiable"></p><p>C'est un constat, pas une prévision. 12 signaux censés annoncer les retournements plus tôt ont été testés : aucun n'était à la fois plus rapide et aussi fiable.</p></div></details>
+<details class="pli"><summary>Comment le contexte est compté</summary><div><p>7 thèmes, chacun bear, neutre ou bull selon une règle écrite d'avance. Ils sont comptés, jamais additionnés en verdict : aucun lien solide avec la suite du prix n'a été montré. Les données sont américaines, faute de mesure publique simple pour le monde entier.</p></div></details>
+<details class="pli"><summary>Mises à jour et données manquantes</summary><div><p>Le prix du haut est en direct. Le reste vient des clôtures : le site vérifie ses sources toutes les 3 heures environ, et la plupart changent une fois par jour au plus.</p><p>Si une source tombe en panne, sa dernière valeur reste affichée avec la mention « source en panne ». Trop vieille, elle devient « absente », et rien ne la remplace. Les déblocages de jetons et la réglementation sont tenus à la main.</p></div></details>
+<details class="pli"><summary>Sources et vérification</summary><div><p>Prix et MVRV : <a href="https://coinmetrics.io/community-network-data/">Coin Metrics</a> (licence CC BY-NC 4.0). Prix en direct : <a href="https://www.coingecko.com/">CoinGecko</a>. Les autres sources sont dans chaque thème.</p><p>Tout ce que cette page affiche est enregistré automatiquement. Le <a href="https://github.com/lazyylz/panel-crypto/blob/main/data/journal.jsonl">journal</a> et les <a href="https://github.com/lazyylz/panel-crypto/blob/main/TEST.md">tests sur le passé</a> sont sur GitHub.</p></div></details>
 </div>
-</div></section>
-
-<section class="bande part" id="methode"><div class="cadre">
-<h2>Méthode et limites</h2>
-<ul class="points methode">
-<li><b>Tendance.</b> Clôture du dimanche (heure UTC) comparée à la moyenne des 200 dernières clôtures. Lue une fois par semaine pour éviter les allers-retours. Cette moyenne est en retard par construction : elle constate un changement, elle ne l'annonce pas.</li>
-<li><b>Valorisation.</b> Le MVRV divise le prix par le prix moyen auquel les bitcoins ont bougé pour la dernière fois. Sous 1 : basse. À partir de 2,07 : élevée, soit le quart des jours les plus chers de 2018 à 2026. Cette deuxième limite est un repère, elle n'a pas été testée.</li>
-<li><b>Contexte.</b> 7 thèmes, chacun frein, neutre ou appui pour les actifs risqués. Ils sont comptés, pas transformés en verdict : aucun lien solide avec la suite du bitcoin n'a été montré.</li>
-<li><b>Données manquantes.</b> Si une source tombe en panne, sa dernière valeur reste affichée avec sa date et la mention « source en panne ». Trop vieille, elle devient « absente ». Aucune autre donnée ne la remplace.</li>
-<li><b>Direct et clôture.</b> Le prix en haut de page est en direct. Les lectures utilisent la clôture de la veille, ou du dimanche pour la tendance. Le site vérifie ses sources toutes les 3 heures environ, mais la plupart ne changent qu'une fois par jour.</li>
-<li><b>Règles et versions.</b> Les règles et les questions du test ont été <a href="https://github.com/lazyylz/panel-crypto/blob/main/TEST.md">écrites avant le calcul</a>. Toute modification crée une nouvelle version, notée sur chaque ligne du journal.</li>
-<li><b>Ancien score retiré.</b> Jusqu'au 25 décembre 2026, la page donnait une note de −4 à +4. Pendant les grandes baisses, elle disait « plutôt baissier » 23 % des jours seulement, contre 72 % pour la tendance seule.</li>
-<li><b>Limites des données.</b> Les flux des ETF n'existent que depuis janvier 2024. L'emploi est pris dans sa version révisée, un peu différente de celle connue à l'époque. Déblocages et réglementation sont tenus à la main.</li>
-<li><b>Sources.</b> Prix et MVRV : <a href="https://coinmetrics.io/community-network-data/">Coin Metrics</a> (licence CC BY-NC 4.0). Les autres sources sont sous chaque thème.</li>
-</ul>
 </div></section>
 </main>
 <script type="module">
-import {GROUPES, REGLAGES, plus} from './regles.js';
+import {REGLAGES, plus, basculeTendance, basculeValeur} from './regles.js';
 import * as C from './commun.js';
-const {$, el, fr, sv, dol, pc, pl, ent, sg, dec, jour, date, quand, marque, avis, biaisDe, absent, lien, point, tableau, pli, json, BIAIS, LONG, MOT} = C;
+const {$, el, sv, dol, pc, pl, sg, dec, jour, date, quand, marque, avis, etat, absent, lien, point, tableau, json, LONG, MOT} = C;
 let D = null, H = null, T = null;
-const COURT = {basse: 'Sous 1, le détenteur moyen est en perte.', intermediaire: 'Entre 1 et 2,07 : ni bas ni élevé.', elevee: 'À partir de 2,07 : parmi les jours les plus chers.'};
-const NOMS = {basse: "MVRV sous 1 : en moyenne, les détenteurs sont en perte.", intermediaire: 'Ni bas ni élevé.', elevee: 'Dans le quart des jours les plus chers depuis 2018.'};
+const COURT = {inflation: "l'inflation", emploi: "l'emploi", fed: 'la Fed', taux: 'les taux', tech: 'la Bourse tech', etf: 'les ETF', adoption: 'les stablecoins', hacks: 'les piratages', unlocks: 'les nouveaux jetons', regulation: 'la réglementation'}, court = x => COURT[x.id] ?? x.theme, enum_ = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' et ' + l.at(-1) : l.join('');
+const etendue = l => `${Math.min(...l)} à ${Math.max(...l)}`, comptes = () => D.themes.filter(x => x.famille !== 'hors');
+
+/* ---------- En haut : une phrase ---------- */
+function haut() {
+  const t = absent(D.tendance) ? null : D.tendance, v = absent(D.valorisation) ? null : D.valorisation, c = C.compte(D.themes), n = comptes().length;
+  const vm = v ? {basse: 'prix bas', intermediaire: 'prix ni bas ni élevé', elevee: 'prix élevé'}[v.etat] : 'valorisation absente';
+  const cm = !c.freins && !c.appuis ? 'aucun thème bear ni bull' : c.freins && c.appuis ? `${c.freins} bear et ${c.appuis} bull sur ${n} thèmes` : `${pl(c.freins || c.appuis, 'thème')} ${c.freins ? 'bear' : 'bull'} sur ${n}`;
+  $('titre').textContent = C.fr(`Tendance ${t ? MOT[etat(t)].toLowerCase() : 'absente'}, ${vm}, ${cm}.`).replace(/(\d) (thème|bear|bull)|prix (bas|élevé)/g, x => x.replace(' ', '\u00a0'));
+  const b = t && basculeTendance(t), pres = [v && basculeValeur(v).etat === 'proche' ? 'la valorisation' : '', ...comptes().filter(x => !absent(x) && [-1, 0, 1].includes(x.vers)).map(court)].filter(Boolean);
+  $('suite').textContent = C.fr((!b ? '' : b.etat === 'cours' ? `Retournement vers ${b.vers > 0 ? 'bull' : 'bear'} en cours, à confirmer dimanche.` : b.etat === 'proche' ? `Tendance proche d'un retournement vers ${b.vers > 0 ? 'bull' : 'bear'}.` : 'Pas de retournement de tendance en cours.') + (pres.length ? ` ${pres.length > 1 ? 'Proches' : 'Proche'} de changer : ${enum_(pres)}.` : ''));
+  C.manques([['tendance', D.tendance], ['valorisation', D.valorisation], ...D.themes.map(x => [court(x), x])], D.journal);
+  $('maj').textContent = C.fr(C.majTexte(D.genere, t?.jour.d)); trois(t, v, c); themes();
+}
+
+/* ---------- Les trois lignes ---------- */
+const alerte = r => C.noteSource(r) ? el('p', '', el('b', '', C.noteSource(r))) : null, vide = q => C.ligne(q, 'Donnée absente', el('p', '', C.noteSource(null)));
+function trois(t, v, c) {
+  const Q = ['Dans quel sens va le prix ?', 'Le prix est-il bas ou élevé ?', 'Et autour, ça aide ou ça pèse ?'], S = T?.sommets.filter(x => x.bascule), F = T?.franchis, P = T?.passages; if (F) $('fiable').textContent = C.fr(C.fiable(F));
+  const lg = x => Math.log(x / .5) / Math.log(8) * 100, {mvrvBas: b, mvrvHaut: h} = REGLAGES, r = v && basculeValeur(v, H && v.d === H.fin ? H.prix.at(-1) : t?.jour.d === v.d ? t.jour.prix : null), gain = v && (v.mvrv - 1) * 100;
+  const ordre = [...comptes()].sort((x, y) => (absent(x) ? 2 : x.avis) - (absent(y) ? 2 : y.avis)), pres = comptes().filter(x => !absent(x) && [-1, 0, 1].includes(x.vers));
+  $('trois').replaceChildren(
+    t ? C.ligne(Q[0], avis(etat(t)), C.jaugeTendance(t), alerte(t),
+      el('p', '', `Dimanche ${date(t.d)}, le bitcoin a fini à ${dol(t.prix)}, soit ${pc(Math.round(t.ecart))} par rapport à sa moyenne des 200 derniers jours.` + (t.depuis ? ` La tendance est ${MOT[etat(t)].toLowerCase()} depuis le ${date(t.depuis)}.` : '')),
+      C.retourTendance(t, F),
+      T && C.limite(`Une ligne en retard : ${etendue(S.map(x => x.bascule.jours))} jours après les sommets depuis 2018. Et ${P.faux} passages à bull sur ${P.finis} étaient de faux départs.`)) : vide(Q[0]),
+    v ? C.ligne(Q[1], C.VALEUR[v.etat], C.jauge([['bas', lg(b), v.etat === 'basse'], ['ni l\'un ni l\'autre', lg(h) - lg(b), v.etat === 'intermediaire'], ['élevé', 100 - lg(h), v.etat === 'elevee']], lg(v.mvrv), 'MVRV ' + C.mvrvTexte(v.mvrv)), alerte(v),
+      el('p', '', `En moyenne, les bitcoins valent ${dec(Math.abs(gain), Math.abs(gain) < 10 ? 1 : 0)} % de ${gain < 0 ? 'moins' : 'plus'} que lors de leur dernier mouvement.` + (H ? ` Depuis 2018, ${rangMvrv(v.mvrv)} % des jours ont été moins chers selon cette mesure.` : '')),
+      C.retournement(r.etat, `Le prix ${r.vers === 'intermediaire' ? 'ne sera plus ' + (v.etat === 'basse' ? '« bas »' : '« élevé »') : `sera « ${r.vers === 'basse' ? 'bas' : 'élevé'} »`} avec une clôture ${v.mvrv < r.limite ? 'au-dessus' : 'en dessous'} d'environ ${r.prix ? dol(Number(r.prix.toPrecision(4))) : 'MVRV ' + dec(r.limite)}.`),
+      C.limite(v.etat === 'elevee' ? 'Ni bear ni bull : un prix élevé peut encore monter longtemps.' : 'Ni bear ni bull : un prix bas peut encore baisser.' + (T ? ` Après être passé sous cette limite, le bitcoin a encore perdu ${etendue(T.zone.entrees.filter(x => x.a365 !== null).map(x => Math.abs(x.pire)))} % selon les cas.` : ''))) : vide(Q[1]),
+    c.freins + c.neutres + c.appuis ? C.ligne(Q[2], C.contexteMot(c), el('div', 'sept', ordre.map(x => marque(etat(x)))),
+      el('p', '', `Sur ${ordre.length} thèmes : ${c.freins} bear, ${pl(c.neutres, 'neutre')}, ${c.appuis} bull` + (c.absents.length ? `, ${pl(c.absents.length, 'absent')}` : '') + '. C\'est un compte, pas une note.'),
+      C.retournement(pres.length ? 'proche' : 'non', pres.length ? `${pl(pres.length, 'thème')} proche${pres.length > 1 ? 's' : ''} de changer : ${enum_(pres.map(x => `${court(x)} (vers ${MOT[C.biaisDe(x.vers)].toLowerCase()})`))}.` : 'Aucun thème n\'est tout près de sa limite.'),
+      C.limite('L\'effet de ces thèmes sur la suite du prix n\'a pas été démontré. ', lien('Voir les thèmes', '#themes'), '.')) : vide(Q[2]));
+}
 const rangMvrv = v => { const l = H.mvrv.filter((x, i) => x !== null && C.dat(H, i) >= '2018-01-01'); return Math.round(l.filter(x => x < v).length / l.length * 100); };
 
-/* ---------- Premier écran ---------- */
-function haut() {
-  const t = absent(D.tendance) ? null : D.tendance, v = absent(D.valorisation) ? null : D.valorisation, c = C.compte(D.themes);
-  $('une').className = 'une ' + (t ? BIAIS[t.avis] : 'neutre'); $('maj').textContent = C.majTexte(D.genere, t?.jour.d);
-  $('trio').replaceChildren(
-    C.lecture('Tendance', t ? C.TENDANCE[t.avis] : 'Absente', t ? C.ditTendance(t, 'Bitcoin') : 'Le prix du bitcoin manque.'),
-    C.lecture('Valorisation', v ? C.VALEUR[v.etat] : 'Absente', v ? `MVRV à ${C.mvrvTexte(v.mvrv)}. ${COURT[v.etat]}` : 'Le MVRV manque.'),
-    C.lecture('Contexte', C.contexteMot(c), C.contexteDit(c)));
-  C.manques([['tendance', D.tendance], ['valorisation', D.valorisation], ...D.themes.map(x => [bas(x.theme), x])]);
-  $('familles').replaceChildren(...Object.entries(GROUPES).map(([id, g]) => { const l = D.themes.filter(x => x.famille === id), a = el('a', '', el('span', '', g.nom), el('span', 'rangee', l.map(x => el('span', '', marque(etat(x)), el('span', 'vh', `${x.theme} : ${MOT[etat(x)]}. `))))); a.href = '#groupe-' + id; return a; }));
-  detail(t, v, c); journal();
-  $('groupes').replaceChildren(...[...Object.entries(GROUPES), ['hors', {nom: 'À surveiller, hors contexte'}]].map(([id, g]) => { const s = el('section', 'groupe', el('div', 'groupe-tete', el('h3', '', g.nom)), el('div', '', D.themes.filter(x => x.famille === id).map(fiche))); s.id = 'groupe-' + id; return s; }));
+/* ---------- Les thèmes ---------- */
+const ouverts = new Set();
+function themes() {
+  const G = [['bear', 'Bear : ça pèse'], ['neutre', 'Neutre'], ['bull', 'Bull : ça soutient'], ['vide', 'Donnée absente']];
+  const cotes = [el('div'), el('div')]; let n = 0;
+  for (const [b, nom] of [...G, ['', 'À surveiller, pas compté']]) { const l = b ? comptes().filter(x => etat(x) === b) : D.themes.filter(x => x.famille === 'hors'); if (!l.length) continue; cotes[n < D.themes.length / 2 ? 0 : 1].append(el('section', 'groupe ' + b, el('h3', '', b && marque(b), b ? `${nom} (${l.length})` : nom), l.map(theme))); n += l.length; }
+  $('groupes').replaceChildren(...cotes);
 }
-const bas = s => s[0].toLowerCase() + s.slice(1), etat = x => absent(x) ? 'vide' : BIAIS[x.avis];
-
-/* ---------- Les trois lectures en détail ---------- */
-function detail(t, v, c) {
-  const bloc = (nom, vue, mot, now, ...p) => el('article', 'une-lecture', el('h3', '', nom), vue, el('p', 'mot', mot), el('p', 'now', now), p.filter(Boolean)), note = x => x ? el('p', 'note', x) : null, p = (...x) => el('p', '', ...x), s = (...x) => el('p', 'sous', ...x);
-  const lg = x => (Math.log(x / .5) / Math.log(8)) * 100, {mvrvBas: b, mvrvHaut: h} = REGLAGES;
-  $('detail').replaceChildren(
-    bloc('Tendance', t ? C.echelleTendance(t) : null, t ? C.TENDANCE[t.avis] : 'Donnée absente', t ? `Dimanche ${date(t.d)} : ${dol(t.prix)}, soit ${pc(t.ecart)} par rapport à la moyenne (${dol(t.moyenne)}).` : C.noteSource(null),
-      t && note(C.attenteTendance(t)), t && note(C.noteSource(D.tendance)),
-      s('Un indicateur en retard : il constate le changement une fois qu\'une bonne partie du mouvement est passée. ', T ? `Depuis 2018, il a changé de sens ${Math.min(...T.sommets.map(x => x.bascule.jours))} à ${Math.max(...T.sommets.map(x => x.bascule.jours))} jours après les sommets.` : ''), t && s(`Prochaine lecture à la clôture du ${date(plus(t.d, 7))}.`)),
-    bloc('Valorisation', v ? C.echelle('', [[0, lg(b)], [lg(b), lg(h)], [lg(h), 100]], [[0, 'basse'], [lg(b), '1'], [lg(h), '2,07'], [100, 'élevée']], lg(v.mvrv)) : null, v ? C.VALEUR[v.etat] : 'Donnée absente', v ? `MVRV à ${C.mvrvTexte(v.mvrv)} le ${date(v.d)}.` : C.noteSource(null),
-      v && p(NOMS[v.etat], H ? ` Il était plus bas ${rangMvrv(v.mvrv)} % des jours depuis 2018.` : ''), v && Math.abs(v.mvrv - 1) < .03 ? note('Tout près de 1 : la lecture peut changer d\'un jour à l\'autre pour un petit mouvement de prix.') : null, v && note(C.noteSource(D.valorisation)),
-      s('Ce n\'est pas un signal d\'achat. Un prix bas peut encore baisser', T ? ` : après être passé sous 1, le bitcoin a encore perdu ${Math.min(...pires())} à ${Math.max(...pires())} % selon les cas.` : '.')),
-    bloc('Contexte', el('div', 'sept', D.themes.filter(x => x.famille !== 'hors').map(x => marque(etat(x)))), C.contexteMot(c), C.contexteDit(c),
-      ...['bear', 'bull'].map(k => { const l = D.themes.filter(x => x.famille !== 'hors' && etat(x) === k); return l.length ? p(el('b', '', k === 'bear' ? 'Freins : ' : 'Appuis : '), l.map(x => bas(x.theme)).join(', ') + '.') : null; }), c.absents.length ? note(`Donnée absente : ${D.themes.filter(x => c.absents.includes(x.id)).map(x => bas(x.theme)).join(', ')}.`) : null,
-      s('Macro et liquidité américaines, faute de mesure publique simple pour le monde entier. Utile pour comprendre l\'ambiance, sans lien démontré avec la suite.')));
-}
-const pires = () => T.zone.entrees.filter(x => x.a365 !== null).map(x => Math.abs(x.pire));
-
-/* ---------- Thèmes ---------- */
-const ouvertes = new Set();
-function fiche(r) {
-  const vieux = absent(r), d = el('details', '', el('summary', '', 'Règle et ce qui changerait'), el('p', '', el('b', '', 'Règle : '), r.regle), r.bascule ? el('p', '', el('b', '', 'À surveiller : '), r.bascule) : null);
-  const src = el('div', 'src', [[r.source1, r.url1], [r.source2, r.url2]].filter(([n, u]) => n && /^https:/.test(u)).map(([n, u]) => lien(n, u))), n = C.noteSource(r);
-  const mensuel = r.date ? /^(inflation|emploi)$/.test(r.id) ? 'mensuelle, ' + LONG[+r.date.slice(5, 7) - 1] + ' ' + r.date.slice(0, 4) : 'du ' + jour(r.date, 1) : '';
-  const corps = el('div', 'f-corps', n && el('p', 'etat-source', n), r.pourquoi && el('p', '', r.pourquoi), mensuel && el('p', 'mode', r.mode === 'auto' ? `Automatique, vérifié le ${quand(r.verifie)}. Donnée ${mensuel}.` : `À la main. Donnée ${mensuel}, à revérifier avant le ${jour(r.expire, 1)}.`), d, src);
-  // Sur téléphone, la ligne se touche pour ouvrir le détail. Sur grand écran, tout est visible et le bouton disparaît.
-  const b = el('button', 'f-plus'), dis = () => { const o = ouvertes.has(r.id); b.setAttribute('aria-expanded', o); corps.toggleAttribute('data-ferme', !o); };
-  corps.id = 'corps-' + r.id; b.type = 'button'; b.setAttribute('aria-controls', corps.id); b.setAttribute('aria-label', 'Détails : ' + r.theme); b.onclick = () => { ouvertes.delete(r.id) || ouvertes.add(r.id); dis(); }; dis();
-  return el('article', 'fiche' + (vieux ? ' hors' : ''), el('div', 'f-tete', el('div', 'f-nom', el('h4', '', r.theme), avis(etat(r))), el('div', 'f-mesure', el('div', 'val', r.valeur || '–'), el('p', 'lib', r.libelle || 'donnée absente', vieux ? null : r.statut === 'panne' ? el('b', '', '. Source en panne.') : r.statut === 'douteux' ? el('b', '', '. À prendre avec prudence.') : null)), b), corps);
+function theme(r) {
+  const vieux = absent(r), hors = r.famille === 'hors', p = !hors && [-1, 0, 1].includes(r.vers), n = C.noteSource(r), d = el('details', 'theme'), petit = r.statut === 'panne' ? 'Source en panne, dernière valeur connue.' : r.statut === 'douteux' ? 'À prendre avec prudence.' : null;
+  const mensuel = r.date ? /^(inflation|emploi)$/.test(r.id) ? 'de ' + LONG[+r.date.slice(5, 7) - 1] + ' ' + r.date.slice(0, 4) : 'du ' + date(r.date) : '';
+  const src = el('div', 'src', [[r.source1, r.url1], [r.source2, r.url2]].filter(([n, u]) => n && /^https:/.test(u)).map(([n, u]) => lien(n, u)));
+  d.append(el('summary', '', el('span', 't-nom', r.theme), el('span', 't-val', vieux ? '–' : r.valeur), el('span', 't-lib', vieux ? 'donnée absente' : r.libelle),
+    vieux ? null : el('span', 't-retour', petit && el('span', 'alerte', petit), hors ? avis(etat(r)) : ['Retournement : ', C.pastille(p ? 'proche' : 'non'), el('b', '', p ? `proche, vers ${MOT[C.biaisDe(r.vers)].toLowerCase()}` : 'non')])),
+    el('div', 'corps', n && el('p', '', el('b', '', n)), !vieux && r.bascule && el('p', '', el('b', '', 'Pour changer : '), r.bascule), !vieux && r.pourquoi && el('p', '', r.pourquoi), el('p', '', el('b', '', 'Règle : '), r.regle),
+      r.id === 'etf' && D.etf.length ? [el('p', '', el('b', '', 'Entrées et sorties, séance par séance. '), el('span', '', cumul())), (() => { const g = el('div', 'trace etf'); g.id = 'etf'; return g; })()] : null,
+      mensuel && el('p', 'mode', r.mode === 'auto' ? `Donnée ${mensuel}, vérifiée le ${quand(r.verifie)}.` : `Tenu à la main. Donnée ${mensuel}, à revérifier avant le ${date(r.expire)}.`), src));
+  d.open = ouverts.has(r.id); d.ontoggle = () => { ouverts[d.open ? 'add' : 'delete'](r.id); if (r.id === 'etf' && d.open) etf(); }; return d;
 }
 
-/* ---------- Journal ---------- */
-function journal() {
-  const J = D.journal, t = x => x.statut === 'absent' ? 'absente' : C.TENDANCE[x.avis].toLowerCase() + (x.statut ? ' (source en panne)' : ''), depot = 'https://github.com/lazyylz/panel-crypto/';
-  $('integrite').replaceChildren(marque(J.intact ? 'bull' : 'bear'), el('span', '', J.intact ? `${pl(J.lignes, 'relevé')} depuis le ${date(J.debut)}. Contrôle automatique : aucune ligne modifiée.` : `Attention, ce journal a été modifié : ${J.raison}.`));
-  $('lignes').replaceChildren(tableau(['Publié le', 'Clôture', 'Tendance', 'MVRV', 'Contexte', 'Règles'], J.dernieres.map(x => [quand(x.publie), x.tendance.jour ? `${dol(x.tendance.jour.cloture)} le ${jour(x.tendance.jour.d)}` : 'absente', t(x.tendance), x.valorisation.statut === 'absent' ? 'absent' : `${C.mvrvTexte(x.valorisation.mvrv)}, ${C.VALEUR[x.valorisation.etat].toLowerCase()}`, C.contexteMot(x.contexte) + (x.contexte.absents.length ? `, ${pl(x.contexte.absents.length, 'absent')}` : ''), 'v' + x.version])));
-  $('liens-journal').replaceChildren(lien('Journal complet, avec toutes les données', depot + 'blob/main/data/journal.jsonl'), lien('Preuve : chaque ajout, daté par GitHub', depot + 'commits/main/data/journal.jsonl'));
-}
-
-/* ---------- Historique ---------- */
-// Les textes des périodes sont écrits à la main. Tous les chiffres des tableaux viennent de data/historique.json et data/test.json.
-const PERIODES = [{nom: 'Tout', de: '2018-01-01'},
-  {nom: '2018-2019', de: '2018-08-01', a: '2019-07-31', titre: 'Fin du bear market de 2018, accumulation, reprise', texte: "Du 6 septembre au 13 novembre 2018, le prix est resté entre 6 159 $ et 6 741 $. Ce calme ressemblait à un plancher. Il a cédé, et le prix a encore perdu la moitié en un mois. La vraie accumulation est venue après, de décembre à mars, sous 4 200 $."},
-  {nom: '2020', de: '2019-12-01', a: '2020-12-31', titre: 'Choc du Covid', texte: "Un krach éclair, pas une fin de bear market classique. Le bitcoin a perdu 38 % le 12 mars 2020, au lendemain de l'annonce de la pandémie. Pas de longue accumulation : 6 jours avec un MVRV sous 1, et le prix avait doublé 56 jours après le creux.", source: [['OMS, 11 mars 2020', 'https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020']]},
-  {nom: '2021', de: '2021-01-01', a: '2022-01-31', titre: 'Deux sommets, un creux entre les deux', texte: "Après −53 %, le prix est reparti vers un nouveau sommet sans que le MVRV passe sous 1. Attendre un MVRV sous 1 aurait fait rater la reprise. Pendant la baisse, le 21 mai 2021, la Chine a appelé à réprimer le minage et les échanges de bitcoin.", source: [['CoinDesk, 21 mai 2021', 'https://sg.finance.yahoo.com/news/bitcoin-falls-china-calls-crackdown-151524970.html']]},
-  {nom: '2022-2023', de: '2022-04-01', a: '2023-12-31', titre: 'Fin du bear market de 2022, accumulation, reprise', texte: "Du 18 juin au 7 novembre 2022, le prix est resté entre 18 507 $ et 24 426 $. Puis il a perdu 23 % en deux jours, pendant l'effondrement de la plateforme FTX, en faillite le 11 novembre. Le prix est remonté à 29 913 $ dès le 12 avril 2023, puis n'a plus avancé pendant six mois.", source: [['CFTC, régulateur américain', 'https://www.cftc.gov/PressRoom/SpeechesTestimony/johnsonstatment080824']]},
-  {nom: '2024-2025', de: '2024-01-01', a: '2025-12-31', titre: "Bull market et sommet d'octobre 2025", texte: "Les ETF bitcoin sont autorisés aux États-Unis le 10 janvier 2024, avec un bitcoin à 46 818 $. Il culmine à 124 824 $ le 6 octobre 2025. La tendance était haussière ce jour-là : elle n'a pas prévenu.", source: [['SEC, 10 janvier 2024', 'https://www.sec.gov/newsroom/speeches-statements/gensler-statement-spot-bitcoin-011023']]},
-  {nom: 'Maintenant', de: '2025-09-01', ecrit: '2026-12-25', titre: 'La baisse actuelle', texte: "Le rebond de 2026 est monté jusqu'à 86 521 $ le 4 octobre avant d'échouer. Le 29 octobre, la plateforme Binance s'est fait voler environ 6,3 milliards de dollars, le plus gros vol de l'histoire de la crypto. Début décembre, le prix a chuté brutalement et a touché moins de 41 000 $ en séance. La presse cite des positions à levier liquidées, des sorties des ETF et la peur de l'informatique quantique.", source: [['Tangem', 'https://tangem.com/en-GB/blog/post/binance-hack-2026-how-it-happened/'], ['Crypto Briefing, 5 décembre 2026', 'https://www.cryptobriefing.com/bitcoin-falls-below-41000-first-time-since-2024/']]}];
+/* ---------- L'historique ---------- */
+// Les textes des périodes sont écrits à la main. Les chiffres du graphique et du tableau viennent de data/historique.json.
+const PERIODES = [{nom: 'Tout, depuis 2011', de: '2011-01-01'},
+  {nom: '2011-2012 : premier krach', de: '2011-02-01', a: '2012-12-31', titre: 'Premier grand krach', texte: "Le bitcoin a culminé à 29 $ le 8 juin 2011. Onze jours plus tard, un compte piraté a servi à vendre en masse sur la plateforme Mt. Gox, et le prix y est tombé un instant presque à zéro. Le creux est venu en novembre, à 2,11 $ : −93 %. De février à mai 2012, le prix est resté entre 4 et 6 $ environ.", source: [['The Register, 19 juin 2011', 'https://www.theregister.com/2011/06/19/bitcoin_values_collapse_again/'], ['BitMEX', 'https://www.bitmex.com/blog/the-june-2011-bitcoin-flash-crash']]},
+  {nom: '2013-2015 : chute de Mt. Gox', de: '2013-01-01', a: '2015-12-31', titre: 'De 1 135 $ à 176 $', texte: "Sommet le 4 décembre 2013. Le lendemain, la banque centrale chinoise a interdit le bitcoin aux banques du pays. Mt. Gox a fait faillite le 28 février 2014, en annonçant 850 000 bitcoins perdus. La baisse a duré 406 jours, jusqu'au 14 janvier 2015, et le prix est ensuite resté sous 330 $ jusqu'à fin octobre.", source: [['NPR, 5 décembre 2013', 'https://www.npr.org/sections/thetwo-way/2013/12/05/248967111/china-bans-bitcoin-trading-by-banks'], ['TechCrunch, 28 février 2014', 'https://techcrunch.com/2014/02/28/mt-gox-files-for-bankruptcy']]},
+  {nom: '2016-2017 : bull market', de: '2016-01-01', a: '2018-02-28', titre: 'De 435 $ à 19 641 $', texte: "Deux ans de hausse, jusqu'au 16 décembre 2017. Le lendemain, la Bourse de Chicago (CME) lançait ses contrats à terme, qui permettent aussi de parier à la baisse. Pour la Fed de San Francisco, la chute qui a suivi ne semble pas être une coïncidence.", source: [['Fed de San Francisco, mai 2018', 'https://www.frbsf.org/research-and-insights/publications/economic-letter/2018/05/how-futures-trading-changed-bitcoin-prices']]},
+  {nom: '2018-2019 : creux et reprise', de: '2018-08-01', a: '2019-07-31', titre: 'Fin du bear market de 2018, accumulation, reprise', texte: "Du 6 septembre au 13 novembre 2018, le prix est resté entre 6 159 $ et 6 741 $. Ce calme ressemblait à un plancher. Il a cédé, et le prix a encore perdu la moitié en un mois. La vraie accumulation est venue après, de décembre à mars, sous 4 200 $."},
+  {nom: '2020 : choc du Covid', de: '2019-12-01', a: '2020-12-31', titre: 'Choc du Covid', texte: "Un krach éclair, pas une fin de bear market classique. Le bitcoin a perdu 38 % le 12 mars 2020, au lendemain de l'annonce de la pandémie. Pas de longue accumulation : 6 jours avec un MVRV sous 1, et le prix avait doublé 56 jours après le creux.", source: [['OMS, 11 mars 2020', 'https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020']]},
+  {nom: '2021 : deux sommets', de: '2021-01-01', a: '2022-01-31', titre: 'Deux sommets, un creux entre les deux', texte: "Après −53 %, le prix est reparti vers un nouveau sommet sans que le MVRV passe sous 1. Attendre un MVRV sous 1 aurait fait rater la reprise. Pendant la baisse, le 21 mai 2021, la Chine a appelé à réprimer le minage et les échanges de bitcoin.", source: [['CoinDesk, 21 mai 2021', 'https://sg.finance.yahoo.com/news/bitcoin-falls-china-calls-crackdown-151524970.html']]},
+  {nom: '2022-2023 : creux et reprise', de: '2022-04-01', a: '2023-12-31', titre: 'Fin du bear market de 2022, accumulation, reprise', texte: "Du 18 juin au 7 novembre 2022, le prix est resté entre 18 507 $ et 24 426 $. Puis il a perdu 23 % en deux jours, pendant l'effondrement de la plateforme FTX, en faillite le 11 novembre. Le prix est remonté à 29 913 $ dès le 12 avril 2023, puis n'a plus avancé pendant six mois.", source: [['CFTC, régulateur américain', 'https://www.cftc.gov/PressRoom/SpeechesTestimony/johnsonstatment080824']]},
+  {nom: '2024-2025 : bull market', de: '2024-01-01', a: '2025-12-31', titre: "Bull market et sommet d'octobre 2025", texte: "Les ETF bitcoin sont autorisés aux États-Unis le 10 janvier 2024, avec un bitcoin à 46 818 $. Il culmine à 124 824 $ le 6 octobre 2025. La tendance était haussière ce jour-là : elle n'a pas prévenu.", source: [['SEC, 10 janvier 2024', 'https://www.sec.gov/newsroom/speeches-statements/gensler-statement-spot-bitcoin-011023']]},
+  {nom: 'Maintenant : la baisse actuelle', de: '2025-09-01', ecrit: '2026-12-25', titre: 'La baisse actuelle', texte: "Le rebond de 2026 est monté jusqu'à 86 521 $ le 4 octobre avant d'échouer. Le 29 octobre, la plateforme Binance s'est fait voler environ 6,3 milliards de dollars, le plus gros vol de l'histoire de la crypto. Début décembre, le prix a chuté brutalement et a touché moins de 41 000 $ en séance. La presse cite des positions à levier liquidées, des sorties des ETF et la peur de l'informatique quantique.", source: [['Tangem', 'https://tangem.com/en-GB/blog/post/binance-hack-2026-how-it-happened/'], ['Crypto Briefing, 5 décembre 2026', 'https://www.cryptobriefing.com/bitcoin-falls-below-41000-first-time-since-2024/']]}];
 let per = 0, pos = null;
-const idx = d => C.idx(H, d), dat = i => C.dat(H, i), top = () => T.sommets.find(s => s.provisoire);
-const tend = i => H.tendance[i] === null ? 'absente' : C.TENDANCE[H.tendance[i]].toLowerCase();
-function periodes() { C.boutons($('periodes'), PERIODES.map(p => p.nom), per, i => { per = i; pos = null; periodes(); histo(); recit(); }); }
+const idx = d => C.idx(H, d), dat = i => C.dat(H, i);
 function lecture(i) {
-  pos = i; const m = H.mvrv[i], c = {freins: H.freins[i], appuis: H.appuis[i], neutres: 1};
-  $('lecture').replaceChildren(el('div', 'lu', el('b', '', dol(H.prix[i])), el('span', '', date(dat(i)))), el('span', '', `Tendance ${tend(i)}`), el('span', '', m === null ? 'MVRV absent' : `MVRV ${C.mvrvTexte(m)}, ${C.VALEUR[C.valeurDe(m)].toLowerCase()}`), el('span', '', `Contexte : ${C.contexteMot(c)}` + (H.absents[i] ? `, ${pl(H.absents[i], 'thème')} sans donnée` : '')));
+  pos = i; const m = H.mvrv[i], t = H.tendance[i], abs = H.absents[i];
+  $('lecture').replaceChildren(el('b', '', dol(H.prix[i])), el('span', '', date(dat(i))), el('span', '', `Tendance ${t === null ? 'absente' : MOT[C.biaisDe(t)].toLowerCase()}`), el('span', '', m === null ? 'MVRV absent' : `MVRV ${C.mvrvTexte(m)}`), el('span', '', `Contexte : ${H.freins[i]} bear, ${H.appuis[i]} bull` + (abs ? `, ${pl(abs, 'absent')}` : '')));
 }
 function histo() {
-  const {de, a} = PERIODES[per], i0 = Math.max(0, idx(de)), i1 = Math.min(H.prix.length - 1, a ? idx(a) : H.prix.length - 1);
-  C.graphePrix($('histo'), H, {i0, i1, pos, nom: 'Prix du bitcoin', zone: i => H.mvrv[i] !== null && H.mvrv[i] < REGLAGES.mvrvBas, va: lecture});
+  const {de, a} = PERIODES[per], fin = H.prix.length - 1;
+  C.graphePrix($('histo'), H, {i0: Math.max(0, idx(de)), i1: Math.min(fin, a ? idx(a) : fin), pos, nom: 'Prix du bitcoin', zone: i => H.mvrv[i] !== null && H.mvrv[i] < REGLAGES.mvrvBas, va: lecture});
 }
-// Les étapes d'une période, dans l'ordre : ce qui s'est passé, et ce que disait la tendance.
-function etapes({de, a}) {
-  const L = [], t0 = top(), add = (d, nom, repere) => { if (d >= de && (!a || d <= a)) L.push([d, nom, repere]); };
-  for (const c of T.creux) {
-    if (c.zone) { add(c.zone.d, 'MVRV sous 1', c.zone.avance > 0 ? `encore ${pc(c.zone.restait)} avant le ${c.provisoire ? 'plus bas actuel' : 'creux'}` : c.zone.fin === H.fin ? 'toujours en cours' : 'au moment du creux'); if (c.zone.fin < H.fin) add(c.zone.fin, 'Dernier jour sous 1', `après ${pl(c.zone.jours, 'jour')} dessous`); }
-    add(c.creux, c.provisoire ? "Plus bas pour l'instant" : 'Creux', `${pc(c.chute)} depuis le sommet`); if (c.double) add(c.double.d, 'Prix doublé', `${pl(c.double.jours, 'jour')} après le creux`);
-  }
-  for (const t of T.sommets) add(t.sommet, 'Sommet', `suivi de ${pc(t.chuteFinale)}` + (t.provisoire ? " pour l'instant" : ''));
-  for (const p of T.passages.liste) { add(p.d, 'Tendance haussière', p.fin ? `${pc(p.evolution)} jusqu'à la fin` : 'toujours en cours'); if (p.fin) add(p.fin, 'Tendance baissière', p.evolution < 0 ? 'faux départ' : `${pc(p.evolution)} depuis le passage à la hausse`); }
-  return L.sort((p, q) => p[0] < q[0] ? -1 : p[0] > q[0] ? 1 : 0);
+// Chaque sommet, le creux qui le suit, et le temps pour doubler ensuite.
+function baisses() {
+  const Y = H.cycles, L = []; for (let k = 0; k < Y.length - 1; k++) if (Y[k].type === 'sommet') { const s = Y[k], c = Y[k + 1], i = idx(c.d); let j = i; while (j < H.prix.length && H.prix[j] < c.v * 2) j++; L.push({s, c, chute: Math.round((c.v / s.v - 1) * 100), jours: i - idx(s.d), double: j < H.prix.length ? j - i : null}); }
+  return L;
 }
 function recit() {
-  if (!T) return; const p = PERIODES[per];
-  if (per) {
-    const t = el('p', '', p.texte, ...(p.source ? [' Source : ', p.source.flatMap(([n, u], i) => [i ? ', ' : '', lien(n, u)]), '.'] : [])), age = p.ecrit ? Math.round((Date.now() - Date.parse(p.ecrit)) / 864e5) : 0;
-    return $('recit').replaceChildren(el('div', 'duo', el('div', '', el('h3', '', p.titre), t, p.ecrit ? el('p', 'sous', `Texte écrit à la main le ${date(p.ecrit)}.` + (age > 30 ? ` Il a ${age} jours : des événements récents manquent sans doute.` : '')) : null), tableau(['Étape', 'Date', 'Prix', 'Repère', 'Tendance ce jour-là'], etapes(p).map(([d, nom, repere]) => [nom, date(d), dol(H.prix[idx(d)]), repere, tend(idx(d))]), 'etapes')));
+  const p = PERIODES[per]; if (per) {
+    const age = p.ecrit ? Math.round((Date.now() - Date.parse(p.ecrit)) / 864e5) : 0;
+    return $('recit').replaceChildren(el('h3', '', p.titre), el('p', '', p.texte), p.source ? el('p', 'sous', 'Source : ', p.source.flatMap(([n, u], i) => [i ? ', ' : '', lien(n, u)]), '.') : '', p.ecrit ? el('p', 'sous', `Texte écrit à la main le ${date(p.ecrit)}.` + (age > 30 ? ` Il a ${age} jours : des événements récents manquent sans doute.` : '')) : '');
   }
-  const mv = Object.fromEntries(T.mvrv.map(x => [x.d, x.mvrv])), M = T.creux, sur = M.filter(c => !c.provisoire), prov = M.find(c => c.provisoire), z = sur.filter(c => c.zone), sans = sur.filter(c => !c.zone), grands = sur.filter(c => c.chute <= -70), an = c => c.creux.slice(0, 4);
-  $('recit').replaceChildren(el('div', 'duo', el('h3', '', 'Ce que montrent les cycles passés'), el('ul', 'points',
-    point('Un prix calme ne prouve pas que le creux est fait.', "En 2018, il est resté 69 jours entre 6 159 $ et 6 741 $, puis il a perdu la moitié en un mois. En 2022, 143 jours entre 18 507 $ et 24 426 $, puis 23 % de moins en deux jours. La vraie accumulation ne se reconnaît qu'après."),
-    point("Aucun cycle n'a ressemblé au précédent.", `Jours passés avec un MVRV sous 1 : ${z.map(c => `${c.zone.jours} autour du creux de ${an(c)}`).join(', ')}.` + (sans.length ? ` En ${sans.map(an).join(' et ')}, il n'est pas descendu sous 1, et le prix est quand même reparti.` : '')),
-    prov && grands.length && prov.chute > Math.max(...grands.map(c => c.chute)) ? point('La baisse actuelle est moins profonde que les grandes précédentes.', `${pc(prov.chute)} pour l'instant, contre ${grands.map(c => `${pc(c.chute)} en ${an(c)}`).join(' et ')}. Cela ne veut pas dire qu'elle ira aussi loin, mais rien ne l'exclut.`) : null)),
-    el('div', 'plis', pli('Les creux comparés', tableau(['Creux', 'Chute', 'Durée de la baisse', 'MVRV', 'Prix doublé', 'Tendance haussière'], M.map(c => [`${jour(c.creux, 1)}, ${dol(c.prix)}` + (c.provisoire ? ' (provisoire)' : ''), pc(c.chute), pl(c.duree, 'jour'), dec(mv[c.creux] ?? c.mvrv), c.double ? `${pl(c.double.jours, 'jour')} après` : 'pas encore', c.bascule ? `${pl(c.bascule.jours, 'jour')} après, à ${pc(c.bascule.hausse)}` : 'pas encore']))),
-      pli('Les sommets comparés', tableau(['Sommet', 'MVRV', 'Tendance baissière', 'Chute finale'], T.sommets.map(s => [`${jour(s.sommet, 1)}, ${dol(s.prix)}`, dec(mv[s.sommet] ?? s.mvrv), s.bascule ? `${pl(s.bascule.jours, 'jour')} après, à ${pc(s.bascule.perdu)}` : 'pas encore', pc(s.chuteFinale) + (s.provisoire ? " pour l'instant" : '')])))));
+  const B = baisses(), g = B.filter(x => x.c.confirme && x.chute <= -70), act = B.find(x => !x.c.confirme);
+  $('recit').replaceChildren(el('h3', '', 'Ce que montrent les cycles passés'), el('ul', 'points',
+    point('Un prix calme ne prouve pas que le creux est fait.', "En 2018, il est resté 69 jours entre 6 159 $ et 6 741 $, puis il a perdu la moitié en un mois. En 2022, 143 jours entre 18 507 $ et 24 426 $, puis 23 % de moins en deux jours."),
+    act && g.length ? point('La baisse actuelle est moins profonde que les plus grandes.', `${pc(act.chute)} pour l'instant, contre ${g.map(x => `${pc(x.chute)} en ${x.c.d.slice(0, 4)}`).join(', ')}. Cela ne dit pas qu'elle ira aussi loin, mais rien ne l'exclut.`) : null,
+    point('Un sommet ou un creux ne se reconnaît qu\'après coup.', 'Ici, un sommet est retenu si le prix perd ensuite la moitié, et un creux si le prix double ensuite. Les prix de 2011 à 2013 sont moins fiables : il y avait peu d\'échanges.')));
 }
-
-/* ---------- Test ---------- */
-const etendue = l => `${Math.min(...l)} à ${Math.max(...l)}`, x2 = v => '×' + (v >= 100 ? ent(v) : dec(v));
-function resultats() {
-  const S = T.sommets.filter(s => s.bascule), K = T.creux.filter(c => !c.provisoire && c.bascule), P = T.passages, h = T.hasard, d = T.departs, z = T.zone, zero = h.bas < 0 && h.haut > 0, V = T.sensibilite, A = T.avant2018;
-  $('resultats').replaceChildren(el('ul', 'points',
-    point('La tendance arrive en retard.', `Après les ${S.length} sommets, elle est devenue baissière ${etendue(S.map(s => s.bascule.jours))} jours plus tard, quand le prix avait déjà perdu ${etendue(S.map(s => Math.abs(s.bascule.perdu)))} %. Après les ${K.length} creux, elle est devenue haussière ${etendue(K.map(c => c.bascule.jours))} jours plus tard, à ${etendue(K.map(c => c.bascule.hausse))} % au-dessus du plus bas.`),
-    point('Elle se trompe souvent.', `Elle est devenue haussière ${P.finis} fois, puis de nouveau baissière. Dans ${P.faux} cas sur ${P.finis}, le prix avait baissé entre les deux : un faux départ. Elle change de sens ${dec(P.parAn, 1)} fois par an environ.`),
-    point(zero ? 'La suivre au lieu de garder du bitcoin : le test ne permet pas de conclure.' : 'La suivre au lieu de garder du bitcoin : un écart que le hasard explique mal, sur ce passé.', `Écart moyen : ${h.ecart >= 0 ? '+' : '−'}${pl(Math.abs(h.ecart), 'point')} par an. Mais en recomposant ce passé au hasard, l'écart va de ${sg(h.bas)} à ${sg(h.haut)} points dans 90 % des cas.` + (zero ? ' Zéro est dedans.' : ''))),
-    el('div', 'tableau', el('h4', '', 'Le résultat dépend surtout de la date de départ'), tableau(['Départ', 'Garder', 'Pire chute', 'Suivre la tendance', 'Pire chute en suivant', 'Ordres'], d.map(x => [`1er janvier ${x.de.slice(0, 4)}`, x2(x.garder.multiple), pc(x.garder.chute), x2(x.suivre.multiple), pc(x.suivre.chute), ent(x.suivre.ordres)])),
-      el('p', 'sous apres', `×2 veut dire que la mise double. Décision à la clôture du dimanche, ordre à la clôture du lundi, 0,5 % de coût par ordre (frais, écart achat-vente, glissement), hors impôts.`)),
-    el('div', 'tableau', el('h4', '', 'Après chaque passage du MVRV sous 1'), tableau(['Date', 'Prix', 'Encore perdu ensuite', '180 jours après', '1 an après'], z.entrees.map(e => [date(e.d), dol(e.prix), e.a365 === null ? 'trop tôt' : pc(e.pire), e.a180 === null ? 'trop tôt' : pc(e.a180), e.a365 === null ? 'trop tôt' : pc(e.a365)]))),
-    el('ul', 'points',
-      point('Un prix bas peut encore baisser.', `180 jours après, le bitcoin était plus haut ${z.a180.hausses} fois sur ${z.a180.cas}, avec une médiane de ${pc(z.a180.mediane)}. Un an après, ${z.a365.hausses} fois sur ${z.a365.cas}. C'est trop peu de cas pour en faire une règle, et le MVRV est connu justement parce qu'il a bien marqué ces creux.`),
-      point('Ce que cette page affichait avant était trompeur.', "Elle annonçait +72 % en 180 jours pour cette même zone. Ce chiffre comptait chaque jour passé dedans, donc surtout quelques longs séjours. Le tableau compte chaque entrée une seule fois."),
-      point('Des signes plus rapides existent, mais ils se trompent plus.', '12 ont été testés : moyenne 50 jours, mineurs, financement, solde des plateformes, etc. Aucun n\'était à la fois plus tôt et aussi fiable. ', lien('Tableau complet', 'https://github.com/lazyylz/panel-crypto/blob/main/TEST.md#résultats-de-la-deuxième-question-24-décembre-2026'), '.')),
-    pli('Avec d\'autres réglages, et avant 2018', el('p', '', `Depuis 2018, suivre la tendance donne ${x2(d[0].suivre.multiple)}. En changeant un seul réglage, le résultat va de ${x2(Math.min(...V.map(v => v.multiple)))} à ${x2(Math.max(...V.map(v => v.multiple)))} : il est instable. Le dimanche a été choisi avant ce calcul, et n'a pas été changé après.`), el('div', 'tableau', tableau(['Réglage', 'Résultat', 'Pire chute', 'Ordres'], [['règle de la page', d[0].suivre], ...V.map(v => [v.nom, v])].map(([n, v]) => [n, x2(v.multiple), pc(v.chute), ent(v.ordres)]))),
-      el('p', 'apres', `De 2011 à 2017, période à part : la tendance était baissière ${A.accord.baisses} % des jours de grande baisse et haussière ${A.accord.hausses} % des jours de hausse. Suivre et garder ont fini presque au même point (${x2(A.suivre.multiple)} et ${x2(A.garder.multiple)}), avec ${A.passages.faux} faux départs sur ${A.passages.finis}. Ces multiples énormes viennent d'un bitcoin parti de moins de 1 $ : ils ne se reproduiront pas.`)));
+function table() {
+  $('baisses').replaceChildren(tableau(['Du sommet au creux', 'Chute', 'Durée', 'Prix doublé'], baisses().reverse().map(x => [`${jour(x.s.d, 1)} (${dol(x.s.v)}) au ${jour(x.c.d, 1)} (${dol(x.c.v)})`, pc(x.chute) + (x.c.confirme ? '' : " pour l'instant"), pl(x.jours, 'jour'), x.double === null ? 'pas encore' : `${pl(x.double, 'jour')} après`])));
 }
 
 /* ---------- ETF ---------- */
+const flux = () => D.etf.filter(r => r.date > plus(D.genere.slice(0, 10), -30)).map(r => ({d: r.date, v: r.flux_musd}));
+const cumul = () => { const R = flux(); return `Du ${jour(R[0].d)} au ${jour(R[R.length - 1].d, 1)} : ${sg(R.reduce((s, r) => s + r.v, 0))} M$.`; };
 function etf() {
-  if (!D.etf.length) { $('etf').textContent = 'Donnée absente.'; return; }
-  const R = D.etf.filter(r => r.date > plus(D.genere.slice(0, 10), -30)).map(r => ({d: r.date, v: r.flux_musd})), g = $('etf');
-  $('cumul').textContent = `Du ${jour(R[0].d)} au ${jour(R[R.length - 1].d, 1)} : ${sg(R.reduce((s, r) => s + r.v, 0))} M$.`;
-  const petit = g.clientWidth < 720, W = Math.max(260, g.clientWidth), DR = W - (petit ? 16 : 0), h = petit ? 280 : 340, L = petit ? 62 : 54, lo = Math.floor(Math.min(0, ...R.map(r => r.v)) / 200) * 200, hi = Math.ceil(Math.max(0, ...R.map(r => r.v)) / 200) * 200 || 200, y = v => 8 + (hi - v) / (hi - lo) * (h - 38), w = (DR - L) / R.length, e = Math.min(24, w * .76);
+  if (!$('etf') || !$('etf').clientWidth || !D.etf.length) return;
+  const R = flux(), g = $('etf');
+  const petit = g.clientWidth < 720, W = Math.max(260, g.clientWidth), DR = W - (petit ? 16 : 0), h = petit ? 280 : 340, L = 66, lo = Math.floor(Math.min(0, ...R.map(r => r.v)) / 200) * 200, hi = Math.ceil(Math.max(0, ...R.map(r => r.v)) / 200) * 200 || 200, y = v => 8 + (hi - v) / (hi - lo) * (h - 38), w = (DR - L) / R.length, e = Math.min(24, w * .76);
   const s = sv(null, 'svg', {width: W, height: h, viewBox: `0 0 ${W} ${h}`, role: 'img', 'aria-label': 'Flux nets quotidiens des ETF bitcoin américains'});
   const pas = hi - lo > 1600 ? 400 : 200; for (let t = Math.ceil(lo / pas) * pas; t <= hi; t += pas) { sv(s, 'line', {x1: L, x2: DR, y1: y(t), y2: y(t), stroke: t ? 'var(--filet)' : 'var(--encre)'}); sv(s, 'text', {x: L - 8, y: y(t) + 4, 'text-anchor': 'end'}, t ? sg(t) : '0'); }
   const k = Math.ceil(R.length / Math.max(2, Math.floor((DR - L) / 72)));
@@ -219,13 +170,13 @@ function etf() {
 }
 
 /* ---------- Chargement ---------- */
-function haute() { const t = T && top(), fin = H.prix.length - 1, s = t && fin - idx(t.sommet) >= 90; C.courbeHaute(H, s ? idx(t.sommet) : Math.max(0, fin - 365), s ? 'sommet du ' : 'le ', 'Prix du bitcoin'); }
+function haute() { const fin = H.prix.length - 1, t = H.cycles.filter(c => c.type === 'sommet').at(-1), s = t && fin - idx(t.d) >= 90; C.courbeHaute(H, s ? idx(t.d) : Math.max(0, fin - 365), s ? 'sommet du ' : 'le ', 'Prix du bitcoin'); }
 async function charge() {
-  try { const d = await json('live'); if (D?.genere === d.genere && H) return; D = d; haut(); etf(); } catch (e) { console.error(e); if (!D) $('maj').textContent = "Les données n'ont pas pu être chargées. Recharge la page."; return; }
-  try { [H, T] = await Promise.all([json('historique'), json('test')]); haute(); periodes(); histo(); recit(); resultats(); haut(); } catch (e) { console.error(e); if (!H) { $('histo').replaceChildren(C.el('p', 'echec', "L'historique n'a pas pu être chargé. Recharge la page.")); $('resultats').replaceChildren(C.el('p', 'echec', "Le test n'a pas pu être chargé. Recharge la page.")); $('courbe').style.display = $('bouts').style.display = 'none'; } }
+  try { const d = await json('live'); if (D?.genere === d.genere && H) return; D = d; haut(); etf(); } catch (e) { console.error(e); if (!D) $('suite').textContent = "Les données n'ont pas pu être chargées. Recharge la page."; return; }
+  try { [H, T] = await Promise.all([json('historique'), json('test')]); haute(); C.choix('periode', PERIODES.map(p => p.nom), per, i => { per = i; pos = null; histo(); recit(); }); histo(); recit(); table(); haut(); etf(); } catch (e) { console.error(e); if (!H) { $('histo').replaceChildren(el('p', 'echec', "L'historique n'a pas pu être chargé. Recharge la page.")); $('courbe').parentNode.hidden = true; } }
 }
 const prix = () => C.direct('bitcoin', 'Bitcoin');
 charge(); prix(); setInterval(charge, 6e5); setInterval(prix, 12e4);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { charge(); prix(); } });
-C.redessine(() => { if (D) etf(); if (H) { histo(); C.centre($('periodes')); } }); C.suivreSections();
+C.redessine(() => { if (D) etf(); if (H) { haute(); histo(); } }); C.suivreSections();
 </script></body></html>

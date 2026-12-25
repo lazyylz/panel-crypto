@@ -56,7 +56,7 @@ export function controleEtf(etf, farside, depuis = 30) {
 const lireVols = t => JSON.parse(t).map(x => ({d: jourDe(x.date), v: Number(x.amount) || 0, nom: String(x.name)}));
 const lireAdresses = t => JSON.parse(t).values.map(x => ({d: jourDe(x.x), v: x.y}));
 
-const fred = id => async () => lireFred(await get(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=2016-01-01`), id);
+const fred = id => async () => lireFred(await get(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=2009-01-01`), id);
 const cm = id => `https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=${id}&metrics=PriceUSD,CapMVRVCur&frequency=1d&start_time=2010-07-01&page_size=10000`;
 const SOURCES = {
   coeur: fred('CPILFENS'), totale: fred('CPIAUCNS'), postes: fred('PAYEMS'), chomage: fred('UNRATE'), fed: fred('DFEDTARU'), dix: fred('DGS10'), bilan: fred('WALCL'), nasdaq: fred('NASDAQCOM'),

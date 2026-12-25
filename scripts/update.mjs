@@ -1,13 +1,13 @@
 // Relève les données publiques (sans clé), applique les règles et écrit :
 //   data/live.json         ce que la page affiche aujourd'hui
 //   data/journal.jsonl     une ligne ajoutée à chaque fois que l'affichage change (voir journal.mjs)
-//   data/historique.json   le bitcoin jour par jour depuis fin 2017, recalculé avec les règles d'aujourd'hui
-//   data/xrp.json          la même chose pour XRP
+//   data/historique.json   le bitcoin jour par jour depuis 2011, recalculé avec les règles d'aujourd'hui
+//   data/xrp.json          la même chose pour XRP, depuis août 2014
 //   data/test.json         les résultats du test sur le passé (voir TEST.md)
 // Une source en panne garde sa dernière valeur connue, avec sa date, et la page le signale.
 import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {etat, tendance, contexte, plus, VERSION, CONTEXTE} from './regles.mjs';
+import {etat, tendance, contexte, basculeTendance, basculeValeur, plus, VERSION, CONTEXTE} from './regles.mjs';
 import {toutes, controleEtf} from './sources.mjs';
 import {TEXTES, hacks} from './textes.mjs';
 import {test, testXrp, compact, compactXrp} from './passe.mjs';
@@ -36,14 +36,14 @@ const mx = S.xrp?.mvrv.at(-1), xrp = {tendance: lecture(S.xrp?.prix, prec.xrp?.t
 
 /* ---------- Contexte et thèmes à surveiller ---------- */
 
-const absent = b => ({...b, avis: null, valeur: '', libelle: '', pourquoi: '', bascule: '', date: null, statut: 'absent', expire: '2000-01-01'});
+const absent = b => ({...b, avis: null, vers: null, valeur: '', libelle: '', pourquoi: '', bascule: '', date: null, statut: 'absent', expire: '2000-01-01'});
 const themes = lire('base.json').map(b => {
   if (b.mode === 'manuel') return {...b, statut: 'ok'};
   try {
     const t = b.id === 'hacks' ? (S.vols ? hacks(S.vols, auj) : null) : e.themes[b.id];
     if (!t) throw Error('donnée absente');
     const texte = b.id === 'hacks' ? {valeur: t.valeur, libelle: t.libelle, pourquoi: t.pourquoi, bascule: t.bascule} : TEXTES[b.id](t, S);
-    return {...b, ...texte, avis: t.avis, date: t.d, statut: b.id === 'etf' && controleEtf(S.etf, S.farside).ok === false ? 'douteux' : 'ok', verifie: maintenant, expire: min(plus(auj, 10), plus(t.d, AGE[b.id]))};
+    return {...b, ...texte, avis: t.avis, vers: t.vers ?? null, date: t.d, statut: b.id === 'etf' && controleEtf(S.etf, S.farside).ok === false ? 'douteux' : 'ok', verifie: maintenant, expire: min(plus(auj, 10), plus(t.d, AGE[b.id]))};
   } catch (x) {
     alerte(`${b.id} : ${x.message}`);
     const p = (prec.themes ?? []).find(t => t.id === b.id && t.verifie); return p ? {...p, regle: b.regle, statut: 'panne'} : absent(b);
@@ -55,10 +55,10 @@ const etf = S.etf ? S.etf.filter(x => x.d > plus(auj, -45)).map(x => ({date: x.d
 /* ---------- Journal ---------- */
 
 const perime = x => !x || x.expire < auj, etatDe = x => perime(x) ? 'absent' : x.statut, dit = x => etatDe(x) === 'ok' ? {} : {statut: etatDe(x)};
-const lit = t => perime(t) ? {statut: 'absent'} : {avis: t.avis, lue: t.d, cloture: r4(t.prix), moyenne: r4(t.moyenne), depuis: t.depuis, jour: {d: t.jour.d, cloture: r4(t.jour.prix), moyenne: r4(t.jour.moyenne)}, ...dit(t)};
+const lit = t => perime(t) ? {statut: 'absent'} : {avis: t.avis, lue: t.d, cloture: r4(t.prix), moyenne: r4(t.moyenne), depuis: t.depuis, jour: {d: t.jour.d, cloture: r4(t.jour.prix), moyenne: r4(t.jour.moyenne)}, bascule: basculeTendance(t).etat, ...dit(t)};
 const releve = {
-  tendance: lit(btc.tendance), valorisation: perime(btc.valorisation) ? {statut: 'absent'} : {etat: btc.valorisation.etat, mvrv: r4(btc.valorisation.mvrv), d: btc.valorisation.d, ...dit(btc.valorisation)},
-  contexte: compte, themes: Object.fromEntries(themes.map(t => [t.id, t.statut === 'absent' ? {statut: 'absent'} : {avis: t.avis, valeur: t.valeur, d: t.date, ...dit(t)}])),
+  tendance: lit(btc.tendance), valorisation: perime(btc.valorisation) ? {statut: 'absent'} : {etat: btc.valorisation.etat, mvrv: r4(btc.valorisation.mvrv), d: btc.valorisation.d, bascule: basculeValeur(btc.valorisation).etat, ...dit(btc.valorisation)},
+  contexte: compte, themes: Object.fromEntries(themes.map(t => [t.id, t.statut === 'absent' ? {statut: 'absent'} : {avis: t.avis, valeur: t.valeur, d: t.date, ...(t.vers === null || t.vers === undefined ? {} : {vers: t.vers}), ...dit(t)}])),
   xrp: {tendance: lit(xrp.tendance), mvrv: perime(xrp.mvrv) ? null : r4(xrp.mvrv.mvrv)},
 };
 const fichier = fileURLToPath(ici('journal.jsonl')), avant = existsSync(fichier) ? readFileSync(fichier, 'utf8') : '';

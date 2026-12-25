@@ -24,6 +24,20 @@ export function cycles(btc) {
   return r;
 }
 
+// Quand la clôture passe de l'autre côté de la moyenne en semaine, la lecture du dimanche confirme-t-elle, et tient-elle `tient` jours ?
+export function franchissements(prix, debut, tient = 56, R = REGLAGES) {
+  const J = parJour(prix, [], R), S = []; let somme = 0, vu = null, cas = 0, confirmes = 0, juges = 0, tenus = 0;
+  prix.forEach((x, i) => { somme += x.v - (i >= R.moyenne ? prix[i - R.moyenne].v : 0); S.push(i >= R.moyenne - 1 ? x.v > somme / R.moyenne ? 1 : -1 : null); });
+  J.forEach((j, i) => {
+    if (new Date(j.d).getUTCDay() === R.lecture) { vu = null; return; }
+    if (j.d < debut || j.tendance === null || vu || S[i] === j.tendance) return;
+    let k = i; while (k < J.length && new Date(J[k].d).getUTCDay() !== R.lecture) k++;
+    vu = j.d; if (k >= J.length) return; const ok = J[k].tendance !== j.tendance; cas++; confirmes += ok;
+    if (k + tient < J.length) { juges++; tenus += ok && J.slice(k, k + tient + 1).every(q => q.tendance === J[k].tendance); }
+  });
+  return {cas, confirmes, juges, tenus, semaines: tient / 7};
+}
+
 /* ---------- 1. Retard aux sommets et aux creux ---------- */
 
 const premier = (suite, sens) => suite.find(j => j.tendance === sens) ?? null;
@@ -120,7 +134,7 @@ export function test(S) {
   const {J, C, r} = etude(S.btc, S.mvrv, DEBUT), avant = J.filter(x => x.d < DEBUT && x.tendance !== null), z = entreesZone(J);
   return {version: VERSION, debut: DEBUT, fin: J[J.length - 1].d, cout: COUT * 100, ...r,
     avant2018: {...compare(avant), accord: accord(avant, C), passages: (({liste, ...x}) => x)(passages(avant)), hasard: fourchette(avant)},
-    sensibilite: sensibilite(S.btc, DEBUT), zone: {entrees: z, ...bilanZone(z), part: arr(J.filter(x => x.d >= DEBUT && x.valo === 'basse').length / J.filter(x => x.d >= DEBUT && x.valo).length * 100, 0)},
+    sensibilite: sensibilite(S.btc, DEBUT), franchis: franchissements(S.btc, DEBUT), zone: {entrees: z, ...bilanZone(z), part: arr(J.filter(x => x.d >= DEBUT && x.valo === 'basse').length / J.filter(x => x.d >= DEBUT && x.valo).length * 100, 0)},
     mvrv: C.map(c => ({type: c.type, d: c.d, mvrv: arr(S.mvrv.find(x => x.d === c.d)?.v ?? null, 2)}))};
 }
 
@@ -128,18 +142,18 @@ export function test(S) {
 export function testXrp(S) {
   const {j, r} = etude(S.xrp.prix, S.xrp.mvrv, DEBUT), P = new Map(S.xrp.prix.map(x => [x.d, x.v])), C = cycles(S.btc).filter(c => c.d >= '2017-12-01'), fin = [S.btc[S.btc.length - 1].d, j[j.length - 1].d].sort()[0], B = S.btc.find(x => x.d === fin);
   const pts = [...C.map(c => ({d: c.d, type: c.type, provisoire: !c.confirme, btc: c.v})), {d: fin, type: 'jour', btc: B.v}];
-  return {version: VERSION, debut: DEBUT, fin, ...r, phases: pts.slice(1).map((b, i) => { const a = pts[i]; return {de: a.d, a: b.d, sens: a.type, provisoire: !!b.provisoire || b.type === 'jour', btc: evol(a.btc, b.btc), xrp: evol(P.get(a.d), P.get(b.d))}; }).filter(x => x.de < x.a),
+  return {version: VERSION, debut: DEBUT, fin, ...r, franchis: franchissements(S.xrp.prix, DEBUT), phases: pts.slice(1).map((b, i) => { const a = pts[i]; return {de: a.d, a: b.d, sens: a.type, provisoire: !!b.provisoire || b.type === 'jour', btc: evol(a.btc, b.btc), xrp: evol(P.get(a.d), P.get(b.d))}; }).filter(x => x.de < x.a),
     sousUn: arr(j.filter(x => x.mvrv !== null && x.mvrv < 1).length / j.filter(x => x.mvrv !== null).length * 100, 0)};
 }
 
 // Versions compactes pour les graphiques : une valeur par jour. Passé recalculé avec les règles d'aujourd'hui, à ne pas confondre avec le journal.
 const continu = J => { for (let i = 1; i < J.length; i++) if (J[i].d !== plus(J[i - 1].d, 1)) throw Error('jour manquant dans le prix : ' + J[i].d); return J; };
-const repere = (serie, debut) => cycles(serie).filter(c => c.d >= debut).map(c => ({...c, v: net(c.v)}));
-export function compact(S, debut = '2017-12-01') {
+const repere = (serie, debut) => cycles(serie).filter(c => c.d >= debut).map(c => ({...c, v: c.v < 100 ? Number(c.v.toPrecision(4)) : Math.round(c.v)}));
+export function compact(S, debut = '2011-01-01') {
   const J = continu(parJour(S.btc, S.mvrv).filter(j => j.d >= debut)), mvrv = new Map(S.mvrv.map(x => [x.d, x.v])), X = J.map(j => etat(S, j.d).contexte);
-  return {version: VERSION, debut, fin: J[J.length - 1].d, prix: J.map(j => Math.round(j.p)), mvrv: J.map(j => arr(mvrv.get(j.d) ?? null, 4)), tendance: J.map(j => j.tendance), appuis: X.map(x => x.appuis), freins: X.map(x => x.freins), absents: X.map(x => x.absents.length), cycles: repere(S.btc, debut)};
+  return {version: VERSION, debut, fin: J[J.length - 1].d, prix: J.map(j => net(j.p)), mvrv: J.map(j => arr(mvrv.get(j.d) ?? null, 4)), tendance: J.map(j => j.tendance), appuis: X.map(x => x.appuis), freins: X.map(x => x.freins), absents: X.map(x => x.absents.length), cycles: repere(S.btc, debut)};
 }
-export function compactXrp(S, debut = '2017-12-01') {
+export function compactXrp(S, debut = S.xrp.prix[0].d) {
   const J = continu(parJour(S.xrp.prix, S.xrp.mvrv).filter(j => j.d >= debut)), B = new Map(S.btc.map(x => [x.d, x.v]));
-  return {version: VERSION, debut, fin: J[J.length - 1].d, prix: J.map(j => arr(j.p, 4)), btc: J.map(j => Math.round(B.get(j.d) ?? 0) || null), mvrv: J.map(j => arr(j.mvrv, 3)), tendance: J.map(j => j.tendance), cycles: repere(S.xrp.prix, debut)};
+  return {version: VERSION, debut, fin: J[J.length - 1].d, prix: J.map(j => Number(j.p.toPrecision(4))), btc: J.map(j => Math.round(B.get(j.d) ?? 0) || null), mvrv: J.map(j => arr(j.mvrv, 3)), tendance: J.map(j => j.tendance), cycles: repere(S.xrp.prix, debut)};
 }

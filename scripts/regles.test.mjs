@@ -9,7 +9,7 @@ const plat = (n, v) => Array(n).fill(v);
 // Indice réel CPILFESL (FRED), juin 2025 à novembre 2026 ; octobre 2025 n'a jamais été publié.
 const CPI = mens('2025-06', [327.658, 328.682, 329.7, 330.418, null, 331.043, 331.814, 332.793, 333.512, 334.165, 335.423, 336.121, 336.065, 336.789, 337.765, 338.896, 339.9, 340.732]);
 
-test('inflation : 2,9 % en novembre 2026, contre 2,4 % en août : bear', () => assert.deepEqual(S.inflation(CPI), {avis: -1, d: '2026-11-01', an: 2.9, avant: 2.4}));
+test('inflation : 2,9 % en novembre 2026, contre 2,4 % en août : bear', () => assert.deepEqual(S.inflation(CPI), {avis: -1, d: '2026-11-01', an: 2.9, avant: 2.4, vers: null}));
 test('inflation : octobre 2026 incalculable, on garde septembre', () => assert.equal(S.inflation(CPI.slice(0, -1)).d, '2026-09-01'));
 test('inflation : sous 2,5 % et en baisse : bull', () => assert.equal(S.inflation(mens('2024-01', [...Array.from({length: 15}, (_, i) => 100 * 1.0024 ** i), ...Array.from({length: 6}, (_, i) => 100 * 1.0024 ** 14 * 1.001 ** (i + 1))])).avis, 1));
 test('emploi', () => {
@@ -66,4 +66,18 @@ test('test sur le passé : une donnée publiée plus tard ne change pas le pass�
   const futur = {...S0, btc: S0.btc.map(x => x.d > '2026-10-01' ? {...x, v: 1} : x), stables: S0.stables.map(x => x.d >= '2026-10-01' ? {...x, v: 1} : x)};
   assert.deepEqual(S.etat(futur, '2026-10-01'), S.etat(S0, '2026-10-01'));
   assert.equal(S.etat(S0, '2026-12-10').themes.inflation.d, '2026-09-01', 'inflation de novembre inconnue à cette date dans le test');
+});
+test('retournement de tendance : en cours si la clôture a franchi la moyenne depuis dimanche, proche à moins de 5 %, sinon non', () => {
+  const t = (avis, prix) => S.basculeTendance({avis, jour: {avis: prix > 100 ? 1 : -1, prix, moyenne: 100, ecart: prix - 100}});
+  assert.deepEqual([t(-1, 72).etat, t(-1, 96).etat, t(-1, 102).etat, t(1, 98).etat, t(1, 104).etat, t(1, 130).etat], ['non', 'proche', 'cours', 'cours', 'proche', 'non']);
+  assert.deepEqual([t(-1, 80).vers, t(-1, 80).prix, t(-1, 80).effort], [1, 100, 25]);
+});
+test('changement de valorisation : la limite la plus proche, et le prix qui y mène', () => {
+  const v = (mvrv, etat) => S.basculeValeur({mvrv, etat}, 1000 * mvrv);
+  assert.deepEqual(v(.995, 'basse'), {etat: 'proche', limite: 1, vers: 'intermediaire', prix: 1000});
+  assert.deepEqual([v(.7, 'basse').etat, v(1.4, 'intermediaire').etat, v(2.05, 'intermediaire').etat, v(2.05, 'intermediaire').vers, v(1.02, 'intermediaire').vers, v(2.3, 'elevee').vers], ['non', 'non', 'proche', 'elevee', 'basse', 'intermediaire']);
+});
+test('thèmes : « proche » ne change jamais un avis, et ne désigne jamais l\'avis en cours', () => {
+  for (const [haut, bas] of [[100, 95.5], [100, 94], [100, 91], [100, 89], [100, 80]]) { const r = S.tech([{d: '2026-06-01', v: haut}, {d: '2026-12-01', v: bas}]); assert.notEqual(r.vers, r.avis); assert.equal(r.avis, bas >= 95 ? 1 : bas > 90 ? 0 : -1); }
+  assert.equal(S.tech([{d: '2026-06-01', v: 100}, {d: '2026-12-01', v: 91}]).vers, -1); assert.equal(S.tech([{d: '2026-06-01', v: 100}, {d: '2026-12-01', v: 80}]).vers, null);
 });
