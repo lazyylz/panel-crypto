@@ -29,6 +29,31 @@ Le passé depuis 2018 n'est pas une donnée neuve. L'audit du 25 décembre avait
 
 Le contexte n'est pas testé comme signal. Les règles ne seront pas retouchées après avoir vu les réponses.
 
+## Résultats, relevés le 25 décembre 2026
+Données jusqu'au 24 décembre 2026. Les chiffres sont recalculés à chaque relevé dans `data/test.json` et `data/xrp.json` : ils peuvent bouger un peu. Aucune règle n'a été changée après le calcul.
+
+**Conclusion : la tendance décrit bien les grandes phases, avec du retard. Rien ne montre que la suivre rapporte plus que garder.**
+
+1. **Retard.** Après les 4 sommets, la tendance est devenue baissière 34 à 95 jours plus tard, quand le prix avait déjà perdu 16 à 45 %. Après les 4 creux, elle est devenue haussière 26 à 113 jours plus tard, à 32 à 79 % au-dessus du plus bas. Elle était baissière 72 % des jours de grande baisse et haussière 75 % des jours de grande hausse.
+2. **Faux départs.** 10 sur 16 depuis 2018, 6 sur 7 de 2011 à 2017. 3,7 changements par an depuis 2018.
+3. **Suivre ou garder.** 0,5 % par ordre, hors impôts.
+
+| Départ | Garder | Pire chute | Suivre | Pire chute | Ordres |
+|---|---|---|---|---|---|
+| 2018 | ×3,32 | −81 % | ×4,03 | −60 % | 34 |
+| 2020 | ×7,05 | −77 % | ×4,90 | −55 % | 28 |
+| 2022 | ×1,03 | −67 % | ×1,49 | −44 % | 20 |
+| 2023 | ×2,93 | −66 % | ×1,53 | −44 % | 18 |
+| 2025 | ×0,51 | −66 % | ×0,68 | −38 % | 8 |
+| 2011 à 2017 | ×15 574 | −93 % | ×15 102 | −84 % | 17 |
+
+4. **Hasard.** Écart moyen de +3 points par an depuis 2018, avec une fourchette à 90 % de −28 à +27. De 2011 à 2017 : −2 points, de −162 à +116. Le test ne permet pas de conclure.
+5. **Sensibilité depuis 2018.** De ×2,37 (lecture le vendredi) à ×5,59 (le lundi), contre ×4,03 pour la règle. Moyenne 150 jours : ×3,35. Moyenne 250 jours : ×2,99. Coût nul : ×4,78. Coût de 1 % : ×3,40. Le résultat est instable. Le dimanche n'est pas remplacé par le lundi : ce serait choisir après coup.
+6. **MVRV sous 1.** 5 entrées terminées. À 180 jours : +4 % (2011), −21 % (2014), +90 % (2018), +82 % (2020), −23 % (2022). 3 hausses sur 5, médiane +4 %. À un an : 4 hausses sur 5, médiane +87 %. Entre les deux, le prix a encore perdu 11 à 56 %. 5 cas ne font pas une règle. L'entrée du 5 décembre 2026 est trop récente.
+7. **XRP.** 22 faux départs sur 26, et 5,9 changements par an. Depuis 2018, suivre donne ×0,11, garder ×0,37. Écart de −11 points par an, fourchette de −48 à +14 : pas de conclusion non plus. Le MVRV de XRP est sous 1 pendant 60 % des jours : ce seuil n'y veut rien dire, donc la page XRP ne donne pas de valorisation. De décembre 2018 à juin 2019, le bitcoin a pris 304 % et XRP 64 %.
+
+Le contexte n'a pas été testé comme signal, et la page le dit.
+
 ---
 
 # Version 2 (retirée le 25 décembre 2026)
