@@ -72,9 +72,9 @@ Ajoutée le 26 décembre 2026, à la demande de l'utilisateur du site. Les avis 
 |---|---|---|---|
 | Bitcoin depuis 2018 | 44 | 32 | 15 sur 43 |
 | Bitcoin depuis 2011 | 65 | 47 | 20 sur 64 |
-| XRP depuis 2018 | 68 | 49 | 14 sur 67 |
+| XRP depuis 2018 | 69 | 49 | 14 sur 67 |
 
-Le dernier cas de chaque ligne est trop récent pour être jugé. Conclusion : un retournement en cours échoue plus souvent qu'il ne tient.
+Les cas trop récents pour être jugés sont laissés de côté. Conclusion : un retournement en cours échoue plus souvent qu'il ne tient.
 
 # Version 2 (retirée le 25 décembre 2026)
 
