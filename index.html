@@ -1,237 +1,29 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Crypto : bear ou bull ?</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Crypto : où en est le marché ?</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#130e0c" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="icones/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icones/icone-180.png">
 <link rel="preload" href="polices/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="polices/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:"Sofia Sans Condensed";src:url(polices/sofia-sans-condensed.woff2) format("woff2");font-weight:1 1000;font-display:swap}
-@font-face{font-family:"Instrument Sans";src:url(polices/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{
-  color-scheme:light dark;
-  --fond:light-dark(#fff,#130e0c);--encre:light-dark(#17100d,#f7f0eb);--mute:light-dark(#6a5d55,#b5a89f);--filet:light-dark(#ddd5cf,#3b2f29);
-  --bear:light-dark(#ff4a1c,#ff5a2e);--bull:light-dark(#00826b,#1fa884);--neutre:light-dark(#8f837b,#94877e);
-  --bear-pale:light-dark(#ffdace,#4d2116);--bull-pale:light-dark(#cce8e1,#113f36);--neutre-pale:light-dark(#e9e2dc,#332822);
-  --zone:light-dark(#ece3dc,#33271f);
-  --titre:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif;--g:16px
-}
-*,*::before,*::after{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:60px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--fond);color:var(--encre);font:400 16px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-[hidden]{display:none!important}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.cadre{box-sizing:content-box;max-width:1240px;margin-inline:auto;padding-inline:max(var(--g),env(safe-area-inset-left)) max(var(--g),env(safe-area-inset-right))}
-h1,h2,h3,h4,p,ul{margin:0}
-h1{font-size:16px;font-weight:600;line-height:1.4}
-h2{font:800 clamp(38px,4.6vw,56px)/1 var(--titre);letter-spacing:-.01em;text-wrap:balance}
-h3{font:800 clamp(27px,2.7vw,34px)/1.06 var(--titre);text-wrap:balance}
-h4{font-size:17px;font-weight:600;line-height:1.3}
-p{text-wrap:pretty}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--encre);outline-offset:3px;border-radius:2px}
-.sous{color:var(--mute);max-width:68ch}
-.bear{--c:var(--bear)}.bull{--c:var(--bull)}.neutre,.vide{--c:var(--neutre)}
-
-/* Repères de couleur : toujours une forme et un mot en plus de la couleur */
-.m{display:inline-block;flex:none;width:.72em;height:.72em;background:var(--c);forced-color-adjust:none}
-.m.bear{clip-path:polygon(0 8%,100% 8%,50% 96%)}.m.bull{clip-path:polygon(50% 4%,100% 92%,0 92%)}.m.neutre{transform:scale(.86)}.m.vide{background:none;border:2px solid var(--c);border-radius:50%}
-.avis{display:inline-flex;align-items:center;gap:.4em;font-weight:600;white-space:nowrap}
-
-/* Premier écran : le verdict et la courbe du prix, d'un seul bloc de couleur */
-.une{--masse:light-dark(#d5cbc3,#5a4c43);--sur:light-dark(#17100d,#fff)}
-.une.bear{--masse:#ff4a1c;--sur:#17100d}
-.une.bull{--masse:light-dark(#00826b,#1fa884);--sur:light-dark(#fff,#0b1613)}
-.tete{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;padding-top:14px}
-.maj{font-size:14px;line-height:1.5;color:var(--mute)}
-.ouverture{display:grid;gap:14px;padding-top:12px;padding-bottom:16px}
-.verdict{font:800 clamp(52px,14.8vw,136px)/.92 var(--titre);letter-spacing:-.02em;margin-left:-.03em}
-.score{font-size:17px;line-height:1.4;margin-top:10px}
-.jauge{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;align-items:end;margin-top:14px;max-width:600px;font-variant-numeric:tabular-nums}
-.jauge span{height:30px;display:grid;place-items:center;font-size:14px;color:var(--mute);background:var(--p)}
-.jauge .bear{--p:var(--bear-pale)}.jauge .neutre{--p:var(--neutre-pale)}.jauge .bull{--p:var(--bull-pale)}
-.jauge .ici{height:42px;background:var(--masse);color:var(--sur);font:800 26px/1 var(--titre)}
-.jauge b{font-size:14px;font-weight:400;color:var(--mute);text-align:center;padding-top:2px}
-.perimes{margin-top:12px;font-weight:600}
-.direct{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 16px;font-size:14px;line-height:1.4;color:var(--mute)}
-.direct .d-nom{font-size:16px;font-weight:600;color:var(--encre);align-self:end}.direct .d-sub{align-self:start}
-.direct b{grid-area:1/2/3/3;font:800 38px/1 var(--titre);color:var(--encre)}
-.courbe{display:block;width:100%;height:clamp(136px,22svh,280px);margin-bottom:-1px;fill:var(--masse)}
-.socle{background:var(--masse);color:var(--sur);border-top:2px solid var(--sur);padding-block:8px 8px}
-.socle :focus-visible{outline-color:var(--sur)}
-.bouts{display:flex;justify-content:space-between;gap:16px;font-size:14px;line-height:1.35;min-height:46px}
-.bouts p:last-child{text-align:right}.bouts b{display:block;font:800 28px/1.05 var(--titre)}
-.familles{display:grid;grid-template-columns:repeat(2,1fr);gap:0 16px;margin-top:8px;min-height:116px}
-.familles a{border-top:1px solid var(--sur);padding:7px 0 8px;text-decoration:none;line-height:1.35;font-size:15px}
-.familles .avis{display:flex;font-size:18px}.familles .m{--c:var(--sur)}
-.familles a:hover span:first-child{text-decoration:underline}
-
-.aller{position:sticky;top:0;z-index:5;background:var(--fond);border-bottom:1px solid var(--filet)}
-.aller .cadre{display:flex;justify-content:space-between;gap:16px;overflow-x:auto;scrollbar-width:none}
-.aller a{flex:none;font-size:15px;font-weight:600;text-decoration:none;padding:13px 0 11px;border-bottom:3px solid transparent;color:var(--mute)}
-.aller a:hover,.aller a[data-ici]{color:var(--encre)}.aller a[data-ici]{border-color:var(--encre)}
-.aller a:focus-visible{outline-offset:-3px}
-.avertir{font-size:19px;line-height:1.45;padding-block:32px}.avertir span{display:block;max-width:62ch}
-
-/* Sections */
-.part{padding-block:56px}
-.duo{display:grid;gap:22px}
-.duo+.duo{margin-top:56px}
-.tete-part>.sous{margin-top:10px}
-.points{list-style:none;padding:0}
-.points li{border-top:1px solid var(--filet);padding:16px 0 18px;max-width:none}
-.points li>b:first-child{display:block;font-size:18px;line-height:1.35;margin-bottom:4px}
-.bande{background:light-dark(#17100d,#231915);--fond:light-dark(#17100d,#231915);--encre:#f7f0eb;--mute:#b9aca3;--filet:light-dark(#46382f,#4b3c34);color:var(--encre)}
-
-/* Signes : des lampes, allumées ou éteintes */
-.etat{font-size:20px;line-height:1.4;margin-top:14px;max-width:44ch}
-.signes{display:grid;gap:36px;margin-top:32px}
-.rang{border-bottom:1px solid var(--filet);padding-bottom:8px;color:var(--mute);font-size:15px}
-.signe{display:grid;grid-template-columns:28px 1fr;gap:0 16px;padding-top:20px}
-.lampe{display:block;width:28px;height:28px;border-radius:50%;border:2px solid #86756a;forced-color-adjust:none}
-.signe.on .lampe{background:#fff;border-color:#fff;box-shadow:0 0 0 6px rgb(255 255 255/.13),0 0 30px 4px rgb(255 255 255/.42)}
-.signe.inconnu .lampe{border-style:dashed}
-.signe h3{font-size:26px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.signe h3 span{font:600 15px/1.3 "Instrument Sans",system-ui,sans-serif;color:var(--mute)}.signe.on h3 span{color:var(--encre)}
-.signe p{font-size:15px;line-height:1.5;margin-top:6px}.signe .now{font-size:17px;font-weight:600;line-height:1.35}
-
-/* Graphiques */
-.periodes{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--g)*-1);padding:18px var(--g) 14px}
-.periodes button{flex:none;font:600 15px/1 "Instrument Sans",system-ui,sans-serif;color:var(--mute);background:none;border:0;border-radius:99px;padding:0 15px;height:44px;cursor:pointer}
-.periodes button:hover{color:var(--encre)}
-.periodes button[aria-pressed=true]{background:var(--encre);color:var(--fond)}
-.lecture{display:flex;flex-wrap:wrap;gap:0 18px;align-content:flex-start;font-size:15px;min-height:118px;color:var(--mute)}
-.lecture .lu{flex-basis:100%;display:flex;align-items:baseline;gap:12px;color:var(--encre)}
-.lecture .lu b{font:800 36px/1.1 var(--titre)}.lecture .lu span{font-size:16px}
-.lecture .fam{display:flex;flex-wrap:wrap;gap:0 14px}.lecture .fam span{display:inline-flex;align-items:center;gap:6px}
-.trace{margin-inline:calc(var(--g)*-1)}
-.trace svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
-.trace svg:focus-visible{outline-offset:-3px}
-.trace text{fill:var(--mute);font:13px "Instrument Sans",system-ui,sans-serif}
-.trace text.fort{fill:var(--encre);font-weight:600;paint-order:stroke;stroke:var(--fond);stroke-width:4px;stroke-linejoin:round}
-.legende{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;line-height:1.4;color:var(--mute);list-style:none;padding:14px 0 0}
-.legende li{display:inline-flex;align-items:center;gap:8px}.legende i{flex:none}
-.recit{margin-top:40px}.recit h3+p{margin-top:12px;max-width:62ch}
-.apres{margin-top:24px;font-size:15px}
-.bulle{position:absolute;pointer-events:none;background:var(--encre);color:var(--fond);border-radius:4px;padding:5px 10px;font-size:14px;font-weight:600;white-space:nowrap}
-.etf{position:relative}
-
-/* Tableaux */
-table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:11px 16px 11px 0;border-top:1px solid var(--filet);vertical-align:top}
-th{font-weight:400;color:var(--mute);font-size:14px;border:0;padding-top:0}
-td:first-child{font-weight:600}
-.barre{display:flex;align-items:center;gap:8px;height:22px}
-.barre i{height:18px;background:var(--c);border-radius:0 4px 4px 0;min-width:2px}.barre i.moins{border-radius:4px 0 0 4px}
-.barre b{font:800 20px/1 var(--titre)}.barre .encre{--c:var(--encre)}.barre .pale{--c:light-dark(#cabfb6,#5e5048)}
-#suites{margin-bottom:28px}#suites h3{margin-bottom:14px}
-.pli{border-top:1px solid var(--filet)}.pli:last-of-type{border-bottom:1px solid var(--filet)}
-summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:16px;font-weight:600;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;margin-left:auto;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
-.pli>:last-child{padding-bottom:18px}
-
-/* Thèmes : un registre, une ligne par indicateur */
-.registre{margin-top:28px}
-.groupe{border-top:3px solid var(--encre);padding-bottom:36px}
-.groupe-tete{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0 14px}
-.fiche{border-top:1px solid var(--filet)}.fiche.hors .f-tete{opacity:.6}
-.f-tete{position:relative;display:grid;grid-template-columns:1fr auto 12px;grid-template-areas:"n v f" "l l f";gap:4px 14px;padding:14px 0}
-.f-nom{grid-area:n}.f-nom .avis{display:flex;font-size:15px;margin-top:2px}.f-mesure{display:contents}
-.val{grid-area:v;align-self:center;text-align:right;font:800 34px/1 var(--titre);white-space:nowrap}
-.lib{grid-area:l;font-size:14px;line-height:1.4;color:var(--mute)}
-.f-plus{position:absolute;inset:0;width:100%;background:none;border:0;padding:0;cursor:pointer;color:var(--mute);-webkit-tap-highlight-color:transparent}.f-plus:active{background:rgb(130 110 100/.14)}
-.f-plus::after{content:"";position:absolute;right:2px;top:50%;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-75%) rotate(45deg)}
-.f-plus[aria-expanded=true]::after{transform:translateY(-25%) rotate(225deg)}
-.f-corps{padding-bottom:18px;font-size:16px}.f-corps p+p{margin-top:8px}.f-corps .mode{font-size:14px;color:var(--mute)}
-.f-corps details{margin-top:4px}.f-corps summary{min-height:44px;font-size:15px}.f-corps details p{font-size:15px}.f-corps details>:last-child{padding-bottom:12px}
-.src{display:flex;flex-wrap:wrap;gap:0 18px;font-size:14px;color:var(--mute)}.src a{padding:11px 0}
-
-.methode{display:grid;gap:0 48px;margin-top:28px}
-.methode li{font-size:15px;color:var(--mute)}.methode li>b:first-child{color:var(--encre);font-size:17px}.methode a{color:var(--encre)}
-
-@media(max-width:719px){
-  .f-corps[data-ferme]{display:none}
-  thead{display:none}
-  tr{display:block;border-top:1px solid var(--filet);padding:12px 0}
-  td{display:flex;justify-content:space-between;gap:16px;border:0;padding:3px 0;text-align:right}
-  td:empty{display:none}td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none;max-width:50%}
-  td:first-child{font-size:17px;padding-bottom:4px;text-align:left}td:first-child::before{content:none}
-  .etapes tr{display:grid;grid-template-columns:1fr auto;gap:1px 16px}
-  .etapes td{display:block;padding:0;text-align:left}.etapes td::before{content:none}
-  .etapes td:nth-child(1){order:1;padding:0}.etapes td:nth-child(3){order:2;text-align:right;font:800 21px/1.2 var(--titre)}
-  .etapes td:nth-child(2){order:3;color:var(--mute)}.etapes td:nth-child(5){order:4;color:var(--mute);text-align:right}.etapes td:nth-child(5)::before{content:"Score ";}
-  .etapes td:nth-child(4){order:5;grid-column:1/-1}
-  .barres tr{display:grid;grid-template-columns:auto 1fr;gap:2px 16px}
-  .barres td:nth-child(-n+2){grid-column:1/-1;display:block;text-align:left}.barres td:nth-child(2)::before{content:none}
-  .barres td:nth-child(n+3){display:block;font-size:14px;color:var(--mute);text-align:left}.barres td::before{display:none}
-  .barres td:nth-child(3)::after{content:" de hausses"}.barres td:nth-child(4)::after{content:" jours observés"}.barres tr{padding:10px 0}
-}
-@media(min-width:720px){
-  :root{--g:32px}
-  html{scroll-padding-top:72px}
-  .tete{padding-top:20px}.score{margin-top:18px}
-  .ouverture{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px;padding-top:22px;padding-bottom:28px}
-  .direct{display:block;text-align:right;font-size:15px}.direct>*{display:block}.direct b{font-size:60px;margin:2px 0 4px}
-  .bouts{font-size:15px}.bouts p{display:flex;align-items:baseline;gap:12px}.bouts p:last-child{flex-direction:row-reverse}.bouts b{font-size:34px}
-  .familles{grid-template-columns:repeat(4,1fr);gap:32px;min-height:0;margin-top:12px}.familles a{padding:9px 0 6px}.familles .avis{font-size:20px}
-  .aller .cadre{justify-content:flex-start;gap:32px}.aller a{font-size:16px}
-  .avertir{font-size:22px;padding-block:44px}
-  .part{padding-block:88px}
-  .duo+.duo{margin-top:80px}
-  .signes{gap:48px;margin-top:48px}
-  .trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
-  .signe{display:block;padding-top:28px}.lampe{width:52px;height:52px;margin-bottom:20px;border-width:3px}
-  .signe h3{display:block}.signe h3 span{display:block;margin-top:4px}
-  .periodes{margin-inline:-15px;padding-inline:0}
-  .lecture{min-height:66px;gap:2px 28px;align-items:baseline}.lecture .lu{flex-basis:auto}.lecture .lu b{font-size:44px}.lecture .lu span{font-size:17px}
-  .trace{margin-inline:0}
-  .legende{padding-top:18px}
-  .f-plus{display:none}
-  .fiche{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 40px;padding:20px 0 6px}
-  .f-tete{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:none;gap:0 24px;padding:0;align-items:start}
-  .f-nom,.f-mesure{display:block;grid-area:auto}.f-nom .avis{font-size:16px;margin-top:6px}.val{text-align:left;font-size:42px;line-height:.95}.lib{margin-top:6px}
-  .f-corps{padding-bottom:0}
-  .barres td:nth-child(2){width:46%}
-  .methode{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:44px}
-}
-@media(min-width:1040px){
-  .signes{grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:40px}
-  .duo{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 56px}
-  .duo>:first-child{position:sticky;top:84px;align-self:start}
-  .duo>.points li>*{max-width:70ch}
-  .groupe{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:0 40px;padding-bottom:44px}
-  .groupe-tete{flex-direction:column;justify-content:flex-start;gap:6px;padding-top:18px;position:sticky;top:64px;align-self:start}
-  .groupe .fiche:first-of-type{border-top:0}
-  .methode{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media print{.aller,.periodes{display:none}.f-corps[data-ferme]{display:block}}
-</style></head><body><main>
+<link rel="modulepreload" href="commun.js"><link rel="modulepreload" href="regles.js"><link rel="stylesheet" href="style.css">
+</head><body><main>
 <header class="une" id="une">
-<div class="cadre tete"><h1>Marché crypto : bear ou bull ?</h1><p class="maj" id="maj">Chargement des données…</p></div>
-<div class="cadre ouverture">
-<div><p class="verdict" id="verdict">&nbsp;</p><p class="score" id="score"></p><div class="jauge" id="jauge" aria-hidden="true"></div><p class="perimes" id="perimes" hidden></p></div>
-<p class="direct" id="btc"></p>
-</div>
+<div class="cadre tete"><nav class="pages" aria-label="Pages"><a href="./" aria-current="page">Bitcoin et marché</a><a href="xrp.html">XRP</a></nav><p class="maj" id="maj">Chargement des données…</p></div>
+<div class="cadre titre"><h1>Où en est le marché crypto ?</h1><p class="direct" id="direct"></p></div>
+<div class="cadre trio" id="trio"></div>
+<p class="cadre manques" id="manques" hidden></p>
 <svg class="courbe" id="courbe" viewBox="0 0 1000 1000" preserveAspectRatio="none" role="img" aria-label="Prix du bitcoin"></svg>
-<div class="socle"><div class="cadre"><div class="bouts" id="bouts"></div><nav class="familles" id="familles" aria-label="Les 4 familles du score"></nav></div></div>
+<div class="socle"><div class="cadre"><div class="bouts" id="bouts"></div><nav class="familles" id="familles" aria-label="Le contexte, par groupe"></nav></div></div>
 </header>
-<nav class="aller" aria-label="Sections"><div class="cadre"><a href="#signes">Signes</a><a href="#historique">Historique</a><a href="#test">Test</a><a href="#themes">Thèmes</a><a href="#methode">Méthode</a></div></nav>
-<p class="cadre avertir"><span>Le score décrit le climat du moment. Dans le test depuis 2018, il n'a pas permis de prévoir la suite. Ce n'est pas un signal d'achat ou de vente.</span></p>
+<nav class="aller" aria-label="Sections"><div class="cadre"><a href="#lectures">Lectures</a><a href="#historique">Historique</a><a href="#journal">Journal</a><a href="#test">Test</a><a href="#contexte">Contexte</a><a href="#methode">Méthode</a></div></nav>
+<p class="cadre avertir"><span>Trois lectures indépendantes, sans note globale. Elles décrivent le marché. Elles ne prévoient pas la suite et ne disent pas quand acheter ou vendre.</span></p>
 
-<section class="bande part" id="signes"><div class="cadre">
-<h2>Signes de retournement</h2>
-<p class="etat" id="etat"></p>
-<div class="signes" id="liste-signes"></div>
-</div></section>
-<section class="part"><div class="cadre duo">
-<h3>Ce que ces signes ont valu dans le passé</h3>
-<ul class="points" id="fiabilite"></ul>
+<section class="bande part" id="lectures"><div class="cadre">
+<h2>Les trois lectures</h2>
+<p class="sous" style="margin-top:14px;font-size:18px">Elles peuvent se contredire, et c'est normal. La première dit dans quel sens va le prix, la deuxième s'il est bas ou élevé, la troisième ce qui l'entoure.</p>
+<div class="lectures" id="detail"></div>
 </div></section>
 
-<section class="part" id="historique" style="padding-top:0"><div class="cadre">
+<section class="part" id="historique"><div class="cadre">
 <div class="tete-part"><h2>Le bitcoin depuis 2018</h2><p class="sous">Choisis une période, puis glisse sur le graphique pour lire une date.</p></div>
 <div class="periodes" id="periodes" role="group" aria-label="Période"></div>
 <div class="lecture" id="lecture" aria-live="polite"></div>
@@ -239,27 +31,27 @@ details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
 <ul class="legende">
 <li><i style="width:20px;height:3px;background:var(--encre)"></i>prix de clôture (échelle logarithmique)</li>
 <li><i style="width:20px;height:0;border-top:2px dashed var(--neutre)"></i>moyenne des 200 derniers jours</li>
-<li><i style="width:16px;height:16px;background:var(--zone)"></i>zone basse</li>
-<li><i class="m bull" style="--c:var(--encre)"></i>2 signes sur 3 s'allument</li>
+<li><i style="width:16px;height:16px;background:var(--zone)"></i>MVRV sous 1</li>
 <li><i style="width:10px;height:10px;border-radius:9px;background:var(--bear)"></i>sommet</li>
 <li><i style="width:10px;height:10px;border-radius:9px;background:var(--bull)"></i>creux</li>
-<li><span style="display:flex;gap:2px"><i style="width:9px;height:11px;background:var(--bear)"></i><i style="width:9px;height:11px;background:var(--neutre)"></i><i style="width:9px;height:11px;background:var(--bull)"></i></span>verdict baissier, mitigé, haussier</li>
+<li><span style="display:flex;gap:2px"><i style="width:9px;height:11px;background:var(--bear)"></i><i style="width:9px;height:11px;background:var(--bull)"></i></span>tendance baissière, haussière</li>
 </ul>
 <div class="recit" id="recit"></div>
-<p class="sous apres">Chaque jour est calculé avec les données connues ce jour-là : le dernier point peut différer d'un cran du score affiché en haut. Un sommet est retenu si le prix perd ensuite la moitié, un creux si le prix double ensuite. Ces dates ne se connaissent qu'après coup.</p>
+<p class="sous apres">Ce passé est recalculé avec les règles d'aujourd'hui. Ce que la page a vraiment affiché est dans le <a href="#journal">journal</a>. Un sommet est retenu si le prix perd ensuite la moitié, un creux si le prix double ensuite : ces dates ne se connaissent qu'après coup.</p>
+</div></section>
+
+<section class="part" id="journal" style="padding-top:0"><div class="cadre duo">
+<div class="tete-part"><h2>Journal</h2><p class="sous">Ce que cette page a vraiment affiché. Une ligne s'ajoute toute seule quand l'affichage change. Les anciennes ne sont jamais recalculées, même si les règles changent.</p></div>
+<div><p class="integrite" id="integrite"></p><div class="tableau" id="lignes"></div><div class="liens" id="liens-journal"></div></div>
 </div></section>
 
 <section class="part" id="test" style="padding-top:0"><div class="cadre duo">
-<div class="tete-part"><h2>Ce que dit le test du score</h2><p class="sous">Même score, recalculé pour chaque jour depuis le 1er janvier 2018.</p></div>
-<div>
-<div id="suites"></div>
-<ul class="points" id="conclusions"></ul>
-<details class="pli"><summary>Suivre le score au lieu de garder du bitcoin, en chiffres</summary><div><div id="strategies"></div><p class="sous apres" style="margin-top:12px">Ordres passés au prix du lendemain, avec 0,5 % de coût par ordre (frais, écart achat-vente, glissement). Hors impôts. L'argent hors du marché ne rapporte rien.</p></div></details>
-</div>
+<div class="tete-part"><h2>Ce que ces lectures ont valu</h2><p class="sous">Calculé sur le bitcoin depuis le 1er janvier 2018. Ces règles ont été choisies en 2026, en connaissant ce passé : c'est un biais, et rien ici ne garantit la suite. Le vrai test, c'est le journal.</p></div>
+<div id="resultats"></div>
 </div></section>
 
-<section class="part" id="themes" style="padding-top:0"><div class="cadre">
-<h2>Les thèmes, un par un</h2>
+<section class="part" id="contexte" style="padding-top:0"><div class="cadre">
+<h2>Le contexte, thème par thème</h2>
 <div class="registre" id="groupes"></div>
 <div class="duo">
 <div><h3>Flux quotidiens des ETF bitcoin</h3><p class="sous" style="margin-top:10px">Entrées et sorties nettes par séance, en millions de dollars. Touche une barre pour lire sa valeur.</p><p style="margin-top:10px"><b id="cumul"></b></p></div>
@@ -270,212 +62,153 @@ details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
 <section class="bande part" id="methode"><div class="cadre">
 <h2>Méthode et limites</h2>
 <ul class="points methode">
-<li><b>Une voix par famille.</b> Prix, économie, Bourse tech et argent comptent chacun pour −1, 0 ou +1. L'inflation, l'emploi, la Fed et les taux partagent une seule voix, car ils bougent souvent ensemble. Il faut au moins 2 d'écart entre leurs avis pour qu'elle penche.</li>
-<li><b>Verdict.</b> À partir de −2 : plutôt baissier. À partir de +2 : plutôt haussier. Entre les deux : mitigé.</li>
-<li><b>Hors score.</b> Les piratages regardent en arrière, les déblocages touchent surtout certains jetons, et la réglementation demande un jugement. Ils restent affichés, sans voter.</li>
-<li><b>Règles figées avant le test.</b> Le score, les signes et les réglages ont été <a href="https://github.com/lazyylz/panel-crypto/blob/main/TEST.md">enregistrés avec le protocole</a> avant le premier calcul, et n'ont pas été retouchés ensuite. La même page dit ce qui a été ajouté après.</li>
-<li><b>Peu de cas.</b> Il n'y a que quelques grands creux depuis 2011. Même un bon résultat reste fragile.</li>
-<li><b>Limites des données.</b> Les flux des ETF n'existent que depuis janvier 2024. Les stablecoins ont grossi presque sans arrêt avant 2022, donc la famille « argent » disait bull la plupart du temps. L'emploi est pris dans sa version révisée, un peu différente de celle connue à l'époque.</li>
-<li><b>Bitcoin seulement.</b> Rien de tout cela n'a été testé sur XRP ou sur d'autres jetons.</li>
-<li><b>Mise à jour.</b> Relevé automatique toutes les 3 heures environ. Une donnée trop vieille ne compte plus.</li>
+<li><b>Tendance.</b> Clôture du dimanche (heure UTC) comparée à la moyenne des 200 dernières clôtures. Lue une fois par semaine pour éviter les allers-retours. Cette moyenne est en retard par construction : elle constate un changement, elle ne l'annonce pas.</li>
+<li><b>Valorisation.</b> Le MVRV divise le prix par le prix moyen auquel les bitcoins ont bougé pour la dernière fois. Sous 1 : basse. À partir de 2,07 : élevée, soit le quart des jours les plus chers de 2018 à 2026. Cette deuxième limite est un repère, elle n'a pas été testée.</li>
+<li><b>Contexte.</b> 7 thèmes, chacun frein, neutre ou appui pour les actifs risqués. Ils sont comptés, pas transformés en verdict : aucun lien solide avec la suite du bitcoin n'a été montré.</li>
+<li><b>Données manquantes.</b> Si une source tombe en panne, sa dernière valeur reste affichée avec sa date et la mention « source en panne ». Trop vieille, elle devient « absente ». Aucune autre donnée ne la remplace.</li>
+<li><b>Direct et clôture.</b> Le prix en haut de page est en direct. Les lectures utilisent la clôture de la veille, ou du dimanche pour la tendance. Le site vérifie ses sources toutes les 3 heures environ, mais la plupart ne changent qu'une fois par jour.</li>
+<li><b>Règles et versions.</b> Les règles et les questions du test ont été <a href="https://github.com/lazyylz/panel-crypto/blob/main/TEST.md">écrites avant le calcul</a>. Toute modification crée une nouvelle version, notée sur chaque ligne du journal.</li>
+<li><b>Ancien score retiré.</b> Jusqu'au 25 décembre 2026, la page donnait une note de −4 à +4. Pendant les grandes baisses, elle disait « plutôt baissier » 23 % des jours seulement, contre 72 % pour la tendance seule.</li>
+<li><b>Limites des données.</b> Les flux des ETF n'existent que depuis janvier 2024. L'emploi est pris dans sa version révisée, un peu différente de celle connue à l'époque. Déblocages et réglementation sont tenus à la main.</li>
 <li><b>Sources.</b> Prix et MVRV : <a href="https://coinmetrics.io/community-network-data/">Coin Metrics</a> (licence CC BY-NC 4.0). Les autres sources sont sous chaque thème.</li>
 </ul>
 </div></section>
 </main>
 <script type="module">
-import {score as calculeScore, FAMILLES, REGLAGES, plus} from './score.js';
-const $ = i => document.getElementById(i), MOT = {bear: 'Bear', neutre: 'Neutre', bull: 'Bull', vide: 'Périmé'}, BIAIS = {'-1': 'bear', 0: 'neutre', 1: 'bull'};
-const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], LONG = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-const jour = (s, an) => { const [a, m, j] = s.slice(0, 10).split('-').map(Number); return (j === 1 ? '1er' : j) + ' ' + MOIS[m - 1] + (an ? ' ' + a : ''); };
-const date = s => { const [a, m, j] = s.split('-').map(Number); return (j === 1 ? '1er' : j) + ' ' + LONG[m - 1] + ' ' + a; };
-const ent = v => Math.round(v).toLocaleString('fr-FR'), dol = v => ent(v) + ' $';
-const sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString('fr-FR', {maximumFractionDigits: 1});
-const dec = (v, n = 2) => v.toLocaleString('fr-FR', {minimumFractionDigits: n, maximumFractionDigits: n});
-const pc = v => sg(v) + ' %', pl = (n, m) => n + ' ' + m + (n > 1 ? 's' : '');
-const quand = t => new Date(t).toLocaleString('fr-FR', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'});
-// Espaces insécables : « 89 % », « 6 741 $ », « Règle : » ne se coupent pas en fin de ligne.
-const fr = s => typeof s === 'string' ? s.replace(/ (?=[%$€»:;?!]|M\$|Md\$|k\$)/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/\b1er /g, '1er\u00a0').replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u202f') : s;
-const el = (t, c, ...x) => { const e = document.createElement(t); if (c) e.className = c; e.append(...x.filter(k => k !== null && k !== undefined).map(fr)); return e; };
-{ const w = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT); while (w.nextNode()) w.currentNode.data = fr(w.currentNode.data); }
-// Un avis se lit toujours par une forme et un mot, jamais par la couleur seule.
-const marque = b => { const i = el('i', 'm ' + b); i.setAttribute('aria-hidden', 'true'); return i; }, avis = b => el('span', 'avis ' + b, marque(b), MOT[b]);
-const biaisDe = v => v === null || v === undefined ? 'vide' : BIAIS[v];
-const NS = 'http://www.w3.org/2000/svg', sv = (p, t, a, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x !== undefined) e.textContent = x; p.append(e); return e; };
-const auj = () => new Date().toISOString().slice(0, 10), perime = r => r.expire < auj();
-const nomVerdict = v => v === null ? 'Données insuffisantes' : {bear: 'Plutôt baissier', neutre: 'Mitigé', bull: 'Plutôt haussier'}[BIAIS[v]];
+import {GROUPES, REGLAGES, plus} from './regles.js';
+import * as C from './commun.js';
+const {$, el, fr, sv, dol, pc, pl, ent, sg, dec, jour, date, quand, marque, avis, biaisDe, absent, lien, point, tableau, pli, json, BIAIS, LONG, MOT} = C;
 let D = null, H = null, T = null;
+const COURT = {basse: 'Sous 1, le détenteur moyen est en perte.', intermediaire: 'Entre 1 et 2,07 : ni bas ni élevé.', elevee: 'À partir de 2,07 : parmi les jours les plus chers.'};
+const NOMS = {basse: "MVRV sous 1 : en moyenne, les détenteurs sont en perte.", intermediaire: 'Ni bas ni élevé.', elevee: 'Dans le quart des jours les plus chers depuis 2018.'};
+const rangMvrv = v => { const l = H.mvrv.filter((x, i) => x !== null && C.dat(H, i) >= '2018-01-01'); return Math.round(l.filter(x => x < v).length / l.length * 100); };
 
-/* ---------- Score ---------- */
+/* ---------- Premier écran ---------- */
 function haut() {
-  const s = calculeScore(Object.fromEntries(D.themes.map(t => [t.id, perime(t) ? null : t.avis])));
-  $('une').className = 'une ' + (s.verdict === null ? 'neutre' : BIAIS[s.verdict]);
-  $('maj').textContent = 'Dernier passage : ' + quand(D.genere) + (Date.now() - Date.parse(D.genere) > 864e5 ? '. Attention, la mise à jour automatique est en retard.' : '');
-  $('verdict').textContent = nomVerdict(s.verdict);
-  $('score').textContent = fr(s.verdict === null ? 'Pas de verdict : il faut au moins 3 familles à jour sur 4.' : `Score : ${sg(s.total)}, sur une échelle de −${s.sur} à +${s.sur}`);
-  jauge(s);
-  const p = D.themes.filter(perime); $('perimes').hidden = !p.length; $('perimes').textContent = 'Trop ancien pour compter : ' + p.map(t => t.theme).join(', ') + '.';
-  $('familles').replaceChildren(...Object.entries(FAMILLES).map(([id, f]) => { const a = el('a', '', el('span', '', f.nom), avis(biaisDe(s.familles[id]))); a.href = '#famille-' + id; return a; }));
-  $('groupes').replaceChildren(...[...Object.entries(FAMILLES), ['hors', {nom: 'Hors score, à surveiller'}]].map(([id, f]) => {
-    const g = el('section', 'groupe', el('div', 'groupe-tete', el('h3', '', f.nom), id === 'hors' ? null : avis(biaisDe(s.familles[id]))), el('div', '', ...D.themes.filter(t => t.famille === id).map(fiche))); g.id = 'famille-' + id; return g;
-  }));
+  const t = absent(D.tendance) ? null : D.tendance, v = absent(D.valorisation) ? null : D.valorisation, c = C.compte(D.themes);
+  $('une').className = 'une ' + (t ? BIAIS[t.avis] : 'neutre'); $('maj').textContent = C.majTexte(D.genere, t?.jour.d);
+  $('trio').replaceChildren(
+    C.lecture('Tendance', t ? C.TENDANCE[t.avis] : 'Absente', t ? C.ditTendance(t, 'Bitcoin') : 'Le prix du bitcoin manque.'),
+    C.lecture('Valorisation', v ? C.VALEUR[v.etat] : 'Absente', v ? `MVRV à ${C.mvrvTexte(v.mvrv)}. ${COURT[v.etat]}` : 'Le MVRV manque.'),
+    C.lecture('Contexte', C.contexteMot(c), C.contexteDit(c)));
+  C.manques([['tendance', D.tendance], ['valorisation', D.valorisation], ...D.themes.map(x => [bas(x.theme), x])]);
+  $('familles').replaceChildren(...Object.entries(GROUPES).map(([id, g]) => { const l = D.themes.filter(x => x.famille === id), a = el('a', '', el('span', '', g.nom), el('span', 'rangee', l.map(x => el('span', '', marque(etat(x)), el('span', 'vh', `${x.theme} : ${MOT[etat(x)]}. `))))); a.href = '#groupe-' + id; return a; }));
+  detail(t, v, c); journal();
+  $('groupes').replaceChildren(...[...Object.entries(GROUPES), ['hors', {nom: 'À surveiller, hors contexte'}]].map(([id, g]) => { const s = el('section', 'groupe', el('div', 'groupe-tete', el('h3', '', g.nom)), el('div', '', D.themes.filter(x => x.famille === id).map(fiche))); s.id = 'groupe-' + id; return s; }));
 }
-// L'échelle du score, case par case. Les seuils viennent des règles.
-function jauge(s) {
-  const n = s.sur, S = REGLAGES.verdict, cases = [], zone = k => k <= -S ? 'bear' : k >= S ? 'bull' : 'neutre'; $('jauge').hidden = s.verdict === null; if (s.verdict === null) return;
-  for (let k = -n; k <= n; k++) cases.push(el('span', zone(k) + (k === s.total ? ' ici' : ''), sg(k)));
-  const noms = [['baissier', n - S + 1], ['mitigé', 2 * S - 1], ['haussier', n - S + 1]].map(([t, k]) => { const b = el('b', '', t); b.style.gridColumn = 'span ' + k; return b; });
-  $('jauge').style.setProperty('--n', 2 * n + 1); $('jauge').replaceChildren(...cases, ...noms);
+const bas = s => s[0].toLowerCase() + s.slice(1), etat = x => absent(x) ? 'vide' : BIAIS[x.avis];
+
+/* ---------- Les trois lectures en détail ---------- */
+function detail(t, v, c) {
+  const bloc = (nom, vue, mot, now, ...p) => el('article', 'une-lecture', el('h3', '', nom), vue, el('p', 'mot', mot), el('p', 'now', now), p.filter(Boolean)), note = x => x ? el('p', 'note', x) : null, p = (...x) => el('p', '', ...x), s = (...x) => el('p', 'sous', ...x);
+  const lg = x => (Math.log(x / .5) / Math.log(8)) * 100, {mvrvBas: b, mvrvHaut: h} = REGLAGES;
+  $('detail').replaceChildren(
+    bloc('Tendance', t ? C.echelleTendance(t) : null, t ? C.TENDANCE[t.avis] : 'Donnée absente', t ? `Dimanche ${date(t.d)} : ${dol(t.prix)}, soit ${pc(t.ecart)} par rapport à la moyenne (${dol(t.moyenne)}).` : C.noteSource(null),
+      t && note(C.attenteTendance(t)), t && note(C.noteSource(D.tendance)),
+      s('Un indicateur en retard : il constate le changement une fois qu\'une bonne partie du mouvement est passée. ', T ? `Depuis 2018, il a changé de sens ${Math.min(...T.sommets.map(x => x.bascule.jours))} à ${Math.max(...T.sommets.map(x => x.bascule.jours))} jours après les sommets.` : ''), t && s(`Prochaine lecture à la clôture du ${date(plus(t.d, 7))}.`)),
+    bloc('Valorisation', v ? C.echelle('', [[0, lg(b)], [lg(b), lg(h)], [lg(h), 100]], [[0, 'basse'], [lg(b), '1'], [lg(h), '2,07'], [100, 'élevée']], lg(v.mvrv)) : null, v ? C.VALEUR[v.etat] : 'Donnée absente', v ? `MVRV à ${C.mvrvTexte(v.mvrv)} le ${date(v.d)}.` : C.noteSource(null),
+      v && p(NOMS[v.etat], H ? ` Il était plus bas ${rangMvrv(v.mvrv)} % des jours depuis 2018.` : ''), v && Math.abs(v.mvrv - 1) < .03 ? note('Tout près de 1 : la lecture peut changer d\'un jour à l\'autre pour un petit mouvement de prix.') : null, v && note(C.noteSource(D.valorisation)),
+      s('Ce n\'est pas un signal d\'achat. Un prix bas peut encore baisser', T ? ` : après être passé sous 1, le bitcoin a encore perdu ${Math.min(...pires())} à ${Math.max(...pires())} % selon les cas.` : '.')),
+    bloc('Contexte', el('div', 'sept', D.themes.filter(x => x.famille !== 'hors').map(x => marque(etat(x)))), C.contexteMot(c), C.contexteDit(c),
+      ...['bear', 'bull'].map(k => { const l = D.themes.filter(x => x.famille !== 'hors' && etat(x) === k); return l.length ? p(el('b', '', k === 'bear' ? 'Freins : ' : 'Appuis : '), l.map(x => bas(x.theme)).join(', ') + '.') : null; }), c.absents.length ? note(`Donnée absente : ${D.themes.filter(x => c.absents.includes(x.id)).map(x => bas(x.theme)).join(', ')}.`) : null,
+      s('Macro et liquidité américaines, faute de mesure publique simple pour le monde entier. Utile pour comprendre l\'ambiance, sans lien démontré avec la suite.')));
 }
+const pires = () => T.zone.entrees.filter(x => x.a365 !== null).map(x => Math.abs(x.pire));
+
+/* ---------- Thèmes ---------- */
 const ouvertes = new Set();
 function fiche(r) {
-  const vieux = perime(r), d = el('details', '', el('summary', '', 'Règle et ce qui changerait'), el('p', '', el('b', '', 'Règle : '), r.regle), el('p', '', el('b', '', 'À surveiller : '), r.bascule));
-  const src = el('div', 'src'); for (const [n, u] of [[r.source1, r.url1], [r.source2, r.url2]]) if (n && /^https:\/\//.test(u)) { const a = el('a', '', n); a.href = u; a.target = '_blank'; a.rel = 'noopener'; src.append(a); }
-  const mensuel = /^(inflation|emploi)$/.test(r.id) ? 'mensuelle, ' + LONG[+r.date.slice(5, 7) - 1] + ' ' + r.date.slice(0, 4) : 'du ' + jour(r.date, 1);
-  const corps = el('div', 'f-corps', el('p', '', r.pourquoi), el('p', 'mode', r.mode === 'auto' ? `Automatique, vérifié le ${quand(r.verifie)}. Donnée ${mensuel}.` : `À la main. Donnée ${mensuel}.`), d, src);
+  const vieux = absent(r), d = el('details', '', el('summary', '', 'Règle et ce qui changerait'), el('p', '', el('b', '', 'Règle : '), r.regle), r.bascule ? el('p', '', el('b', '', 'À surveiller : '), r.bascule) : null);
+  const src = el('div', 'src', [[r.source1, r.url1], [r.source2, r.url2]].filter(([n, u]) => n && /^https:/.test(u)).map(([n, u]) => lien(n, u))), n = C.noteSource(r);
+  const mensuel = r.date ? /^(inflation|emploi)$/.test(r.id) ? 'mensuelle, ' + LONG[+r.date.slice(5, 7) - 1] + ' ' + r.date.slice(0, 4) : 'du ' + jour(r.date, 1) : '';
+  const corps = el('div', 'f-corps', n && el('p', 'etat-source', n), r.pourquoi && el('p', '', r.pourquoi), mensuel && el('p', 'mode', r.mode === 'auto' ? `Automatique, vérifié le ${quand(r.verifie)}. Donnée ${mensuel}.` : `À la main. Donnée ${mensuel}, à revérifier avant le ${jour(r.expire, 1)}.`), d, src);
   // Sur téléphone, la ligne se touche pour ouvrir le détail. Sur grand écran, tout est visible et le bouton disparaît.
-  const b = el('button', 'f-plus'), etat = () => { const o = ouvertes.has(r.id); b.setAttribute('aria-expanded', o); corps.toggleAttribute('data-ferme', !o); };
-  corps.id = 'corps-' + r.id; b.type = 'button'; b.setAttribute('aria-controls', corps.id); b.setAttribute('aria-label', 'Détails : ' + r.theme); b.onclick = () => { ouvertes.delete(r.id) || ouvertes.add(r.id); etat(); }; etat();
-  return el('article', 'fiche' + (vieux ? ' hors' : ''), el('div', 'f-tete', el('div', 'f-nom', el('h4', '', r.theme), avis(vieux ? 'vide' : r.biais)), el('div', 'f-mesure', el('div', 'val', r.valeur), el('p', 'lib', r.libelle)), b), corps);
-}
-// La courbe du haut : le prix depuis le dernier sommet, ou sur un an. L'aire part de zéro, donc sa hauteur dit vrai.
-function courbe() {
-  const top = T && chuteEnCours(), fin = H.prix.length - 1, d = top && fin - idx(top.sommet) >= 90 ? idx(top.sommet) : Math.max(0, fin - 365), sommet = top && d === idx(top.sommet), P = H.prix.slice(d), max = Math.max(...P), n = P.length - 1, e = pc(Math.round((P[n] / P[0] - 1) * 100));
-  $('courbe').replaceChildren(); sv($('courbe'), 'path', {d: 'M0 1000' + P.map((v, i) => `L${(i / n * 1000).toFixed(1)} ${(1000 - v / max * 1000).toFixed(1)}`).join('') + 'L1000 1000Z'});
-  $('courbe').setAttribute('aria-label', `Prix du bitcoin du ${date(dat(d))} au ${date(dat(fin))}, de ${dol(P[0])} à ${dol(P[n])}`);
-  $('bouts').replaceChildren(el('p', '', el('b', '', dol(P[0])), el('span', '', (sommet ? 'sommet du ' : 'le ') + jour(dat(d), 1))), el('p', '', el('b', '', dol(P[n])), el('span', '', `${jour(dat(fin), 1)}, ${e}`)));
+  const b = el('button', 'f-plus'), dis = () => { const o = ouvertes.has(r.id); b.setAttribute('aria-expanded', o); corps.toggleAttribute('data-ferme', !o); };
+  corps.id = 'corps-' + r.id; b.type = 'button'; b.setAttribute('aria-controls', corps.id); b.setAttribute('aria-label', 'Détails : ' + r.theme); b.onclick = () => { ouvertes.delete(r.id) || ouvertes.add(r.id); dis(); }; dis();
+  return el('article', 'fiche' + (vieux ? ' hors' : ''), el('div', 'f-tete', el('div', 'f-nom', el('h4', '', r.theme), avis(etat(r))), el('div', 'f-mesure', el('div', 'val', r.valeur || '–'), el('p', 'lib', r.libelle || 'donnée absente', vieux ? null : r.statut === 'panne' ? el('b', '', '. Source en panne.') : r.statut === 'douteux' ? el('b', '', '. À prendre avec prudence.') : null)), b), corps);
 }
 
-/* ---------- Signes ---------- */
-const chuteEnCours = () => T.sommets.find(s => s.provisoire);
-function signes() {
-  const S = D.signes.map(s => ({...s, on: perime(s) ? null : s.allume})), z = S.find(s => s.id === 'zone'), n = S.filter(s => s.id !== 'zone' && s.on).length, inconnus = S.filter(s => s.id !== 'zone' && s.on === null).length;
-  $('etat').textContent = fr((z.on === null ? 'Zone basse : donnée absente. ' : z.on ? 'Zone basse atteinte. ' : 'Pas en zone basse. ') + (n === 3 ? "3 signes sur 3 : les conditions d'une reprise sont réunies, sans garantie." : n === 2 ? 'Reprise possible, pas confirmée : 2 signes sur 3.' : `Reprise non confirmée : ${pl(n, 'signe')} sur 3.`) + (inconnus ? ` Donnée trop ancienne pour ${pl(inconnus, 'signe')}.` : ''));
-  const lampe = s => el('article', 'signe' + (s.on ? ' on' : s.on === null ? ' inconnu' : ''), el('i', 'lampe'), el('div', '', el('h3', '', s.nom, el('span', '', s.on === null ? 'Inconnu' : s.on ? 'Allumé' : 'Éteint')), el('p', 'now', s.actuel), el('p', '', el('b', '', 'Il faut : '), s.condition + '.'), el('p', 'sous', s.sens)));
-  $('liste-signes').replaceChildren(el('div', '', el('p', 'rang', 'Point de départ'), lampe(z)), el('div', '', el('p', 'rang', `Confirmations : ${n} sur 3`), el('div', 'trois', ...S.filter(s => s.id !== 'zone').map(lampe))));
-  if (!T) return;
-  const e = T.entreesZone.filter(x => x.a365 !== null), pire = e.map(x => Math.abs(x.pire)), recente = T.entreesZone.find(x => x.a365 === null), c = T.creux.filter(x => !x.provisoire && x.deux?.jours > 0), J = c.map(x => x.deux.jours), M = c.map(x => x.deux.hausse);
-  const bilan = (n, l) => { const f = l.filter(x => x.a180 !== null), b = f.filter(x => x.a180 > 0).length; return `${n} signes sur 3 : ${l.length} allumages depuis 2018, prix plus haut 180 jours après dans ${b} cas sur ${f.length}` + (f.length < l.length ? ` (${l.length - f.length} trop récent pour juger).` : '.'); };
-  const top = chuteEnCours(), L = top ? T.alertes.deux.filter(x => x.d > top.sommet) : [], faux = L.filter(x => x.actuel < 0);
-  $('fiabilite').replaceChildren(
-    el('li', '', el('b', '', 'La zone basse arrive tôt. '), `Entre ${e[0].d.slice(0, 4)} et ${e[e.length - 1].d.slice(0, 4)}, le bitcoin y est entré ${e.length} fois. Un an après l'entrée, il était plus haut ${e.filter(x => x.a365 > 0).length} fois sur ${e.length}. Mais il avait d'abord encore perdu entre ${Math.min(...pire)} % et ${Math.max(...pire)} %.` + (recente ? ` L'entrée actuelle date du ${date(recente.d)}.` : '')),
-    el('li', '', el('b', '', 'La confirmation arrive tard. '), `Après les creux de ${c.map(x => x.creux.slice(0, 4)).join(', ').replace(/, (\d+)$/, ' et $1')}, 2 signes sur 3 se sont allumés ${Math.min(...J)} à ${Math.max(...J)} jours plus tard. Le prix était déjà remonté de ${Math.min(...M)} à ${Math.max(...M)} %.`),
-    el('li', '', el('b', '', 'Elle se trompe aussi. '), `${bilan(2, T.alertes.deux)} ${bilan(3, T.alertes.trois)} Un jour pris au hasard donne déjà ${T.suites[180].tous.gagnants} % de hausses.` + (faux.length > 1 && faux.length === L.length ? ` Depuis le sommet du ${date(top.sommet)}, 2 signes se sont allumés ${L.length} fois : à chaque fois, le prix est aujourd'hui plus bas.` : '')),
-    (() => { const l = el('a', '', 'Tableau complet'); l.href = 'https://github.com/lazyylz/panel-crypto/blob/main/TEST.md#résultats-de-la-deuxième-question-24-décembre-2026'; return el('li', '', el('b', '', 'Des signes plus rapides existent, mais ils se trompent plus. '), "12 ont été testés : moyenne 50 jours, mineurs, financement, solde des plateformes, etc. Aucun n'était à la fois plus tôt et aussi fiable. Depuis 2018, la moyenne 50 jours s'est allumée 9 fois avant le plus bas d'une grande baisse, et le prix a ensuite perdu 20 à 57 %. ", l, '.'); })());
+/* ---------- Journal ---------- */
+function journal() {
+  const J = D.journal, t = x => x.statut === 'absent' ? 'absente' : C.TENDANCE[x.avis].toLowerCase() + (x.statut ? ' (source en panne)' : ''), depot = 'https://github.com/lazyylz/panel-crypto/';
+  $('integrite').replaceChildren(marque(J.intact ? 'bull' : 'bear'), el('span', '', J.intact ? `${pl(J.lignes, 'relevé')} depuis le ${date(J.debut)}. Contrôle automatique : aucune ligne modifiée.` : `Attention, ce journal a été modifié : ${J.raison}.`));
+  $('lignes').replaceChildren(tableau(['Publié le', 'Clôture', 'Tendance', 'MVRV', 'Contexte', 'Règles'], J.dernieres.map(x => [quand(x.publie), x.tendance.jour ? `${dol(x.tendance.jour.cloture)} le ${jour(x.tendance.jour.d)}` : 'absente', t(x.tendance), x.valorisation.statut === 'absent' ? 'absent' : `${C.mvrvTexte(x.valorisation.mvrv)}, ${C.VALEUR[x.valorisation.etat].toLowerCase()}`, C.contexteMot(x.contexte) + (x.contexte.absents.length ? `, ${pl(x.contexte.absents.length, 'absent')}` : ''), 'v' + x.version])));
+  $('liens-journal').replaceChildren(lien('Journal complet, avec toutes les données', depot + 'blob/main/data/journal.jsonl'), lien('Preuve : chaque ajout, daté par GitHub', depot + 'commits/main/data/journal.jsonl'));
 }
 
 /* ---------- Historique ---------- */
-// Les textes des périodes passées sont figés. Tous les chiffres viennent de data/historique.json et data/test.json.
+// Les textes des périodes sont écrits à la main. Tous les chiffres des tableaux viennent de data/historique.json et data/test.json.
 const PERIODES = [{nom: 'Tout', de: '2018-01-01'},
   {nom: '2018-2019', de: '2018-08-01', a: '2019-07-31', titre: 'Fin du bear market de 2018, accumulation, reprise', texte: "Du 6 septembre au 13 novembre 2018, le prix est resté entre 6 159 $ et 6 741 $. Ce calme ressemblait à un plancher. Il a cédé, et le prix a encore perdu la moitié en un mois. La vraie accumulation est venue après, de décembre à mars, sous 4 200 $."},
-  {nom: '2020', de: '2019-12-01', a: '2020-12-31', titre: 'Choc du Covid', texte: "Un krach éclair, pas une fin de bear market classique. Le bitcoin a perdu 38 % le 12 mars 2020, au lendemain de l'annonce de la pandémie. Pas de longue accumulation : 6 jours en zone basse, et le prix avait doublé 56 jours après le creux.", source: ['OMS, 11 mars 2020', 'https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020']},
-  {nom: '2021', de: '2021-01-01', a: '2022-01-31', titre: 'Deux sommets, un creux entre les deux', texte: "Après −53 %, le prix est reparti vers un nouveau sommet sans jamais passer en zone basse. Attendre ce signe aurait fait rater la reprise. Pendant la baisse, le 21 mai 2021, la Chine a appelé à réprimer le minage et les échanges de bitcoin.", source: ['CoinDesk, 21 mai 2021', 'https://sg.finance.yahoo.com/news/bitcoin-falls-china-calls-crackdown-151524970.html']},
-  {nom: '2022-2023', de: '2022-04-01', a: '2023-12-31', titre: 'Fin du bear market de 2022, accumulation, reprise', texte: "Du 18 juin au 7 novembre 2022, le prix est resté entre 18 507 $ et 24 426 $. Puis il a perdu 23 % en deux jours, pendant l'effondrement de la plateforme FTX, en faillite le 11 novembre. Le prix est remonté à 29 913 $ dès le 12 avril 2023, puis n'a plus avancé pendant six mois.", source: ['CFTC, régulateur américain', 'https://www.cftc.gov/PressRoom/SpeechesTestimony/johnsonstatment080824']},
-  {nom: '2024-2025', de: '2024-01-01', a: '2025-12-31', titre: "Bull market et sommet d'octobre 2025", texte: "Les ETF bitcoin sont autorisés aux États-Unis le 10 janvier 2024, avec un bitcoin à 46 818 $. Il culmine à 124 824 $ le 6 octobre 2025. Le score était haussier ce jour-là : il n'a pas prévenu.", source: ['SEC, 10 janvier 2024', 'https://www.sec.gov/newsroom/speeches-statements/gensler-statement-spot-bitcoin-011023']},
-  {nom: 'Maintenant', de: '2025-09-01', titre: 'La baisse actuelle', texte: "Le rebond d'août à octobre 2026 est monté jusqu'à 86 521 $ avant d'échouer. Début décembre 2026, le prix a chuté brutalement et a touché moins de 41 000 $ en séance. La presse cite des positions à levier liquidées, des sorties des ETF et la peur de l'informatique quantique.", source: ['Crypto Briefing, 5 décembre 2026', 'https://www.cryptobriefing.com/bitcoin-falls-below-41000-first-time-since-2024/']}];
+  {nom: '2020', de: '2019-12-01', a: '2020-12-31', titre: 'Choc du Covid', texte: "Un krach éclair, pas une fin de bear market classique. Le bitcoin a perdu 38 % le 12 mars 2020, au lendemain de l'annonce de la pandémie. Pas de longue accumulation : 6 jours avec un MVRV sous 1, et le prix avait doublé 56 jours après le creux.", source: [['OMS, 11 mars 2020', 'https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020']]},
+  {nom: '2021', de: '2021-01-01', a: '2022-01-31', titre: 'Deux sommets, un creux entre les deux', texte: "Après −53 %, le prix est reparti vers un nouveau sommet sans que le MVRV passe sous 1. Attendre un MVRV sous 1 aurait fait rater la reprise. Pendant la baisse, le 21 mai 2021, la Chine a appelé à réprimer le minage et les échanges de bitcoin.", source: [['CoinDesk, 21 mai 2021', 'https://sg.finance.yahoo.com/news/bitcoin-falls-china-calls-crackdown-151524970.html']]},
+  {nom: '2022-2023', de: '2022-04-01', a: '2023-12-31', titre: 'Fin du bear market de 2022, accumulation, reprise', texte: "Du 18 juin au 7 novembre 2022, le prix est resté entre 18 507 $ et 24 426 $. Puis il a perdu 23 % en deux jours, pendant l'effondrement de la plateforme FTX, en faillite le 11 novembre. Le prix est remonté à 29 913 $ dès le 12 avril 2023, puis n'a plus avancé pendant six mois.", source: [['CFTC, régulateur américain', 'https://www.cftc.gov/PressRoom/SpeechesTestimony/johnsonstatment080824']]},
+  {nom: '2024-2025', de: '2024-01-01', a: '2025-12-31', titre: "Bull market et sommet d'octobre 2025", texte: "Les ETF bitcoin sont autorisés aux États-Unis le 10 janvier 2024, avec un bitcoin à 46 818 $. Il culmine à 124 824 $ le 6 octobre 2025. La tendance était haussière ce jour-là : elle n'a pas prévenu.", source: [['SEC, 10 janvier 2024', 'https://www.sec.gov/newsroom/speeches-statements/gensler-statement-spot-bitcoin-011023']]},
+  {nom: 'Maintenant', de: '2025-09-01', ecrit: '2026-12-25', titre: 'La baisse actuelle', texte: "Le rebond de 2026 est monté jusqu'à 86 521 $ le 4 octobre avant d'échouer. Le 29 octobre, la plateforme Binance s'est fait voler environ 6,3 milliards de dollars, le plus gros vol de l'histoire de la crypto. Début décembre, le prix a chuté brutalement et a touché moins de 41 000 $ en séance. La presse cite des positions à levier liquidées, des sorties des ETF et la peur de l'informatique quantique.", source: [['Tangem', 'https://tangem.com/en-GB/blog/post/binance-hack-2026-how-it-happened/'], ['Crypto Briefing, 5 décembre 2026', 'https://www.cryptobriefing.com/bitcoin-falls-below-41000-first-time-since-2024/']]}];
 let per = 0, pos = null;
-const idx = d => Math.round((Date.parse(d) - Date.parse(H.debut)) / 864e5), dat = i => plus(H.debut, i), signe = i => H.score[i] === null ? null : H.score[i] >= 2 ? 1 : H.score[i] <= -2 ? -1 : 0;
-const scoreTexte = i => H.score[i] === null ? 'absent' : `${sg(H.score[i])}, ${nomVerdict(signe(i)).toLowerCase()}`;
-// Sur téléphone, garde la période choisie au milieu de la rangée.
-const centre = () => { const q = $('periodes'), c = q.children[per]; q.scrollLeft = c.offsetLeft - q.offsetLeft - (q.clientWidth - c.offsetWidth) / 2; };
-function periodes() {
-  $('periodes').replaceChildren(...PERIODES.map((p, i) => { const b = el('button', '', p.nom); b.type = 'button'; b.setAttribute('aria-pressed', i === per); b.onclick = () => { per = i; pos = null; periodes(); histo(); recit(); $('periodes').children[i].focus({preventScroll: true}); centre(); }; return b; }));
-}
+const idx = d => C.idx(H, d), dat = i => C.dat(H, i), top = () => T.sommets.find(s => s.provisoire);
+const tend = i => H.tendance[i] === null ? 'absente' : C.TENDANCE[H.tendance[i]].toLowerCase();
+function periodes() { C.boutons($('periodes'), PERIODES.map(p => p.nom), per, i => { per = i; pos = null; periodes(); histo(); recit(); }); }
 function lecture(i) {
-  const s = H.signes[i], n = [2, 4, 8].filter(k => s & k).length, F = Object.values(FAMILLES);
-  $('lecture').replaceChildren(el('div', 'lu', el('b', '', dol(H.prix[i])), el('span', '', date(dat(i)))), el('span', '', `Score ${scoreTexte(i)}`), el('span', '', H.mvrv[i] === null ? 'MVRV absent' : `MVRV ${dec(H.mvrv[i])}`, s & 1 ? ', zone basse' : ''), el('span', '', `${pl(n, 'signe')} sur 3`),
-    el('span', 'fam', ...F.map((x, k) => { const v = Math.floor(H.familles[i] / 4 ** (F.length - 1 - k)) % 4, b = ['bear', 'neutre', 'bull', 'vide'][v], e = el('span', b, x.nom.split(' ')[0], marque(b), el('span', 'vh', MOT[b])); return e; })));
+  pos = i; const m = H.mvrv[i], c = {freins: H.freins[i], appuis: H.appuis[i], neutres: 1};
+  $('lecture').replaceChildren(el('div', 'lu', el('b', '', dol(H.prix[i])), el('span', '', date(dat(i)))), el('span', '', `Tendance ${tend(i)}`), el('span', '', m === null ? 'MVRV absent' : `MVRV ${C.mvrvTexte(m)}, ${C.VALEUR[C.valeurDe(m)].toLowerCase()}`), el('span', '', `Contexte : ${C.contexteMot(c)}` + (H.absents[i] ? `, ${pl(H.absents[i], 'thème')} sans donnée` : '')));
 }
-const toile = document.createElement('canvas').getContext('2d'), large = t => { toile.font = '600 13px "Instrument Sans", system-ui, sans-serif'; return toile.measureText(t).width; };
 function histo() {
-  const {de, a} = PERIODES[per], i0 = Math.max(0, idx(de)), i1 = Math.min(H.prix.length - 1, a ? idx(a) : H.prix.length - 1), n = i1 - i0, P = H.prix;
-  const boite = $('histo'), W = Math.max(280, boite.clientWidth), petit = W < 720, L = petit ? 62 : 54, DR = W - (petit ? 16 : 8), haut = 16, HT = petit ? 372 : 480, bas = HT - 44;
-  let lo = Infinity, hi = 0; for (let i = i0; i <= i1; i++) { lo = Math.min(lo, P[i]); hi = Math.max(hi, P[i]); }
-  lo *= petit && n > 900 ? .66 : .84; hi *= 1.18; const x = i => L + (i - i0) / n * (DR - L), y = v => haut + Math.log(hi / v) / Math.log(hi / lo) * (bas - haut);
-  const s = document.createElementNS(NS, 'svg'); for (const [k, v] of Object.entries({width: W, height: HT, viewBox: `0 0 ${W} ${HT}`, role: 'img', tabindex: 0, 'aria-label': `Prix du bitcoin du ${date(dat(i0))} au ${date(dat(i1))}, avec le verdict du score. Flèches gauche et droite pour lire une date.`})) s.setAttribute(k, v);
-  // Suites de jours identiques : bandes de zone basse et ruban du verdict.
-  const bandes = (f, fait) => { for (let i = i0; i <= i1; i++) { const v = f(i); let j = i; while (j < i1 && f(j + 1) === v) j++; fait(v, x(i), x(Math.min(j + 1, i1))); i = j; } };
-  bandes(i => H.signes[i] & 1, (v, g, d) => v && sv(s, 'rect', {x: g, width: Math.max(1.5, d - g), y: haut, height: bas - haut, fill: 'var(--zone)'}));
-  const pas = hi / lo > 12 ? [1e3, 3e3, 1e4, 3e4, 1e5] : hi / lo > 6 ? [2e3, 5e3, 1e4, 2e4, 5e4, 1e5] : [3e3, 4e3, 6e3, 8e3, 1e4, 15e3, 2e4, 3e4, 4e4, 6e4, 8e4, 1e5, 12e4];
-  for (const v of pas) if (v > lo && v < hi) { sv(s, 'line', {x1: L, x2: DR, y1: y(v), y2: y(v), stroke: 'var(--filet)'}); sv(s, 'text', {x: L - 8, y: y(v) + 4, 'text-anchor': 'end'}, fr(v / 1e3 + ' k$')); }
-  const an = n > 900, k = an ? 12 : n > 500 ? 3 : n > 330 ? 2 : 1, larg = an ? 38 : 76; let dernier = -99;
-  for (let i = i0; i <= i1; i++) { const d = dat(i), X = x(i); if (d.slice(8) !== '01' || (+d.slice(5, 7) - 1) % k) continue; sv(s, 'line', {x1: X, x2: X, y1: bas + 15, y2: bas + 20, stroke: 'var(--neutre)'}); if (X - dernier < larg || X > W - larg / 2 || X < L - (an ? 1 : -14)) continue; dernier = X; sv(s, 'text', {x: X, y: HT - 6, 'text-anchor': 'middle'}, an ? d.slice(0, 4) : MOIS[+d.slice(5, 7) - 1] + ' ' + d.slice(2, 4)); }
-  bandes(signe, (v, g, d) => v !== null && sv(s, 'rect', {x: g, width: Math.max(.6, d - g), y: bas + 2, height: 12, fill: v > 0 ? 'var(--bull)' : v < 0 ? 'var(--bear)' : 'var(--neutre)'}));
-  let m = '', c = '', somme = 0;
-  for (let i = 0; i <= i1; i++) { somme += P[i] - (i >= 200 ? P[i - 200] : 0); if (i < i0) continue; c += (c ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(P[i]).toFixed(1); const v = somme / 200; if (i >= 199 && v > lo && v < hi) m += (m ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }
-  if (m) sv(s, 'path', {d: m, fill: 'none', stroke: 'var(--neutre)', 'stroke-width': 1.5, 'stroke-dasharray': '6 4'});
-  sv(s, 'path', {d: c, fill: 'none', stroke: 'var(--encre)', 'stroke-width': n > 1500 ? petit ? 1.4 : 1.7 : 2.2, 'stroke-linejoin': 'round'});
-  const cur = sv(s, 'line', {y1: haut, y2: bas + 14, stroke: 'var(--encre)', 'stroke-width': 1}), pt = sv(s, 'circle', {r: 5.5, fill: 'var(--encre)', stroke: 'var(--fond)', 'stroke-width': 2});
-  // Repères, sans chevauchement
-  const pris = [], libre = b => b.x0 >= L && b.x1 <= W && b.y0 >= 0 && b.y1 < bas && !pris.some(q => b.x0 < q.x1 && b.x1 > q.x0 && b.y0 < q.y1 && b.y1 > q.y0), dans = e => idx(e.d) >= i0 && idx(e.d) <= i1;
-  for (const e of T ? T.alertes.deux.filter(dans) : []) { const X = x(idx(e.d)), Y = y(P[idx(e.d)]); sv(s, 'path', {d: `M${X - 6.5} ${Y + 19}L${X} ${Y + 8}L${X + 6.5} ${Y + 19}Z`, fill: 'var(--encre)', stroke: 'var(--fond)', 'stroke-width': 1.5, 'paint-order': 'stroke'}); pris.push({x0: X - 7, x1: X + 7, y0: Y + 6, y1: Y + 20}); }
-  for (const e of H.cycles.filter(dans)) {
-    const X = x(idx(e.d)), Y = y(P[idx(e.d)]), bs = e.type === 'creux', v = ent(e.v) + ' $'; sv(s, 'circle', {cx: X, cy: Y, r: 5.5, fill: bs ? 'var(--bull)' : 'var(--bear)', stroke: 'var(--fond)', 'stroke-width': 2}); pris.push({x0: X - 6, x1: X + 6, y0: Y - 6, y1: Y + 6});
-    pose: for (const t of petit && an ? [v] : [(e.confirme ? bs ? 'creux ' : 'sommet ' : bs ? 'plus bas ' : 'plus haut ') + v, v]) { const l = large(fr(t)) + 4, g = Math.max(L + 2, Math.min(W - l - (petit ? 8 : 0), X - l / 2)); for (const [x0, b] of [[g, Y + (bs ? 22 : -11)], [X + 9, Y + 5], [X - l - 9, Y + 5], [g, Y + (bs ? 38 : -27)]]) { const r = {x0, x1: x0 + l, y0: b - 12, y1: b + 3}; if (libre(r)) { sv(s, 'text', {x: x0 + l / 2, y: b, 'text-anchor': 'middle', class: 'fort'}, fr(t)); pris.push(r); break pose; } } }
-  }
-  const va = i => { pos = Math.max(i0, Math.min(i1, i)); cur.setAttribute('x1', x(pos)); cur.setAttribute('x2', x(pos)); pt.setAttribute('cx', x(pos)); pt.setAttribute('cy', y(P[pos])); lecture(pos); };
-  s.onpointermove = s.onpointerdown = e => va(i0 + Math.round((e.clientX - s.getBoundingClientRect().left - L) / (DR - L) * n));
-  s.onkeydown = e => { const p = {ArrowLeft: -1, ArrowRight: 1, PageUp: -30, PageDown: 30}[e.key]; if (p) { e.preventDefault(); va(pos + p); } };
-  boite.replaceChildren(s); va(pos ?? i1);
+  const {de, a} = PERIODES[per], i0 = Math.max(0, idx(de)), i1 = Math.min(H.prix.length - 1, a ? idx(a) : H.prix.length - 1);
+  C.graphePrix($('histo'), H, {i0, i1, pos, nom: 'Prix du bitcoin', zone: i => H.mvrv[i] !== null && H.mvrv[i] < REGLAGES.mvrvBas, va: lecture});
 }
-// Les étapes d'une période, dans l'ordre : ce qui s'est passé, et ce que disait le panel.
+// Les étapes d'une période, dans l'ordre : ce qui s'est passé, et ce que disait la tendance.
 function etapes({de, a}) {
-  const L = [], top = chuteEnCours(), add = (d, nom, repere) => { if (d >= de && (!a || d <= a)) L.push([d, nom, repere]); };
+  const L = [], t0 = top(), add = (d, nom, repere) => { if (d >= de && (!a || d <= a)) L.push([d, nom, repere]); };
   for (const c of T.creux) {
-    if (c.zone) { add(c.zone.d, 'Entrée en zone basse', c.zone.avance > 0 ? `encore ${pc(c.zone.restait)} avant le ${c.provisoire ? 'plus bas actuel' : 'creux'}` : c.zone.fin === H.fin ? 'toujours en cours' : 'au moment du creux'); if (c.zone.fin < H.fin) add(c.zone.fin, 'Sortie de la zone basse', `après ${pl(c.zone.jours, 'jour')} dedans`); }
-    add(c.creux, c.provisoire ? "Plus bas pour l'instant" : 'Creux', `${pc(c.chute)} depuis le sommet`);
-    if (c.double) add(c.double.d, 'Prix doublé', `${pl(c.double.jours, 'jour')} après le creux`);
-    if (c.verdict === -1 && c.sortieBaissier) add(c.sortieBaissier.d, 'Fin du verdict baissier', `${pc(c.sortieBaissier.hausse)} depuis le creux`);
-    if (c.haussier?.jours) add(c.haussier.d, 'Verdict haussier', `${pc(c.haussier.hausse)} depuis le creux`);
+    if (c.zone) { add(c.zone.d, 'MVRV sous 1', c.zone.avance > 0 ? `encore ${pc(c.zone.restait)} avant le ${c.provisoire ? 'plus bas actuel' : 'creux'}` : c.zone.fin === H.fin ? 'toujours en cours' : 'au moment du creux'); if (c.zone.fin < H.fin) add(c.zone.fin, 'Dernier jour sous 1', `après ${pl(c.zone.jours, 'jour')} dessous`); }
+    add(c.creux, c.provisoire ? "Plus bas pour l'instant" : 'Creux', `${pc(c.chute)} depuis le sommet`); if (c.double) add(c.double.d, 'Prix doublé', `${pl(c.double.jours, 'jour')} après le creux`);
   }
-  for (const [n, l] of [[2, T.alertes.deux], [3, T.alertes.trois]]) for (const x of l) add(x.d, `${n} signes sur 3 s'allument`, [x.a180 === null ? '' : `${pc(x.a180)} en 180 jours`, x.a180 === null || top && x.d > top.sommet ? `${pc(x.actuel)} aujourd'hui` : ''].filter(Boolean).join(', '));
-  for (const t of T.sommets) {
-    add(t.sommet, 'Sommet', `suivi de ${pc(t.chuteFinale)}` + (t.provisoire ? " pour l'instant" : ''));
-    if (t.finHaussier) add(t.finHaussier.d, 'Fin du verdict haussier', `${pc(t.finHaussier.perdu)} depuis le sommet`);
-    if (t.baissier) add(t.baissier.d, 'Verdict baissier', `${pc(t.baissier.perdu)} depuis le sommet`);
-  }
+  for (const t of T.sommets) add(t.sommet, 'Sommet', `suivi de ${pc(t.chuteFinale)}` + (t.provisoire ? " pour l'instant" : ''));
+  for (const p of T.passages.liste) { add(p.d, 'Tendance haussière', p.fin ? `${pc(p.evolution)} jusqu'à la fin` : 'toujours en cours'); if (p.fin) add(p.fin, 'Tendance baissière', p.evolution < 0 ? 'faux départ' : `${pc(p.evolution)} depuis le passage à la hausse`); }
   return L.sort((p, q) => p[0] < q[0] ? -1 : p[0] > q[0] ? 1 : 0);
 }
-const tableau = (tetes, lignes, c = '') => el('table', c, el('thead', '', el('tr', '', ...tetes.map(h => { const x = el('th', '', h); x.scope = 'col'; return x; }))), el('tbody', '', ...lignes.map(l => el('tr', '', ...l.map((c, i) => { const d = el('td', '', c); d.dataset.l = fr(tetes[i]); return d; })))));
-const pli = (titre, t) => { const d = el('details', 'pli', el('summary', '', titre), el('div', '', t)); d.open = innerWidth >= 720; return d; };
 function recit() {
   if (!T) return; const p = PERIODES[per];
   if (per) {
-    const t = el('p', '', p.texte); if (p.source) { const a = el('a', '', p.source[0]); a.href = p.source[1]; a.target = '_blank'; a.rel = 'noopener'; t.append(' Source\u00a0: ', a, '.'); }
-    return $('recit').replaceChildren(el('div', 'duo', el('div', '', el('h3', '', p.titre), t), tableau(['Étape', 'Date', 'Prix', 'Repère', 'Score ce jour-là'], etapes(p).map(([d, nom, repere]) => [nom, date(d), dol(H.prix[idx(d)]), repere, scoreTexte(idx(d))]), 'etapes')));
+    const t = el('p', '', p.texte, ...(p.source ? [' Source : ', p.source.flatMap(([n, u], i) => [i ? ', ' : '', lien(n, u)]), '.'] : [])), age = p.ecrit ? Math.round((Date.now() - Date.parse(p.ecrit)) / 864e5) : 0;
+    return $('recit').replaceChildren(el('div', 'duo', el('div', '', el('h3', '', p.titre), t, p.ecrit ? el('p', 'sous', `Texte écrit à la main le ${date(p.ecrit)}.` + (age > 30 ? ` Il a ${age} jours : des événements récents manquent sans doute.` : '')) : null), tableau(['Étape', 'Date', 'Prix', 'Repère', 'Tendance ce jour-là'], etapes(p).map(([d, nom, repere]) => [nom, date(d), dol(H.prix[idx(d)]), repere, tend(idx(d))]), 'etapes')));
   }
-  const mv = Object.fromEntries(T.mvrv.map(x => [x.d, x.mvrv])), C = T.creux, sur = C.filter(c => !c.provisoire), prov = C.find(c => c.provisoire), z = sur.filter(c => c.zone), sans = sur.filter(c => !c.zone), grands = sur.filter(c => c.chute <= -70), an = c => c.creux.slice(0, 4);
+  const mv = Object.fromEntries(T.mvrv.map(x => [x.d, x.mvrv])), M = T.creux, sur = M.filter(c => !c.provisoire), prov = M.find(c => c.provisoire), z = sur.filter(c => c.zone), sans = sur.filter(c => !c.zone), grands = sur.filter(c => c.chute <= -70), an = c => c.creux.slice(0, 4);
   $('recit').replaceChildren(el('div', 'duo', el('h3', '', 'Ce que montrent les cycles passés'), el('ul', 'points',
-    el('li', '', el('b', '', 'Un prix calme ne prouve pas que le creux est fait. '), "En 2018, il est resté 69 jours entre 6 159 $ et 6 741 $, puis il a perdu la moitié en un mois. En 2022, 143 jours entre 18 507 $ et 24 426 $, puis 23 % de moins en deux jours. La vraie accumulation ne se reconnaît qu'après."),
-    el('li', '', el('b', '', "Aucun cycle n'a ressemblé au précédent. "), `Jours passés en zone basse : ${z.map(c => `${c.zone.jours} autour du creux de ${an(c)}`).join(', ')}.` + (sans.length ? ` En ${sans.map(an).join(' et ')}, elle n'a pas été atteinte, et le prix est quand même reparti.` : '')),
-    prov && grands.length && prov.chute > Math.max(...grands.map(c => c.chute)) ? el('li', '', el('b', '', 'La baisse actuelle est moins profonde que les grandes précédentes. '), `${pc(prov.chute)} pour l'instant, contre ${grands.map(c => `${pc(c.chute)} en ${an(c)}`).join(' et ')}. Cela ne veut pas dire qu'elle ira aussi loin, mais rien ne l'exclut.`) : null)),
-    el('div', 'plis', pli('Les creux comparés', tableau(['Creux', 'Chute', 'Durée de la baisse', 'MVRV', 'Score ce jour-là', '2 signes sur 3', 'Prix doublé'], C.map(c => [`${jour(c.creux, 1)}, ${dol(c.prix)}` + (c.provisoire ? ' (provisoire)' : ''), pc(c.chute), pl(c.duree, 'jour'), dec(mv[c.creux] ?? c.mvrv), sg(c.score), c.deux ? (c.deux.jours ? `${pl(c.deux.jours, 'jour')} après, à ${pc(c.deux.hausse)}` : 'déjà allumés') : 'pas encore', c.double ? `${pl(c.double.jours, 'jour')} après` : 'pas encore']))),
-      pli('Les sommets comparés', tableau(['Sommet', 'MVRV', 'Score ce jour-là', 'Fin du verdict haussier', 'Chute finale'], T.sommets.map(s => [`${jour(s.sommet, 1)}, ${dol(s.prix)}`, dec(mv[s.sommet] ?? s.mvrv), sg(s.score), s.finHaussier ? `${pl(s.finHaussier.jours, 'jour')} après, à ${pc(s.finHaussier.perdu)}` : 'aucune', pc(s.chuteFinale) + (s.provisoire ? " pour l'instant" : '')])))));
+    point('Un prix calme ne prouve pas que le creux est fait.', "En 2018, il est resté 69 jours entre 6 159 $ et 6 741 $, puis il a perdu la moitié en un mois. En 2022, 143 jours entre 18 507 $ et 24 426 $, puis 23 % de moins en deux jours. La vraie accumulation ne se reconnaît qu'après."),
+    point("Aucun cycle n'a ressemblé au précédent.", `Jours passés avec un MVRV sous 1 : ${z.map(c => `${c.zone.jours} autour du creux de ${an(c)}`).join(', ')}.` + (sans.length ? ` En ${sans.map(an).join(' et ')}, il n'est pas descendu sous 1, et le prix est quand même reparti.` : '')),
+    prov && grands.length && prov.chute > Math.max(...grands.map(c => c.chute)) ? point('La baisse actuelle est moins profonde que les grandes précédentes.', `${pc(prov.chute)} pour l'instant, contre ${grands.map(c => `${pc(c.chute)} en ${an(c)}`).join(' et ')}. Cela ne veut pas dire qu'elle ira aussi loin, mais rien ne l'exclut.`) : null)),
+    el('div', 'plis', pli('Les creux comparés', tableau(['Creux', 'Chute', 'Durée de la baisse', 'MVRV', 'Prix doublé', 'Tendance haussière'], M.map(c => [`${jour(c.creux, 1)}, ${dol(c.prix)}` + (c.provisoire ? ' (provisoire)' : ''), pc(c.chute), pl(c.duree, 'jour'), dec(mv[c.creux] ?? c.mvrv), c.double ? `${pl(c.double.jours, 'jour')} après` : 'pas encore', c.bascule ? `${pl(c.bascule.jours, 'jour')} après, à ${pc(c.bascule.hausse)}` : 'pas encore']))),
+      pli('Les sommets comparés', tableau(['Sommet', 'MVRV', 'Tendance baissière', 'Chute finale'], T.sommets.map(s => [`${jour(s.sommet, 1)}, ${dol(s.prix)}`, dec(mv[s.sommet] ?? s.mvrv), s.bascule ? `${pl(s.bascule.jours, 'jour')} après, à ${pc(s.bascule.perdu)}` : 'pas encore', pc(s.chuteFinale) + (s.provisoire ? " pour l'instant" : '')])))));
 }
 
 /* ---------- Test ---------- */
+const etendue = l => `${Math.min(...l)} à ${Math.max(...l)}`, x2 = v => '×' + (v >= 100 ? ent(v) : dec(v));
 function resultats() {
-  const u = T.suites[180], g = [['Verdict baissier', 'baissier'], ['Verdict mitigé', 'mitige'], ['Verdict haussier', 'haussier'], ['Zone basse', 'zone'], ["N'importe quel jour", 'tous']];
-  const C = {baissier: 'bear', mitige: 'neutre', haussier: 'bull', zone: 'encre', tous: 'pale'}, M = g.map(([, k]) => u[k].mediane), bas = Math.min(0, ...M), etendue = Math.max(0, ...M) - bas || 1, part = v => `calc((100% - 74px) * ${(v / etendue).toFixed(4)})`;
-  const barre = k => { const v = u[k].mediane, i = el('i', C[k] + (v < 0 ? ' moins' : '')); i.style.width = part(Math.abs(v)); i.style.marginLeft = part(Math.min(0, v) - bas); return el('div', 'barre', i, el('b', '', pc(v))); };
-  $('suites').replaceChildren(el('h3', '', 'Le prix 180 jours plus tard'), tableau(['Ce jour-là', 'Évolution médiane', 'Part de hausses', 'Jours observés'], g.map(([n, k]) => [n, barre(k), u[k].gagnants + ' %', ent(u[k].jours)]), 'barres'));
-  const st = T.strategies.tout, f = [['Garder du bitcoin', 'garder'], ['Suivre la moyenne 200 jours seule', 'moyenne'], ['Investi, sauf verdict baissier', 'saufBaissier'], ['Investi seulement si haussier', 'siHaussier']];
-  $('strategies').replaceChildren(tableau(['Façon de faire', '1 000 $ de 2018 deviennent', 'Pire chute en route', 'Ordres'], f.map(([n, k]) => [n, dol(st[k].multiple * 1000), pc(st[k].chute), ent(st[k].ordres)])));
-  if (innerWidth >= 720) $('strategies').closest('details').open = true;
-  const sb = T.sensibilite.map(x => x.saufBaissier.multiple), p = T.sommets.map(s => s.finHaussier?.perdu).filter(x => x !== undefined).map(Math.abs), A = T.strategies['2018-2021'];
-  $('conclusions').replaceChildren(
-    el('li', '', el('b', '', 'Le score ne prévoit pas la suite. '), `180 jours après un verdict baissier, le prix avait fait ${pc(u.baissier.mediane)} (médiane), contre ${pc(u.haussier.mediane)} après un verdict haussier. Un score capable de prévoir aurait donné l'inverse.`),
-    el('li', '', el('b', '', 'Le suivre a rapporté plus que garder, mais ce peut être de la chance. '), `Investi sauf verdict baissier, 1 000 $ de 2018 deviennent ${dol(st.saufBaissier.multiple * 1000)}, contre ${dol(st.garder.multiple * 1000)} en gardant. Les mêmes décisions décalées au hasard font aussi bien ${T.hasard.saufBaissier} fois sur 100. Et de 2018 à 2021, il a fait moins bien que garder (×${dec(A.saufBaissier.multiple)} contre ×${dec(A.garder.multiple)}).`),
-    el('li', '', el('b', '', 'Il ne prévient pas des sommets. '), `Il était à ${[...new Set(T.sommets.map(s => sg(s.score)))].join(' ou ')} à chacun des ${T.sommets.length} sommets. Il a quitté « haussier » après une perte de ${Math.min(...p)} à ${Math.max(...p)} %.`),
-    el('li', '', el('b', '', 'La zone basse est le signe le plus intéressant. '), `Dans cette zone, le prix a fait ${pc(u.zone.mediane)} en 180 jours (médiane). Placée au hasard, elle fait aussi bien ${T.hasard.zone < 1 ? "moins d'une fois" : 'environ ' + Math.round(T.hasard.zone) + ' fois'} sur 100. Mais ces ${ent(u.zone.jours)} jours viennent de quelques baisses seulement, et le MVRV est connu justement parce qu'il a bien marqué les anciens creux.`),
-    el('li', '', el('b', '', 'Les réglages changent beaucoup le résultat. '), `Selon la variante, 1 000 $ deviennent entre ${dol(Math.min(...sb) * 1000)} et ${dol(Math.max(...sb) * 1000)}. Certaines variantes font mieux que les règles du panel. Les choisir après coup serait de la suroptimisation, donc les règles n'ont pas bougé.`));
+  const S = T.sommets.filter(s => s.bascule), K = T.creux.filter(c => !c.provisoire && c.bascule), P = T.passages, h = T.hasard, d = T.departs, z = T.zone, zero = h.bas < 0 && h.haut > 0, V = T.sensibilite, A = T.avant2018;
+  $('resultats').replaceChildren(el('ul', 'points',
+    point('La tendance arrive en retard.', `Après les ${S.length} sommets, elle est devenue baissière ${etendue(S.map(s => s.bascule.jours))} jours plus tard, quand le prix avait déjà perdu ${etendue(S.map(s => Math.abs(s.bascule.perdu)))} %. Après les ${K.length} creux, elle est devenue haussière ${etendue(K.map(c => c.bascule.jours))} jours plus tard, à ${etendue(K.map(c => c.bascule.hausse))} % au-dessus du plus bas.`),
+    point('Elle se trompe souvent.', `Elle est devenue haussière ${P.finis} fois, puis de nouveau baissière. Dans ${P.faux} cas sur ${P.finis}, le prix avait baissé entre les deux : un faux départ. Elle change de sens ${dec(P.parAn, 1)} fois par an environ.`),
+    point(zero ? 'La suivre au lieu de garder du bitcoin : le test ne permet pas de conclure.' : 'La suivre au lieu de garder du bitcoin : un écart que le hasard explique mal, sur ce passé.', `Écart moyen : ${h.ecart >= 0 ? '+' : '−'}${pl(Math.abs(h.ecart), 'point')} par an. Mais en recomposant ce passé au hasard, l'écart va de ${sg(h.bas)} à ${sg(h.haut)} points dans 90 % des cas.` + (zero ? ' Zéro est dedans.' : ''))),
+    el('div', 'tableau', el('h4', '', 'Le résultat dépend surtout de la date de départ'), tableau(['Départ', 'Garder', 'Pire chute', 'Suivre la tendance', 'Pire chute en suivant', 'Ordres'], d.map(x => [`1er janvier ${x.de.slice(0, 4)}`, x2(x.garder.multiple), pc(x.garder.chute), x2(x.suivre.multiple), pc(x.suivre.chute), ent(x.suivre.ordres)])),
+      el('p', 'sous apres', `×2 veut dire que la mise double. Décision à la clôture du dimanche, ordre à la clôture du lundi, 0,5 % de coût par ordre (frais, écart achat-vente, glissement), hors impôts.`)),
+    el('div', 'tableau', el('h4', '', 'Après chaque passage du MVRV sous 1'), tableau(['Date', 'Prix', 'Encore perdu ensuite', '180 jours après', '1 an après'], z.entrees.map(e => [date(e.d), dol(e.prix), e.a365 === null ? 'trop tôt' : pc(e.pire), e.a180 === null ? 'trop tôt' : pc(e.a180), e.a365 === null ? 'trop tôt' : pc(e.a365)]))),
+    el('ul', 'points',
+      point('Un prix bas peut encore baisser.', `180 jours après, le bitcoin était plus haut ${z.a180.hausses} fois sur ${z.a180.cas}, avec une médiane de ${pc(z.a180.mediane)}. Un an après, ${z.a365.hausses} fois sur ${z.a365.cas}. C'est trop peu de cas pour en faire une règle, et le MVRV est connu justement parce qu'il a bien marqué ces creux.`),
+      point('Ce que cette page affichait avant était trompeur.', "Elle annonçait +72 % en 180 jours pour cette même zone. Ce chiffre comptait chaque jour passé dedans, donc surtout quelques longs séjours. Le tableau compte chaque entrée une seule fois."),
+      point('Des signes plus rapides existent, mais ils se trompent plus.', '12 ont été testés : moyenne 50 jours, mineurs, financement, solde des plateformes, etc. Aucun n\'était à la fois plus tôt et aussi fiable. ', lien('Tableau complet', 'https://github.com/lazyylz/panel-crypto/blob/main/TEST.md#résultats-de-la-deuxième-question-24-décembre-2026'), '.')),
+    pli('Avec d\'autres réglages, et avant 2018', el('p', '', `Depuis 2018, suivre la tendance donne ${x2(d[0].suivre.multiple)}. En changeant un seul réglage, le résultat va de ${x2(Math.min(...V.map(v => v.multiple)))} à ${x2(Math.max(...V.map(v => v.multiple)))} : il est instable. Le dimanche a été choisi avant ce calcul, et n'a pas été changé après.`), el('div', 'tableau', tableau(['Réglage', 'Résultat', 'Pire chute', 'Ordres'], [['règle de la page', d[0].suivre], ...V.map(v => [v.nom, v])].map(([n, v]) => [n, x2(v.multiple), pc(v.chute), ent(v.ordres)]))),
+      el('p', 'apres', `De 2011 à 2017, période à part : la tendance était baissière ${A.accord.baisses} % des jours de grande baisse et haussière ${A.accord.hausses} % des jours de hausse. Suivre et garder ont fini presque au même point (${x2(A.suivre.multiple)} et ${x2(A.garder.multiple)}), avec ${A.passages.faux} faux départs sur ${A.passages.finis}. Ces multiples énormes viennent d'un bitcoin parti de moins de 1 $ : ils ne se reproduiront pas.`)));
 }
 
 /* ---------- ETF ---------- */
 function etf() {
+  if (!D.etf.length) { $('etf').textContent = 'Donnée absente.'; return; }
   const R = D.etf.filter(r => r.date > plus(D.genere.slice(0, 10), -30)).map(r => ({d: r.date, v: r.flux_musd})), g = $('etf');
   $('cumul').textContent = `Du ${jour(R[0].d)} au ${jour(R[R.length - 1].d, 1)} : ${sg(R.reduce((s, r) => s + r.v, 0))} M$.`;
   const petit = g.clientWidth < 720, W = Math.max(260, g.clientWidth), DR = W - (petit ? 16 : 0), h = petit ? 280 : 340, L = petit ? 62 : 54, lo = Math.floor(Math.min(0, ...R.map(r => r.v)) / 200) * 200, hi = Math.ceil(Math.max(0, ...R.map(r => r.v)) / 200) * 200 || 200, y = v => 8 + (hi - v) / (hi - lo) * (h - 38), w = (DR - L) / R.length, e = Math.min(24, w * .76);
-  const s = document.createElementNS(NS, 'svg'); for (const [k, v] of Object.entries({width: W, height: h, viewBox: `0 0 ${W} ${h}`, role: 'img', 'aria-label': 'Flux nets quotidiens des ETF bitcoin américains'})) s.setAttribute(k, v);
+  const s = sv(null, 'svg', {width: W, height: h, viewBox: `0 0 ${W} ${h}`, role: 'img', 'aria-label': 'Flux nets quotidiens des ETF bitcoin américains'});
   const pas = hi - lo > 1600 ? 400 : 200; for (let t = Math.ceil(lo / pas) * pas; t <= hi; t += pas) { sv(s, 'line', {x1: L, x2: DR, y1: y(t), y2: y(t), stroke: t ? 'var(--filet)' : 'var(--encre)'}); sv(s, 'text', {x: L - 8, y: y(t) + 4, 'text-anchor': 'end'}, t ? sg(t) : '0'); }
   const k = Math.ceil(R.length / Math.max(2, Math.floor((DR - L) / 72)));
   const bars = R.map((r, i) => { if (i % k === 0) sv(s, 'text', {x: Math.max(L + 22, Math.min(DR - 24, L + w * (i + .5))), y: h - 4, 'text-anchor': 'middle'}, jour(r.d)); const x = L + w * (i + .5) - e / 2, z = y(0), b = y(r.v), q = Math.min(4, e / 2, Math.abs(b - z)), c = r.v < 0 ? -q : q; // coins arrondis au bout de la barre seulement
@@ -486,21 +219,13 @@ function etf() {
 }
 
 /* ---------- Chargement ---------- */
-const json = async f => { const r = await fetch(`data/${f}.json?t=${Math.floor(Date.now() / 6e4)}`); if (!r.ok) throw Error(f); return r.json(); };
+function haute() { const t = T && top(), fin = H.prix.length - 1, s = t && fin - idx(t.sommet) >= 90; C.courbeHaute(H, s ? idx(t.sommet) : Math.max(0, fin - 365), s ? 'sommet du ' : 'le ', 'Prix du bitcoin'); }
 async function charge() {
-  try { const d = await json('live'); if (D?.genere === d.genere && H) return; D = d; haut(); etf(); if (T) signes(); } catch (e) { console.error(e); if (!D) $('maj').textContent = "Les données n'ont pas pu être chargées. Recharge la page."; return; }
-  try { [H, T] = await Promise.all([json('historique'), json('test')]); courbe(); periodes(); histo(); recit(); resultats(); } catch (e) { console.error(e); if (!H) { $('histo').textContent = "L'historique n'a pas pu être chargé."; $('courbe').style.display = $('bouts').style.display = 'none'; } }
-  signes();
+  try { const d = await json('live'); if (D?.genere === d.genere && H) return; D = d; haut(); etf(); } catch (e) { console.error(e); if (!D) $('maj').textContent = "Les données n'ont pas pu être chargées. Recharge la page."; return; }
+  try { [H, T] = await Promise.all([json('historique'), json('test')]); haute(); periodes(); histo(); recit(); resultats(); haut(); } catch (e) { console.error(e); if (!H) { $('histo').replaceChildren(C.el('p', 'echec', "L'historique n'a pas pu être chargé. Recharge la page.")); $('resultats').replaceChildren(C.el('p', 'echec', "Le test n'a pas pu être chargé. Recharge la page.")); $('courbe').style.display = $('bouts').style.display = 'none'; } }
 }
-async function btc() {
-  try { const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur&include_24hr_change=true'); if (!r.ok) throw 0; const b = (await r.json()).bitcoin; $('btc').replaceChildren(el('span', 'd-nom', 'Bitcoin en direct'), el('b', '', ent(b.eur) + ' €'), el('span', 'd-sub', `${sg(b.eur_24h_change)} % en 24 h, CoinGecko, ${new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}`)); }
-  catch { if (!$('btc').hasChildNodes()) $('btc').append(el('span', '', 'Prix du bitcoin en direct indisponible pour le moment.')); }
-}
-charge(); btc(); setInterval(charge, 6e5); setInterval(btc, 12e4);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { charge(); btc(); } });
-let l = innerWidth; addEventListener('resize', () => { if (innerWidth !== l) { l = innerWidth; if (D) etf(); if (H) { histo(); centre(); } } });
-document.fonts?.ready.then(() => { if (H) histo(); });
-// Section en cours, dans la barre du haut
-const liens = [...document.querySelectorAll('.aller a')], vue = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting) liens.forEach(a => a.toggleAttribute('data-ici', a.hash === '#' + e.target.id)); }), {rootMargin: '-30% 0px -65% 0px'});
-liens.forEach(a => vue.observe($(a.hash.slice(1))));
+const prix = () => C.direct('bitcoin', 'Bitcoin');
+charge(); prix(); setInterval(charge, 6e5); setInterval(prix, 12e4);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { charge(); prix(); } });
+C.redessine(() => { if (D) etf(); if (H) { histo(); C.centre($('periodes')); } }); C.suivreSections();
 </script></body></html>
