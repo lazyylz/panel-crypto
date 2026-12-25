@@ -1,32 +1,45 @@
 {
- "genere": "2026-12-25T22:34:55.649Z",
- "themes": [
-  {
-   "id": "prix",
-   "famille": "prix",
-   "mode": "auto",
-   "theme": "Tendance du bitcoin",
-   "regle": "Bull si le bitcoin clôture au-dessus de sa moyenne des 200 derniers jours. Bear s'il clôture dessous.",
-   "source1": "Coin Metrics",
-   "url1": "https://charts.coinmetrics.io/crypto-data/",
-   "source2": "",
-   "url2": "",
-   "valeur": "−28,2 %",
-   "libelle": "écart du bitcoin avec son prix moyen des 200 derniers jours",
-   "pourquoi": "Clôture à 49 215 $ le 24 décembre 2026, pour une moyenne de 68 505 $. Ce repère de tendance longue confirme un retournement, il ne l'annonce pas.",
-   "bascule": "Une clôture au-dessus de la moyenne (68 505 $ aujourd'hui).",
-   "biais": "bear",
+ "version": "3.0",
+ "genere": "2026-12-25T22:49:44.148Z",
+ "tendance": {
+  "d": "2026-12-20",
+  "avis": -1,
+  "prix": 46324.2614836236,
+  "moyenne": 68801.41987178978,
+  "ecart": -32.66961413013273,
+  "depuis": "2026-11-15",
+  "jour": {
+   "d": "2026-12-24",
    "avis": -1,
-   "date": "2026-12-24",
-   "verifie": "2026-12-25T22:34:55.649Z",
-   "expire": "2026-12-29"
+   "prix": 49214.5973543834,
+   "moyenne": 68505.36555522407,
+   "ecart": -28.15949968953869
   },
+  "statut": "ok",
+  "verifie": "2026-12-25T22:49:44.148Z",
+  "expire": "2026-12-29"
+ },
+ "valorisation": {
+  "etat": "basse",
+  "d": "2026-12-24",
+  "mvrv": 0.9952852310025226,
+  "statut": "ok",
+  "verifie": "2026-12-25T22:49:44.148Z",
+  "expire": "2026-12-29"
+ },
+ "contexte": {
+  "freins": 5,
+  "neutres": 2,
+  "appuis": 0,
+  "absents": []
+ },
+ "themes": [
   {
    "id": "inflation",
    "famille": "economie",
    "mode": "auto",
    "theme": "Inflation américaine",
-   "regle": "Bear si l'inflation sous-jacente sur 1 an dépasse 3 % ou a pris au moins 0,2 point en 3 mois. Bull si elle est sous 2,5 % et recule. Sinon neutre.",
+   "regle": "Frein si l'inflation sous-jacente sur 1 an dépasse 3 % ou a pris au moins 0,2 point en 3 mois. Appui si elle est sous 2,5 % et recule. Sinon neutre.",
    "source1": "BLS, via la Fed de Saint-Louis",
    "url1": "https://fred.stlouisfed.org/series/CPILFENS",
    "source2": "BLS (officiel)",
@@ -35,10 +48,10 @@
    "libelle": "inflation sous-jacente (hors énergie et alimentation) sur 1 an, novembre 2026",
    "pourquoi": "Elle était à 2,4 % trois mois plus tôt. L'inflation totale est à 3,7 %. Plus elle résiste, moins la Fed peut baisser ses taux.",
    "bascule": "Un recul sur plusieurs mois.",
-   "biais": "bear",
    "avis": -1,
    "date": "2026-11-01",
-   "verifie": "2026-12-25T22:34:55.649Z",
+   "statut": "ok",
+   "verifie": "2026-12-25T22:49:44.148Z",
    "expire": "2027-01-04"
   },
   {
@@ -46,7 +59,7 @@
    "famille": "economie",
    "mode": "auto",
    "theme": "Emploi américain",
-   "regle": "Bear si le chômage est au moins 0,5 point au-dessus de son plus bas sur 12 mois. Bull si 50 000 à 200 000 emplois sont créés et que le chômage ne monte pas. Sinon neutre.",
+   "regle": "Frein si le chômage est au moins 0,5 point au-dessus de son plus bas sur 12 mois. Appui si 50 000 à 200 000 emplois sont créés et que le chômage ne monte pas. Sinon neutre.",
    "source1": "BLS, via la Fed de Saint-Louis",
    "url1": "https://fred.stlouisfed.org/series/PAYEMS",
    "source2": "BLS (officiel)",
@@ -55,10 +68,10 @@
    "libelle": "emplois sur un mois, novembre 2026, chômage à 4,0 %",
    "pourquoi": "Le plus bas du chômage sur 12 mois est de 4,0 %. Des embauches qui calent peuvent freiner la Fed, mais un chômage qui grimpe annonce souvent un marché qui fuit le risque.",
    "bascule": "Le prochain rapport mensuel.",
-   "biais": "neutre",
    "avis": 0,
    "date": "2026-11-01",
-   "verifie": "2026-12-25T22:34:55.649Z",
+   "statut": "ok",
+   "verifie": "2026-12-25T22:49:44.148Z",
    "expire": "2027-01-04"
   },
   {
@@ -66,7 +79,7 @@
    "famille": "economie",
    "mode": "auto",
    "theme": "Décisions de la Fed",
-   "regle": "Bear si le dernier changement de taux, dans les 6 derniers mois, est une hausse. Bull si c'est une baisse. Neutre sans changement depuis 6 mois.",
+   "regle": "Frein si le dernier changement de taux, dans les 6 derniers mois, est une hausse. Appui si c'est une baisse. Neutre sans changement depuis 6 mois.",
    "source1": "Fed, via la Fed de Saint-Louis",
    "url1": "https://fred.stlouisfed.org/series/DFEDTARU",
    "source2": "",
@@ -75,10 +88,10 @@
    "libelle": "taux directeur, relevé de 0,25 point, en vigueur depuis le 10 décembre 2026",
    "pourquoi": "La banque centrale américaine a durci sa politique. L'argent plus cher pèse sur les actifs risqués.",
    "bascule": "Une baisse de taux, ou 6 mois sans hausse.",
-   "biais": "bear",
    "avis": -1,
    "date": "2026-12-25",
-   "verifie": "2026-12-25T22:34:55.649Z",
+   "statut": "ok",
+   "verifie": "2026-12-25T22:49:44.148Z",
    "expire": "2027-01-04"
   },
   {
@@ -86,7 +99,7 @@
    "famille": "economie",
    "mode": "auto",
    "theme": "Taux et liquidité",
-   "regle": "Bear si le 10 ans dépasse 4,5 % sans avoir perdu 0,25 point en 30 jours. Bull s'il a perdu 0,25 point et que le bilan de la Fed grossit sur 3 mois. Sinon neutre.",
+   "regle": "Frein si le 10 ans dépasse 4,5 % sans avoir perdu 0,25 point en 30 jours. Appui s'il a perdu 0,25 point et que le bilan de la Fed grossit sur 3 mois. Sinon neutre.",
    "source1": "Taux à 10 ans (FRED)",
    "url1": "https://fred.stlouisfed.org/series/DGS10",
    "source2": "Bilan de la Fed (FRED)",
@@ -95,10 +108,10 @@
    "libelle": "taux américain à 10 ans, 22 décembre 2026",
    "pourquoi": "+0,10 point en 30 jours. Plus ce placement sans crypto rapporte, moins le risque attire. Côté liquidité, le bilan de la Fed fait +0,0 % sur 3 mois. C'est une mesure américaine : aucune source publique simple ne donne la liquidité mondiale.",
    "bascule": "Un 10 ans qui repasse sous 4,5 %, ou qui perd 0,25 point en 30 jours.",
-   "biais": "bear",
    "avis": -1,
    "date": "2026-12-22",
-   "verifie": "2026-12-25T22:34:55.649Z",
+   "statut": "ok",
+   "verifie": "2026-12-25T22:49:44.148Z",
    "expire": "2027-01-04"
   },
   {
@@ -106,7 +119,7 @@
    "famille": "tech",
    "mode": "auto",
    "theme": "Bourse tech",
-   "regle": "Bull à moins de 5 % du plus haut sur 1 an. Bear à plus de 10 % dessous. Entre les deux, neutre.",
+   "regle": "Appui à moins de 5 % du plus haut sur 1 an. Frein à plus de 10 % dessous. Entre les deux, neutre.",
    "source1": "Nasdaq (FRED)",
    "url1": "https://fred.stlouisfed.org/series/NASDAQCOM",
    "source2": "",
@@ -114,11 +127,11 @@
    "valeur": "−8,7 %",
    "libelle": "écart du Nasdaq avec son plus haut sur 1 an (6 octobre 2026)",
    "pourquoi": "Clôture à 25 187 points le 24 décembre 2026. La crypto suit souvent la Bourse tech, surtout quand elle baisse.",
-   "bascule": "Au-dessus de 26 220 points : bull. Sous 24 840 : bear.",
-   "biais": "neutre",
+   "bascule": "Au-dessus de 26 220 points : appui. Sous 24 840 : frein.",
    "avis": 0,
    "date": "2026-12-24",
-   "verifie": "2026-12-25T22:34:55.649Z",
+   "statut": "ok",
+   "verifie": "2026-12-25T22:49:44.148Z",
    "expire": "2027-01-04"
   },
   {
@@ -126,19 +139,19 @@
    "famille": "argent",
    "mode": "auto",
    "theme": "Flux des ETF bitcoin",
-   "regle": "Bear si plus de 500 M$ sont sortis en 30 jours glissants. Bull si plus de 500 M$ sont entrés. Entre les deux, neutre.",
+   "regle": "Frein si plus de 500 M$ sont sortis en 30 jours glissants. Appui si plus de 500 M$ sont entrés. Entre les deux, neutre.",
    "source1": "Bitcoin News Office (données Farside)",
    "url1": "https://bitcoinnewsoffice.com/etf-flows/",
    "source2": "Farside",
    "url2": "https://farside.co.uk/btc/",
    "valeur": "−2,5 Md$",
    "libelle": "sorties nettes sur 30 jours glissants, ETF bitcoin américains",
-   "pourquoi": "Ces fonds cotés détiennent du bitcoin : quand les clients sortent, les fonds en vendent. Dernière séance, le 24 décembre 2026 : +281,7 M$.",
+   "pourquoi": "Ces fonds cotés détiennent du bitcoin : quand les clients sortent, les fonds en vendent. Dernière séance, le 24 décembre 2026 : +281,7 M$. Contrôle avec Farside impossible aujourd'hui : ces chiffres viennent d'une seule source.",
    "bascule": "Un cumul sur 30 jours qui repasse au-dessus de −500 M$.",
-   "biais": "bear",
    "avis": -1,
    "date": "2026-12-24",
-   "verifie": "2026-12-25T22:34:55.649Z",
+   "statut": "ok",
+   "verifie": "2026-12-25T22:49:44.148Z",
    "expire": "2027-01-03"
   },
   {
@@ -146,27 +159,27 @@
    "famille": "argent",
    "mode": "auto",
    "theme": "Adoption : stablecoins",
-   "regle": "Bull si les stablecoins gagnent plus de 1 % en 30 jours. Bear s'ils perdent plus de 1 %. Entre les deux, neutre.",
+   "regle": "Appui si les stablecoins gagnent plus de 1 % en 30 jours. Frein s'ils perdent plus de 1 %. Entre les deux, neutre.",
    "source1": "DefiLlama",
    "url1": "https://defillama.com/stablecoins",
    "source2": "Blockchain.com",
    "url2": "https://www.blockchain.com/explorer/charts/n-unique-addresses",
-   "valeur": "279 Md$",
-   "libelle": "stablecoins en circulation, −0,98 % sur 30 jours",
-   "pourquoi": "Les stablecoins (jetons calés sur le dollar) sont le cash du marché crypto. Adresses bitcoin utilisées : 547 517 par jour en moyenne sur 7 relevés (+11,6 % par rapport aux 7 d'avant). Elles sont là pour information et ne comptent pas dans l'avis.",
+   "valeur": "278 Md$",
+   "libelle": "stablecoins en circulation, −1,45 % sur 30 jours",
+   "pourquoi": "Les stablecoins (jetons calés sur le dollar) sont le cash du marché crypto. Le site de DefiLlama affiche un total un peu plus bas, sans doute parce qu'il retire des doubles comptes. Adresses bitcoin utilisées : 547 517 par jour en moyenne sur 7 relevés (+11,6 % par rapport aux 7 d'avant). Elles sont là pour information et ne comptent pas dans l'avis.",
    "bascule": "Une variation de plus de 1 % en 30 jours, dans un sens ou dans l'autre.",
-   "biais": "neutre",
-   "avis": 0,
-   "date": "2026-12-25",
-   "verifie": "2026-12-25T22:34:55.649Z",
-   "expire": "2026-12-30"
+   "avis": -1,
+   "date": "2026-12-24",
+   "statut": "ok",
+   "verifie": "2026-12-25T22:49:44.148Z",
+   "expire": "2026-12-29"
   },
   {
    "id": "hacks",
    "famille": "hors",
    "mode": "auto",
    "theme": "Piratages",
-   "regle": "Bear si les vols des 12 derniers mois dépassent ceux des 12 mois d'avant. Bull s'ils baissent d'au moins 25 %. Sinon neutre.",
+   "regle": "Frein si les vols des 12 derniers mois dépassent ceux des 12 mois d'avant. Appui s'ils baissent d'au moins 25 %. Sinon neutre.",
    "source1": "DefiLlama",
    "url1": "https://defillama.com/hacks",
    "source2": "",
@@ -175,10 +188,10 @@
    "libelle": "volés sur 12 mois, selon la liste de DefiLlama",
    "pourquoi": "Contre 2,7 Md$ les 12 mois d'avant. Plus gros vol : Binance CEX (6,4 Md$). Sur les 30 derniers jours : 114 M$. Les totaux varient d'une source à l'autre.",
    "bascule": "Plusieurs mois calmes.",
-   "biais": "bear",
    "avis": -1,
    "date": "2026-12-25",
-   "verifie": "2026-12-25T22:34:55.649Z",
+   "statut": "ok",
+   "verifie": "2026-12-25T22:49:44.148Z",
    "expire": "2027-01-04"
   },
   {
@@ -186,76 +199,38 @@
    "famille": "hors",
    "mode": "manuel",
    "theme": "Nouveaux jetons en circulation",
-   "regle": "Bear si plus de 2 Md$ arrivent en 30 jours. Sinon neutre pour le marché. Alerte sur un jeton si plus de 5 % de son offre arrive.",
+   "regle": "Frein si plus de 2 Md$ arrivent en 30 jours. Sinon neutre pour le marché. Alerte sur un jeton si plus de 5 % de son offre arrive.",
    "source1": "DefiLlama",
    "url1": "https://defillama.com/unlocks",
    "source2": "CoinGlass (ONDO)",
    "url2": "https://www.coinglass.com/currencies/ONDO/vesting",
-   "biais": "neutre",
    "avis": 0,
    "valeur": "834 M$",
    "libelle": "déblocages attendus sur les 30 prochains jours",
    "pourquoi": "Peu d'effet sur l'ensemble du marché, mais fort sur certains jetons : ONDO débloque 1,94 milliard de jetons le 18 janvier, soit 35 à 40 % de son offre en circulation selon la source.",
    "bascule": "Pour un achat, regarde le calendrier du jeton visé, pas ce total.",
    "date": "2026-12-23",
-   "expire": "2027-01-23"
+   "expire": "2027-01-23",
+   "statut": "ok"
   },
   {
    "id": "regulation",
    "famille": "hors",
    "mode": "manuel",
    "theme": "Réglementation américaine",
-   "regle": "Bull si une loi ou une règle favorable est définitivement adoptée. Bear si une règle restrictive l'est. Sinon neutre.",
+   "regle": "Appui si une loi ou une règle favorable est définitivement adoptée. Frein si une règle restrictive l'est. Sinon neutre.",
    "source1": "Orrick (cabinet d'avocats)",
    "url1": "https://www.orrick.com/en/Insights/2026/10/The-CLARITY-Act-Stalls-in-the-Senate-Whats-Next-for-Digital-Asset-Regulation",
    "source2": "Hokanews",
    "url2": "https://www.hokanews.com/2026/12/us-regulators-advance-2027-crypto-rules.html",
-   "biais": "neutre",
    "avis": 0,
    "valeur": "49 contre 50",
    "libelle": "vote du Sénat sur le CLARITY Act le 15 septembre, il fallait 60 voix",
    "pourquoi": "La grande loi crypto est bloquée. En face, les régulateurs (SEC et CFTC) avancent leurs propres règles, plutôt favorables, mais ce ne sont encore que des propositions.",
    "bascule": "Une règle finale de la SEC, ou un nouveau vote en 2027.",
    "date": "2026-12-24",
-   "expire": "2027-02-07"
-  }
- ],
- "signes": [
-  {
-   "id": "zone",
-   "nom": "Zone basse",
-   "allume": true,
-   "condition": "MVRV sous 1",
-   "actuel": "MVRV à 1,00",
-   "sens": "Le MVRV divise le prix par le prix moyen auquel les bitcoins ont changé de mains pour la dernière fois. Sous 1, le détenteur moyen est en perte. C'est rare et souvent proche d'un creux, mais le prix peut encore baisser.",
-   "expire": "2026-12-29"
-  },
-  {
-   "id": "argent",
-   "nom": "L'argent revient",
-   "allume": false,
-   "condition": "stablecoins en hausse sur 30 jours, et pas plus de 500 M$ sortis des ETF",
-   "actuel": "stablecoins −0,98 %, ETF −2,5 Md$",
-   "sens": "Pour que la hausse dure, il faut du cash qui entre.",
-   "expire": "2026-12-30"
-  },
-  {
-   "id": "contexte",
-   "nom": "Le contexte se détend",
-   "allume": false,
-   "condition": "taux à 10 ans sous 4,5 % (ou en net recul), et Nasdaq à moins de 5 % de son plus haut",
-   "actuel": "10 ans à 5,02 %, Nasdaq à −8,7 %",
-   "sens": "La crypto suit souvent la Bourse tech, et des taux élevés rendent le risque moins attirant.",
-   "expire": "2027-01-04"
-  },
-  {
-   "id": "prix",
-   "nom": "Le prix confirme",
-   "allume": false,
-   "condition": "bitcoin au-dessus de sa moyenne des 200 derniers jours",
-   "actuel": "−28,2 % par rapport à la moyenne",
-   "sens": "Le signe le plus tardif : une partie de la hausse est déjà passée quand il s'allume.",
-   "expire": "2026-12-29"
+   "expire": "2027-02-07",
+   "statut": "ok"
   }
  ],
  "etf": [
@@ -383,5 +358,68 @@
    "date": "2026-12-24",
    "flux_musd": 281.7
   }
- ]
+ ],
+ "xrp": {
+  "tendance": {
+   "d": "2026-12-20",
+   "avis": -1,
+   "prix": 0.776267867208517,
+   "moyenne": 1.16363934494765,
+   "ecart": -33.28965107797727,
+   "depuis": "2026-11-01",
+   "jour": {
+    "d": "2026-12-24",
+    "avis": -1,
+    "prix": 0.8111944000781,
+    "moyenne": 1.1566953928721062,
+    "ecart": -29.86966101214581
+   },
+   "statut": "ok",
+   "verifie": "2026-12-25T22:49:44.148Z",
+   "expire": "2026-12-29"
+  },
+  "mvrv": {
+   "d": "2026-12-24",
+   "mvrv": 0.5925737537202204,
+   "statut": "ok",
+   "verifie": "2026-12-25T22:49:44.148Z",
+   "expire": "2026-12-29"
+  }
+ },
+ "journal": {
+  "lignes": 1,
+  "debut": "2026-12-25T22:49:44.148Z",
+  "intact": true,
+  "raison": "",
+  "dernieres": [
+   {
+    "n": 1,
+    "publie": "2026-12-25T22:49:44.148Z",
+    "version": "3.0",
+    "tendance": {
+     "avis": -1,
+     "lue": "2026-12-20",
+     "cloture": 46324.3,
+     "moyenne": 68801.4,
+     "depuis": "2026-11-15",
+     "jour": {
+      "d": "2026-12-24",
+      "cloture": 49214.6,
+      "moyenne": 68505.4
+     }
+    },
+    "valorisation": {
+     "etat": "basse",
+     "mvrv": 0.995285,
+     "d": "2026-12-24"
+    },
+    "contexte": {
+     "freins": 5,
+     "neutres": 2,
+     "appuis": 0,
+     "absents": []
+    }
+   }
+  ]
+ }
 }
