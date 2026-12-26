@@ -77,7 +77,6 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}a:hover
 .j-piste span{flex:none;flex-shrink:1;text-align:center;color:var(--mute)}.j-piste .ici{color:var(--encre);font-weight:700}
 .j-piste span i{display:block;height:14px;background:var(--filet);margin-bottom:.4rem;border-radius:3px;forced-color-adjust:none}.j-piste .ici i{background:var(--n)}
 .j-aig{position:absolute;top:-6px;width:5px;height:26px;margin-left:-2.5px;background:var(--encre);border-radius:3px;box-shadow:0 0 0 2px var(--fond);forced-color-adjust:none}
-.sept{display:flex;flex-wrap:wrap;gap:.55rem;font-size:2rem;margin-top:1.4rem}
 .duel{display:grid;grid-template-columns:auto minmax(1rem,1fr) auto;gap:.7rem .9rem;align-items:center;margin-top:1.2rem}.duel div{display:contents}.duel i{display:block;height:20px;border-radius:3px;background:var(--b)}.duel b{text-align:right}
 
 /* Le cycle : tendance et valorisation, montrées comme un seul constat */

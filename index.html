@@ -10,7 +10,7 @@
 <div class="cadre dit"><h1 id="titre">Où en est le marché crypto ?</h1><p class="suite" id="suite">Chargement des données…</p><div class="manques" id="manques" hidden></div><p class="direct" id="direct"></p></div>
 <div class="vue"><div class="courbe" id="courbe"></div><div class="cadre bouts" id="bouts"></div></div>
 </header>
-<nav class="aller" aria-label="Sections"><div class="cadre"><a href="#lignes">Lignes</a><a href="#themes">Thèmes</a><a href="#historique">Historique</a><a href="#savoir">À savoir</a></div></nav>
+<nav class="aller" aria-label="Sections"><div class="cadre"><a href="#lignes">Lignes</a><a href="#themes">Contexte</a><a href="#historique">Historique</a><a href="#savoir">À savoir</a></div></nav>
 
 <section class="part" id="lignes"><div class="cadre">
 <h2>Bear, bull, et retournement</h2>
@@ -20,9 +20,10 @@
 </div></section>
 
 <section class="part" id="themes"><div class="cadre">
-<h2>Le contexte, thème par thème</h2>
-<p class="sous">Touche un thème pour voir le détail, la règle et la source.</p>
-<div class="groupes" id="groupes"></div>
+<h2>Contexte et actualités</h2>
+<p class="sous">Touche une ligne pour voir le détail, la règle et la source.</p>
+<div class="plis"><details class="pli" id="pli-ctx"><summary id="ctx">Contexte</summary><div><p>Un compte, pas une note. L'effet de ces thèmes sur la suite du prix n'a pas été démontré.</p><div id="ctxnote"></div><div class="groupes" id="groupes"></div></div></details></div>
+<div id="veille"></div>
 </div></section>
 
 <section class="part" id="historique"><div class="cadre">
@@ -66,15 +67,14 @@ function haut() {
   const b = t && basculeTendance(t), pres = [v && basculeValeur(v).etat === 'proche' ? 'la valorisation' : '', ...comptes().filter(x => !absent(x) && [-1, 0, 1].includes(x.vers)).map(court)].filter(Boolean);
   $('suite').textContent = C.fr((!b ? '' : b.etat === 'cours' ? `Retournement vers ${b.vers > 0 ? 'bull' : 'bear'} en cours, à confirmer dimanche.` : b.etat === 'proche' ? `Tendance proche d'un retournement vers ${b.vers > 0 ? 'bull' : 'bear'}.` : 'Pas de retournement de tendance en cours.') + (pres.length ? ` ${pres.length > 1 ? 'Proches' : 'Proche'} de changer : ${enum_(pres)}.` : ''));
   C.manques([['tendance', D.tendance], ['valorisation', D.valorisation], ...D.themes.map(x => [court(x), x])], D.journal);
-  $('maj').textContent = C.fr(C.majTexte(D.genere, t?.jour.d, t?.statut === 'ok' ? t.sources : null)); trois(t, v, c); themes();
+  $('maj').textContent = C.fr(C.majTexte(D.genere, t?.jour.d, t?.statut === 'ok' ? t.sources : null)); trois(t, v); themes(c);
 }
 
 /* ---------- Le cycle (tendance et valorisation, regroupées) et le contexte ---------- */
 const alerte = r => C.noteSource(r) ? el('p', '', el('b', '', C.noteSource(r))) : null, vide = q => C.ligne(q, 'Donnée absente', el('p', '', C.noteSource(null)));
-function trois(t, v, c) {
-  const Q = ['Dans quel sens va le prix ?', 'Le prix est-il bas ou élevé ?', 'Et autour, ça aide ou ça pèse ?'], S = T?.sommets.filter(x => x.bascule), F = T?.franchis, P = T?.passages; if (F) $('fiable').textContent = C.fr(C.fiable(F));
+function trois(t, v) {
+  const Q = ['Dans quel sens va le prix ?', 'Le prix est-il bas ou élevé ?'], S = T?.sommets.filter(x => x.bascule), F = T?.franchis, P = T?.passages; if (F) $('fiable').textContent = C.fr(C.fiable(F));
   const lg = x => Math.log(x / .5) / Math.log(8) * 100, {mvrvBas: b, mvrvHaut: h} = REGLAGES, r = v && basculeValeur(v, H && v.d === H.fin ? H.prix.at(-1) : t?.jour.d === v.d ? t.jour.prix : null), gain = v && (v.mvrv - 1) * 100;
-  const ordre = [...comptes()].sort((x, y) => (absent(x) ? 2 : x.avis) - (absent(y) ? 2 : y.avis)), pres = comptes().filter(x => !absent(x) && [-1, 0, 1].includes(x.vers));
   $('trois').replaceChildren(cycle(t, v,
     t ? C.ligne(Q[0], avis(etat(t)), C.jaugeTendance(t), alerte(t),
       el('p', '', `Dimanche ${date(t.d)}, le bitcoin a fini à ${dol(t.prix)}, soit ${pc(Math.round(t.ecart))} par rapport à sa moyenne des 200 derniers jours.` + (t.depuis ? ` La tendance est ${MOT[etat(t)].toLowerCase()} depuis le ${date(t.depuis)}.` : '')),
@@ -84,10 +84,7 @@ function trois(t, v, c) {
       el('p', '', `En moyenne, les bitcoins valent ${dec(Math.abs(gain), Math.abs(gain) < 10 ? 1 : 0)} % de ${gain < 0 ? 'moins' : 'plus'} que lors de leur dernier mouvement.` + (H ? ` Depuis 2018, ${rangMvrv(v.mvrv)} % des jours ont été moins chers selon cette mesure.` : '')),
       C.retournement(r.etat, `Le prix ${r.vers === 'intermediaire' ? 'ne sera plus ' + (v.etat === 'basse' ? '« bas »' : '« élevé »') : `sera « ${r.vers === 'basse' ? 'bas' : 'élevé'} »`} avec une clôture ${v.mvrv < r.limite ? 'au-dessus' : 'en dessous'} d'environ ${r.prix ? dol(Number(r.prix.toPrecision(4))) : 'MVRV ' + dec(r.limite)}.`),
       C.limite(v.etat === 'elevee' ? 'Ni bear ni bull : un prix élevé peut encore monter longtemps.' : 'Ni bear ni bull : un prix bas peut encore baisser.' + (T ? ` Après être passé sous cette limite, le bitcoin a encore perdu ${etendue(T.zone.entrees.filter(x => x.a365 !== null).map(x => Math.abs(x.pire)))} % selon les cas.` : ''))) : vide(Q[1])),
-    c.freins + c.neutres + c.appuis ? C.ligne(Q[2], C.contexteMot(c), el('div', 'sept', ordre.map(x => marque(etat(x)))),
-      el('p', '', `Sur ${ordre.length} thèmes : ${c.freins} bear, ${pl(c.neutres, 'neutre')}, ${c.appuis} bull` + (c.absents.length ? `, ${pl(c.absents.length, 'absent')}` : '') + '. C\'est un compte, pas une note.'),
-      C.retournement(pres.length ? 'proche' : 'non', pres.length ? `${pl(pres.length, 'thème')} proche${pres.length > 1 ? 's' : ''} de changer : ${enum_(pres.map(x => `${court(x)} (vers ${MOT[C.biaisDe(x.vers)].toLowerCase()})`))}.` : 'Aucun thème n\'est tout près de sa limite.'),
-      C.limite('L\'effet de ces thèmes sur la suite du prix n\'a pas été démontré. ', lien('Voir les thèmes', '#themes'), '.')) : vide(Q[2]));
+  );
 }
 // Tendance et valorisation se répètent en grande partie (TEST.md, phase 2, partie G) : elles sont montrées comme un seul constat.
 const PRIX = {basse: 'bas', intermediaire: 'ni bas ni élevé', elevee: 'élevé'};
@@ -122,11 +119,14 @@ const rangMvrv = v => { const l = H.mvrv.filter((x, i) => x !== null && C.dat(H,
 
 /* ---------- Les thèmes ---------- */
 const ouverts = new Set();
-function themes() {
-  const G = [['bear', 'Bear : ça pèse'], ['neutre', 'Neutre'], ['bull', 'Bull : ça soutient'], ['vide', 'Donnée absente']];
-  const cotes = [el('div'), el('div')]; let n = 0;
-  for (const [b, nom] of [...G, ['', 'À surveiller, pas compté']]) { const l = b ? comptes().filter(x => etat(x) === b) : D.themes.filter(x => x.famille === 'hors'); if (!l.length) continue; cotes[n < D.themes.length / 2 ? 0 : 1].append(el('section', 'groupe ' + b, el('h3', '', b && marque(b), b ? `${nom} (${l.length})` : nom), l.map(theme))); n += l.length; }
+function themes(c) {
+  const G = [['bear', 'Bear : ça pèse'], ['neutre', 'Neutre'], ['bull', 'Bull : ça soutient'], ['vide', 'Donnée absente']], liste = comptes(), pres = liste.filter(x => !absent(x) && [-1, 0, 1].includes(x.vers));
+  const groupe = (classe, titre, l) => el('section', 'groupe ' + classe, titre, l.map(theme)), cotes = [el('div'), el('div')]; let n = 0;
+  for (const [b, nom] of G) { const l = liste.filter(x => etat(x) === b); if (!l.length) continue; cotes[n < liste.length / 2 ? 0 : 1].append(groupe(b, el('h3', '', marque(b), `${nom} (${l.length})`), l)); n += l.length; }
+  $('ctx').textContent = C.fr(c.freins + c.neutres + c.appuis ? `Contexte : ${c.freins} bear, ${pl(c.neutres, 'neutre')}, ${c.appuis} bull` + (c.absents.length ? `, ${pl(c.absents.length, 'absent')}` : '') : 'Contexte : données absentes');
+  $('ctxnote').replaceChildren(C.retournement(pres.length ? 'proche' : 'non', pres.length ? `${pl(pres.length, 'thème')} proche${pres.length > 1 ? 's' : ''} de changer : ${enum_(pres.map(x => `${court(x)} (vers ${MOT[C.biaisDe(x.vers)].toLowerCase()})`))}.` : 'Aucun thème n\'est tout près de sa limite.'));
   $('groupes').replaceChildren(...cotes);
+  $('veille').replaceChildren(groupe('', el('h3', '', 'À surveiller, pas compté'), D.themes.filter(x => x.famille === 'hors')));
 }
 function theme(r) {
   const vieux = absent(r), hors = r.famille === 'hors', p = !hors && [-1, 0, 1].includes(r.vers), n = C.noteSource(r), d = el('details', 'theme'), petit = r.statut === 'panne' ? 'Source en panne, dernière valeur connue.' : r.statut === 'douteux' ? 'À prendre avec prudence.' : null;
@@ -205,6 +205,7 @@ async function charge() {
   try { const d = await json('live'); if (D?.genere === d.genere && H) return; D = d; haut(); etf(); } catch (e) { console.error(e); if (!D) $('suite').textContent = "Les données n'ont pas pu être chargées. Recharge la page."; return; }
   try { [H, T] = await Promise.all([json('historique'), json('test')]); haute(); C.choix('periode', PERIODES.map(p => p.nom), per, i => { per = i; pos = null; histo(); recit(); }); histo(); recit(); table(); haut(); etf(); } catch (e) { console.error(e); if (!H) { $('histo').replaceChildren(el('p', 'echec', "L'historique n'a pas pu être chargé. Recharge la page.")); $('courbe').parentNode.hidden = true; } }
 }
+$('pli-ctx').ontoggle = () => { if (D) etf(); };
 const prix = () => C.direct('bitcoin', 'Bitcoin');
 charge(); prix(); setInterval(charge, 6e5); setInterval(prix, 12e4);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { charge(); prix(); } });
