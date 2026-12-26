@@ -1,6 +1,6 @@
 {
  "version": "3.1",
- "genere": "2026-12-26T02:25:50.323Z",
+ "genere": "2026-12-26T02:37:26.871Z",
  "tendance": {
   "d": "2026-12-20",
   "avis": -1,
@@ -15,8 +15,25 @@
    "moyenne": 68439.27390607234,
    "ecart": -27.101379047794005
   },
+  "sources": {
+   "principale": "Coin Metrics",
+   "relais": null,
+   "controle": [
+    {
+     "nom": "Kraken",
+     "jours": 7,
+     "ecart": 0.26
+    },
+    {
+     "nom": "Coinbase",
+     "jours": 7,
+     "ecart": 0.24
+    }
+   ],
+   "ok": true
+  },
   "statut": "ok",
-  "verifie": "2026-12-26T02:25:50.323Z",
+  "verifie": "2026-12-26T02:37:26.871Z",
   "expire": "2026-12-30"
  },
  "valorisation": {
@@ -24,7 +41,7 @@
   "d": "2026-12-25",
   "mvrv": 1.0090929776800275,
   "statut": "ok",
-  "verifie": "2026-12-26T02:25:50.323Z",
+  "verifie": "2026-12-26T02:37:26.871Z",
   "expire": "2026-12-30"
  },
  "contexte": {
@@ -52,7 +69,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-26T02:25:50.323Z",
+   "verifie": "2026-12-26T02:37:26.871Z",
    "expire": "2027-01-05"
   },
   {
@@ -73,7 +90,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-26T02:25:50.323Z",
+   "verifie": "2026-12-26T02:37:26.871Z",
    "expire": "2027-01-05"
   },
   {
@@ -94,7 +111,7 @@
    "vers": null,
    "date": "2026-12-25",
    "statut": "ok",
-   "verifie": "2026-12-26T02:25:50.323Z",
+   "verifie": "2026-12-26T02:37:26.871Z",
    "expire": "2027-01-05"
   },
   {
@@ -115,7 +132,7 @@
    "vers": null,
    "date": "2026-12-22",
    "statut": "ok",
-   "verifie": "2026-12-26T02:25:50.323Z",
+   "verifie": "2026-12-26T02:37:26.871Z",
    "expire": "2027-01-05"
   },
   {
@@ -136,7 +153,7 @@
    "vers": -1,
    "date": "2026-12-24",
    "statut": "ok",
-   "verifie": "2026-12-26T02:25:50.323Z",
+   "verifie": "2026-12-26T02:37:26.871Z",
    "expire": "2027-01-05"
   },
   {
@@ -157,7 +174,7 @@
    "vers": null,
    "date": "2026-12-24",
    "statut": "ok",
-   "verifie": "2026-12-26T02:25:50.323Z",
+   "verifie": "2026-12-26T02:37:26.871Z",
    "expire": "2027-01-03"
   },
   {
@@ -178,7 +195,7 @@
    "vers": -1,
    "date": "2026-12-25",
    "statut": "ok",
-   "verifie": "2026-12-26T02:25:50.323Z",
+   "verifie": "2026-12-26T02:37:26.871Z",
    "expire": "2026-12-30"
   },
   {
@@ -199,7 +216,7 @@
    "vers": null,
    "date": "2026-12-25",
    "statut": "ok",
-   "verifie": "2026-12-26T02:25:50.323Z",
+   "verifie": "2026-12-26T02:37:26.871Z",
    "expire": "2027-01-05"
   },
   {
@@ -378,26 +395,43 @@
     "moyenne": 1.154938440667493,
     "ecart": -29.124799398249223
    },
+   "sources": {
+    "principale": "Coin Metrics",
+    "relais": null,
+    "controle": [
+     {
+      "nom": "Kraken",
+      "jours": 7,
+      "ecart": 0.2
+     },
+     {
+      "nom": "Coinbase",
+      "jours": 7,
+      "ecart": 0.21
+     }
+    ],
+    "ok": true
+   },
    "statut": "ok",
-   "verifie": "2026-12-26T02:25:50.323Z",
+   "verifie": "2026-12-26T02:37:26.871Z",
    "expire": "2026-12-30"
   },
   "mvrv": {
    "d": "2026-12-25",
    "mvrv": 0.5980616331393952,
    "statut": "ok",
-   "verifie": "2026-12-26T02:25:50.323Z",
+   "verifie": "2026-12-26T02:37:26.871Z",
    "expire": "2026-12-30"
   },
   "ripple": {
    "d": "2026-12-26",
    "comptes": 88,
-   "total": 99985505573.70915,
+   "total": 99985505568.25443,
    "libres": 4128056860.371851,
    "bloques": 30800000000,
-   "part": 34.93312021573261,
+   "part": 34.9331202176384,
    "statut": "ok",
-   "verifie": "2026-12-26T02:25:50.323Z",
+   "verifie": "2026-12-26T02:37:26.871Z",
    "expire": "2027-01-05"
   },
   "declaration": {
@@ -406,9 +440,7 @@
    "bloques": 31700000000,
    "avant": "2026-06-30",
    "sortis": 846571968,
-   "hausse": 1.3582192464291116,
    "expire": "2027-02-27",
-   "parAn": 5.502015184685027,
    "sources": [
     [
      "Ripple, déclaration de fin de trimestre",
@@ -437,15 +469,32 @@
     "moyenne": 85.02495000000003,
     "ecart": -27.809425351029336
    },
+   "sources": {
+    "principale": "Binance",
+    "relais": null,
+    "controle": [
+     {
+      "nom": "Kraken",
+      "jours": 7,
+      "ecart": 0.15
+     },
+     {
+      "nom": "Coinbase",
+      "jours": 7,
+      "ecart": 0.13
+     }
+    ],
+    "ok": true
+   },
    "statut": "ok",
-   "verifie": "2026-12-26T02:25:50.323Z",
+   "verifie": "2026-12-26T02:37:26.871Z",
    "expire": "2026-12-30"
   },
   "inflation": {
    "d": "2026-12-26",
    "parAn": 3.5,
    "statut": "ok",
-   "verifie": "2026-12-26T02:25:50.323Z",
+   "verifie": "2026-12-26T02:37:26.871Z",
    "expire": "2027-01-05"
   }
  },
