@@ -12,7 +12,15 @@ Page statique pour GitHub Pages. Aucune clé, aucune donnée personnelle.
 
 Sous chaque ligne, **Retournement** dit si un changement est en cours, proche ou non, et ce qu'il faudrait. C'est un constat, pas une prévision : voir la version 3.1 dans `TEST.md`.
 
-L'historique commence en 2011 pour le bitcoin et en août 2014 pour XRP et en août 2020 pour SOL. Les thèmes qui n'existaient pas encore, comme les ETF avant 2024, y sont comptés comme absents.
+L'historique commence en 2011 pour le bitcoin, en août 2014 pour XRP et en août 2020 pour SOL. Les thèmes qui n'existaient pas encore, comme les ETF avant 2024, y sont comptés comme absents.
+
+## Ce que le panel ne sait pas faire
+Audit du 26 décembre 2026, détaillé en tête de `TEST.md` :
+- Rien ne montre que suivre ses lectures rapporte plus que garder.
+- Tendance et valorisation se répètent en grande partie (corrélation de 0,75) : leur accord n'est pas une double confirmation.
+- Le contexte n'a montré aucun lien avec la suite du prix.
+- Sur XRP, la tendance a fait moins bien que garder.
+- Aucune lecture ne mesure le risque de perte.
 
 ## Offre de jetons
 Deux constats, sans avis bear ou bull, car leur effet sur le prix n'a pas été testé :
@@ -29,7 +37,7 @@ Une donnée manquante est affichée comme absente. Aucune autre ne parle à sa p
 - `scripts/offre.mjs` : calcul du poids de Ripple. `scripts/prix.mjs` : relais et contrôle entre les trois sources de prix.
 - `index.html`, `xrp.html`, `solana.html`, `style.css`, `commun.js` : les pages. `jeton.js` : ce que XRP et Solana partagent.
 - `polices/` : Atkinson Hyperlegible Next, dessinée pour les personnes malvoyantes, licence SIL OFL 1.1 (texte joint). `icones/` : icône du site.
-- `TEST.md` : questions fixées avant le test, puis résultats.
+- `TEST.md` : questions fixées avant chaque test, puis résultats, du plus récent au plus ancien.
 
 ## Le journal
 `data/journal.jsonl` garde ce que le site a réellement publié depuis le 25 décembre 2026 : une ligne par changement, avec toutes les données, leur date, leur état, et la version des règles. Il n'est pas affiché sur les pages, sauf une alerte s'il a été retouché.

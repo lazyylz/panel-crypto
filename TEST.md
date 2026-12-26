@@ -47,6 +47,59 @@ Toutes les paires USDT de Binance cotées avant 2023 avec au moins 400 jours, y 
 ## G. Un score ou trois dimensions
 Corrélation entre tendance, valorisation, risque et contexte. Deux dimensions sont dites distinctes si leur corrélation de rang reste sous 0,5 en valeur absolue.
 
+## Résultats de la phase 2, relevés le 26 décembre 2026
+Données jusqu'au 25 décembre 2026, sauf la partie A, arrêtée au 23 pour retrouver les chiffres d'origine.
+
+**Conclusion : rien ne montre que le score, la moyenne 200 jours ou l'une des 6 autres architectures fasse mieux que garder. Aucune règle n'est changée.**
+
+**A. ×4,35 contre ×3,74.** Chiffres d'origine retrouvés à l'identique.
+- Écart de 1,7 point par an, fourchette à 90 % de −17 à +20 (blocs de 30 ou 180 jours : même conclusion). Sharpe 0,58 contre 0,55. Le score est investi 84 % du temps, la moyenne 200 jours 53 %.
+- Ordre retardé de 0 à 7 jours : de ×1,50 à ×4,31 pour la moyenne, de ×3,15 à ×4,35 pour le score. Coût de 1 % : ×2,65 et ×3,12.
+- Test de hasard : 19 % avec tous les décalages, mais une dizaine seulement sont indépendants. Ce test ne pouvait donc pas donner un résultat net. Signaux au hasard de même persistance : 14 %. Prix recomposés par blocs de 20 jours : la moyenne 200 jours y garde un avantage au moins égal dans 29 % des cas.
+- Essais multiples : 42 variantes, valeur p de 0,56 face au fait de garder et de 0,74 face à la moyenne 200 jours. Suroptimisation : 41 % sur 84 moyennes.
+- Pire chute par tirages de blocs, un cas sur vingt : −98 % en gardant, −97 % avec le score, −94 % avec la moyenne 200 jours.
+
+**B. Biais.**
+- Troncature : 62 dates recalculées sans le futur, aucune différence.
+- Calendrier : l'emploi de septembre 2025 est [sorti le 20 novembre](https://www.bls.gov/bls/2025-lapse-revised-release-dates.htm), le test l'utilisait dès le 11 octobre. Novembre était en avance de 5 jours pour l'emploi et de 2 pour l'inflation.
+- Avec 80 jours de délai pour l'inflation et l'emploi, le score fait ×5,66 au lieu de ×4,35 : des données plus vieilles font « mieux », signe de bruit. Sans l'emploi : ×4,05.
+- L'avantage de la règle actuelle sur le fait de garder disparaît si on retire 2018, 2022 ou 2026. En euros : ×3,92 contre ×3,79.
+- Non vérifiable ici : les corrections après coup de Coin Metrics, de DefiLlama, des ETF et de l'emploi.
+
+**C. Architectures, bitcoin depuis 2018.**
+
+| | Multiple | Pire chute | Sharpe | Écart de Sharpe avec 1 (90 %) | 2011-2017, 2018-2021, 2022-2026 |
+|---|---|---|---|---|---|
+| 1. Moyenne 200 jours | ×4,03 | −60 % | 0,57 | | |
+| 2. Ensemble | ×4,80 | −65 % | 0,62 | −0,17 à +0,26 | +0,17, +0,12, −0,02 |
+| 3. Momentum 1 an | ×5,73 | −79 % | 0,64 | −0,30 à +0,45 | −0,25, −0,12, +0,40 |
+| 4. Volatilité | ×2,92 | −66 % | 0,49 | −0,58 à +0,42 | +0,19, +0,03, −0,13 |
+| 5. Tendance et volatilité | ×3,38 | −41 % | 0,59 | −0,19 à +0,22 | +0,26, +0,12, −0,04 |
+| 6. Régimes | ×0,86 | −40 % | 0,06 | −1,18 à +0,13 | −0,39, −0,54, −0,76 |
+| 7. Tendance et liquidité | ×3,23 | −56 % | 0,56 | −0,45 à +0,39 | −0,37, −0,06, +0,08 |
+| Garder | ×3,36 | −81 % | 0,53 | −0,44 à +0,36 | −0,10, +0,05, −0,13 |
+
+Aucun candidat ne remplit les conditions. La volatilité fait mieux que garder sur XRP depuis 2018 (+0,27, de +0,04 à +0,49), mais moins bien en 2015-2017 (−0,76) : non retenue.
+
+Pouvoir de prévision depuis 2012, après correction de Holm : seuls les flux des plateformes passent, pour le risque (0,02), et plus depuis 2018 (0,36). Volatilité récente vers le risque : 0,09. Rendement : rien sous 0,30.
+
+**D. XRP depuis 2018.** Garder ×0,37. Moyenne choisie sur XRP seul (50 jours chaque année) ×0,63, mais ×0,07 avec 1 % de coût et une semaine de retard. Moyenne 100 jours ×0,10, 200 jours ×0,11. Tendance du bitcoin ×0,82. Force relative ×0,03. Aucune ne remplit le critère. Sans ses 5 meilleures semaines, XRP passe de ×0,39 à ×0,02.
+
+**E. Autres cryptos.** 332 hors bitcoin, XRP et SOL, dont 151 retirées de la cote. Garder : médiane ×0,10, et 13 % seulement finissent au-dessus de la mise. Suivre finit devant garder dans 83 % des cas en multiple, mais 46 % en Sharpe. Portefeuille à parts égales : écart de Sharpe de +0,08, de −0,40 à +0,56. Neuf séries ont été coupées à un changement de jeton (LUNA par exemple).
+
+**F. Accumuler 100 € par mois.** Écart de valeur finale avec l'achat constant :
+
+| | BTC depuis 2012 | BTC depuis 2018 | XRP depuis 2016 | XRP depuis 2018 |
+|---|---|---|---|---|
+| Suspendre si élevé | −0,3 % | +0,6 % | jamais déclenché | jamais déclenché |
+| Doubler si bas | −16,9 % | +1,9 % | −1,2 % | +0,3 % |
+| Tendance haussière | +0,8 % | −2,0 % | −31,2 % | −7,9 % |
+| Tendance baissière | −85,7 % | −2,7 % | +3,2 % | +7,9 % |
+
+Aucune règle n'est meilleure partout. Précision ajoutée au protocole avant de voir les résultats : « doubler » est financé par une réserve de 20 % des versements.
+
+**G. Dimensions.** Tendance et MVRV : corrélation de 0,75, donc pas distinctes. **La formule « trois lectures indépendantes » de la version 3, plus bas, est fausse.** Risque (volatilité 90 jours) : −0,11 avec la tendance, 0,00 avec le MVRV. Contexte : 0,36 et 0,48, et aucun lien mesurable avec le rendement (p = 0,73) ou le risque (p = 0,80) des 13 semaines suivantes.
+
 ---
 
 # Version 3 : trois lectures séparées, sans note globale
