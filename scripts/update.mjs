@@ -10,7 +10,7 @@ import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {etat, tendance, contexte, basculeTendance, basculeValeur, plus, VERSION, CONTEXTE} from './regles.mjs';
 import {toutes, controleEtf} from './sources.mjs';
-import {TEXTES, hacks} from './textes.mjs';
+import {TEXTES, hacks, deblocages, reglementation} from './textes.mjs';
 import {test, testJeton, compact, compactJeton} from './passe.mjs';
 import {declarationRipple} from './offre.mjs';
 import {croise} from './prix.mjs';
@@ -32,7 +32,7 @@ for (const [k, {serie, sources: s}] of Object.entries(PRIX)) {
 const e = etat(S, auj, {delais: {}});   // en direct : tout ce qui est publié est connu
 
 // Âge maximal de la donnée elle-même, en jours, avant qu'elle ne soit déclarée absente.
-const AGE = {inflation: 85, emploi: 80, fed: 14, taux: 14, tech: 14, etf: 10, adoption: 5, hacks: 45, prix: 5, mvrv: 5, inflationSol: 10, ripple: 10};
+const AGE = {inflation: 85, emploi: 80, fed: 14, taux: 14, tech: 14, etf: 10, adoption: 5, hacks: 45, unlocks: 5, regulation: 120, prix: 5, mvrv: 5, inflationSol: 10, ripple: 10};
 const prec = existsSync(ici('live.json')) ? lire('live.json') : {};
 
 /* ---------- Tendance et valorisation, pour le bitcoin, XRP et SOL ---------- */
@@ -54,10 +54,13 @@ if (xrp.declaration.expire < auj) alerte('ripple : déclaration trop vieille, à
 const absent = b => ({...b, avis: null, vers: null, valeur: '', libelle: '', pourquoi: '', bascule: '', date: null, statut: 'absent', expire: '2000-01-01'});
 const themes = lire('base.json').map(b => {
   if (b.mode === 'manuel') return {...b, statut: 'ok'};
+  const veille = (prec.themes ?? []).find(t => t.id === b.id);
+  // Les déblocages suivent le prix des jetons : une lecture par jour suffit, sinon le journal gagne une ligne à chaque passage.
+  if (b.id === 'unlocks' && veille?.date === auj && veille.mode === 'auto' && veille.statut === 'ok') return {...veille, verifie: maintenant};
   try {
-    const t = b.id === 'hacks' ? (S.vols ? hacks(S.vols, auj) : null) : e.themes[b.id];
+    const hors = b.famille === 'hors', t = !hors ? e.themes[b.id] : b.id === 'hacks' ? S.vols && hacks(S.vols, auj) : b.id === 'unlocks' ? S.deblocages && deblocages(S.deblocages) : S.textes && reglementation(S.textes, auj);
     if (!t) throw Error('donnée absente');
-    const texte = b.id === 'hacks' ? {valeur: t.valeur, libelle: t.libelle, pourquoi: t.pourquoi, bascule: t.bascule} : TEXTES[b.id](t, S);
+    const texte = hors ? {valeur: t.valeur, libelle: t.libelle, pourquoi: t.pourquoi, bascule: t.bascule, ...(t.liens ? {liens: t.liens} : {})} : TEXTES[b.id](t, S);
     return {...b, ...texte, avis: t.avis, vers: t.vers ?? null, date: t.d, statut: b.id === 'etf' && controleEtf(S.etf, S.farside).ok === false ? 'douteux' : 'ok', verifie: maintenant, expire: min(plus(auj, 10), plus(t.d, AGE[b.id]))};
   } catch (x) {
     alerte(`${b.id} : ${x.message}`);

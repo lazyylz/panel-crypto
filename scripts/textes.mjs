@@ -50,3 +50,14 @@ export function hacks(liste, auj) {
   return {avis: n > p ? -1 : n <= p * .75 ? 1 : 0, d: dern, valeur: md(n), libelle: 'volés sur 12 mois, selon la liste de DefiLlama',
     pourquoi: `Contre ${md(p)} les 12 mois d'avant. Plus gros vol : ${gros.nom} (${md(gros.v)}). Sur les 30 derniers jours : ${md(m)}. Les totaux varient d'une source à l'autre.`, bascule: 'Il faudrait plusieurs mois calmes.'};
 }
+export function deblocages(t) {
+  const gros = t.gros.map(x => `${x.nom} le ${Number(x.d.slice(8))}/${x.d.slice(5, 7)} (${Math.round(x.part)} % de son offre)`).join(', ');
+  return {avis: t.total > 2e9 ? -1 : 0, d: t.d, valeur: md(t.total), libelle: 'déblocages attendus sur les 30 prochains jours, selon DefiLlama',
+    pourquoi: gros ? `Jetons où plus de 5 % de l'offre arrive d'un coup : ${gros}.` : "Aucun jeton suivi ne voit plus de 5 % de son offre arriver d'un coup.", bascule: 'Bear au-dessus de 2 Md$. Pour un achat, regarde le calendrier du jeton visé, pas ce total.'};
+}
+// Une liste, sans avis : dire si un texte aide ou freine demande de le lire.
+export function reglementation(l, auj) {
+  const n = l.filter(x => x.definitif).length, m = l.length - n, s = (k, un, plusieurs) => `${k} ${k > 1 ? plusieurs : un}`;
+  return {avis: null, d: l[0]?.d ?? auj, valeur: String(l.length), libelle: `${l.length > 1 ? 'textes officiels américains' : 'texte officiel américain'} sur la crypto en 60 jours : ${s(n, 'règle définitive', 'règles définitives')}, ${s(m, 'proposition', 'propositions')}`,
+    pourquoi: 'Les titres sont en anglais, tels que publiés. Les lois votées par le Congrès ne sont pas dans cette liste.', bascule: '', liens: l.slice(0, 5).map(x => ({d: x.d, titre: (x.definitif ? 'Définitive : ' : 'Proposition : ') + x.titre, url: x.url}))};
+}

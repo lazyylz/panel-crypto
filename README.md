@@ -51,7 +51,7 @@ Une donnée manquante est affichée comme absente. Aucune autre ne parle à sa p
 Écrire d'abord le problème, les preuves et les questions dans `TEST.md`. Ajouter ensuite une version dans `scripts/versions.json`. Les anciennes lignes du journal gardent leur version.
 
 ## À la main
-Dans `data/base.json`, seuls `unlocks` (nouveaux jetons) et `regulation` sont tenus à la main, hors contexte. Corriger la valeur, le texte, `date` et `expire`. Passé `expire`, le thème est affiché comme absent. Le texte « Maintenant » de `index.html` porte sa date.
+Aucun thème n'est tenu à la main. Hors contexte, `unlocks` (nouveaux jetons) vient du fichier public de DefiLlama, lu une fois par jour, et `regulation` de l'API du Federal Register (titres des règles et propositions crypto des 60 derniers jours, sans avis). Le texte « Maintenant » de `index.html` porte sa date.
 
 `data/ripple.json` garde les déclarations trimestrielles de Ripple (`detenus` comprend les XRP bloqués). Une déclaration plus récente est lue sur [ripple.com](https://ripple.com/xrp/). Si le site bloque la lecture, l'ajouter à la main : au bout de 150 jours, la dernière n'est plus affichée.
 

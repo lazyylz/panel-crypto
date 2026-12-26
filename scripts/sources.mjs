@@ -97,6 +97,28 @@ async function lisible(u) {
   const r = await fetch(u, {headers: {Origin: 'https://lazyylz.github.io'}, signal: AbortSignal.timeout(20000)}), a = r.headers?.get('access-control-allow-origin');
   if (!r.ok || !['*', 'https://lazyylz.github.io'].includes(a)) throw Error(`prix en direct illisible depuis la page (${r.status}, ${a})`); return true;
 }
+// Déblocages de jetons sur 30 jours : le fichier public que lit la page « unlocks » de DefiLlama (prix compris). Paliers à venir, plus le rythme quotidien sur 30 jours.
+export function lireDeblocages(t, secondes) {
+  const L = JSON.parse(t).data, fin = secondes + 30 * 86400; let total = 0, n = 0, frais = 0; const gros = [];
+  for (const p of L) {
+    const prix = Number(p.tokenPrice?.[0]?.price), offre = Number(p.circSupply); if (!(prix > 0)) continue; n++; frais = Math.max(frais, Number(p.tokenPrice[0].timestamp) || 0);
+    const paliers = (p.unlockEvents ?? []).filter(e => e.timestamp > secondes && e.timestamp <= fin), jetons = paliers.flatMap(e => e.cliffAllocations ?? []).reduce((s, a) => s + Number(a.amount), 0);
+    total += (jetons + 30 * (Number(p.unlocksPerDay) || 0)) * prix;
+    if (offre > 0 && jetons / offre > .05 && jetons * prix >= 1e7) gros.push({nom: p.name, part: jetons / offre * 100, usd: jetons * prix, d: jourDe(paliers.find(e => e.cliffAllocations?.length).timestamp)});
+  }
+  if (n < 200 || frais < secondes - 3 * 86400 || !Number.isFinite(total) || !(total > 0)) throw Error(`déblocages : fichier incomplet ou ancien (${n} jetons)`);
+  return {d: jourDe(secondes), total, gros: gros.sort((a, b) => b.usd - a.usd).slice(0, 3)};
+}
+// Textes officiels américains dont le titre parle de crypto (Federal Register, API publique sans clé). Les lois votées par le Congrès n'y sont pas.
+export function lireTextes(t) {
+  const j = JSON.parse(t); if (!Number.isFinite(j.count)) throw Error('Federal Register : réponse illisible');
+  return (j.results ?? []).filter(x => /crypto|digital asset|stablecoin|GENIUS Act|tokeni[sz]/i.test(x.title) && /^https:\/\/www\.federalregister\.gov\//.test(x.html_url))
+    .map(x => ({d: x.publication_date, definitif: x.type === 'Rule', titre: x.title, url: x.html_url})).sort((a, b) => a.d < b.d ? 1 : -1);
+}
+const textesOfficiels = async () => {
+  const q = new URLSearchParams([['per_page', '200'], ['order', 'newest'], ['conditions[term]', '"digital asset" | stablecoin | "crypto asset"'], ['conditions[type][]', 'RULE'], ['conditions[type][]', 'PRORULE'], ['conditions[publication_date][gte]', new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10)], ...['title', 'type', 'publication_date', 'html_url'].map(f => ['fields[]', f])]);
+  return lireTextes(await get('https://www.federalregister.gov/api/v1/documents.json?' + q));
+};
 const SOURCES = {
   coeur: fred('CPILFENS'), totale: fred('CPIAUCNS'), postes: fred('PAYEMS'), chomage: fred('UNRATE'), fed: fred('DFEDTARU'), dix: fred('DGS10'), bilan: fred('WALCL'), nasdaq: fred('NASDAQCOM'),
   btc: async () => lireCoinMetrics(await get(cm('btc'))),
@@ -111,6 +133,8 @@ const SOURCES = {
   etf: async () => lireEtf(await get('https://bitcoinnewsoffice.com/data/etf-flows.csv')),
   farside: async () => lireFarside(await get('https://farside.co.uk/btc/', 1)),
   vols: async () => lireVols(await get('https://api.llama.fi/hacks')),
+  deblocages: async () => lireDeblocages(await get('https://defillama-datasets.llama.fi/emissionsIndex'), Math.floor(Date.now() / 1000)),
+  textes: textesOfficiels,
   adresses: async () => lireAdresses(await get('https://api.blockchain.info/charts/n-unique-addresses?timespan=60days&format=json')),
 };
 export async function toutes() {

@@ -74,3 +74,17 @@ test('franchissements : comptés une fois par semaine, confirmés le dimanche, t
   for (let i = 0; i < 420; i++) v[i] = i < 233 ? 101 + i / 1000 : 50; v[233 + 120] = 150; while (new Date(d(353)).getUTCDay() === 0) throw Error('dimanche');
   const r = P.franchissements(v.map((x, i) => ({d: d(i), v: x})), '2020-01-01'); assert.deepEqual([r.cas, r.confirmes, r.tenus, r.semaines], [2, 1, 1, 8]);
 });
+
+test('déblocages : paliers et rythme sur 30 jours ; fichier court = erreur', async () => {
+  const {lireDeblocages} = await import('./sources.mjs'), s = 1798255000;
+  const p = (nom, paliers, parJour) => ({name: nom, circSupply: '1000000000', tokenPrice: [{price: 1, timestamp: s}], unlocksPerDay: String(parJour), unlockEvents: paliers});
+  const data = [p('A', [{timestamp: s + 86400, cliffAllocations: [{amount: 1e8}]}, {timestamp: s + 40 * 86400, cliffAllocations: [{amount: 1e8}]}], 0), p('B', [], 1000), ...Array.from({length: 200}, (_, i) => p('x' + i, [], 0))];
+  const r = lireDeblocages(JSON.stringify({data}), s);
+  assert.equal(r.total, 1e8 + 30000); assert.deepEqual(r.gros.map(x => x.nom), ['A']);
+  assert.throws(() => lireDeblocages(JSON.stringify({data: data.slice(0, 5)}), s));
+});
+test('textes officiels : seuls les titres sur la crypto, du plus récent au plus ancien', async () => {
+  const {lireTextes} = await import('./sources.mjs');
+  const x = (d, title) => ({publication_date: d, type: 'Rule', title, html_url: 'https://www.federalregister.gov/documents/x'});
+  assert.deepEqual(lireTextes(JSON.stringify({count: 3, results: [x('2026-12-01', 'Stablecoin rule'), x('2026-12-20', 'Crypto asset custody'), x('2026-12-23', 'Trade-Through Rule')]})).map(t => t.d), ['2026-12-20', '2026-12-01']);
+});

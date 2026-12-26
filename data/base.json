@@ -90,37 +90,23 @@
  {
   "id": "unlocks",
   "famille": "hors",
-  "mode": "manuel",
+  "mode": "auto",
   "theme": "Nouveaux jetons en circulation",
   "regle": "Bear si plus de 2 Md$ arrivent en 30 jours. Sinon neutre pour le marché. Alerte sur un jeton si plus de 5 % de son offre arrive.",
   "source1": "DefiLlama",
   "url1": "https://defillama.com/unlocks",
-  "source2": "CoinGlass (ONDO)",
-  "url2": "https://www.coinglass.com/currencies/ONDO/vesting",
-  "avis": 0,
-  "valeur": "834 M$",
-  "libelle": "déblocages attendus sur les 30 prochains jours",
-  "pourquoi": "Peu d'effet sur l'ensemble du marché, mais fort sur certains jetons : ONDO débloque 1,94 milliard de jetons le 18 janvier, soit 35 à 40 % de son offre en circulation selon la source.",
-  "bascule": "Pour un achat, regarde le calendrier du jeton visé, pas ce total.",
-  "date": "2026-12-23",
-  "expire": "2027-01-23"
+  "source2": "",
+  "url2": ""
  },
  {
   "id": "regulation",
   "famille": "hors",
-  "mode": "manuel",
+  "mode": "auto",
   "theme": "Réglementation américaine",
-  "regle": "Bull si une loi ou une règle favorable est définitivement adoptée. Bear si une règle restrictive l'est. Sinon neutre.",
-  "source1": "Orrick (cabinet d'avocats)",
-  "url1": "https://www.orrick.com/en/Insights/2026/10/The-CLARITY-Act-Stalls-in-the-Senate-Whats-Next-for-Digital-Asset-Regulation",
-  "source2": "FDIC (officiel)",
-  "url2": "https://www.fdic.gov/news/financial-institution-letters/2026/final-rulemaking-establish-genius-act-requirements-and",
-  "avis": 0,
-  "valeur": "49 contre 50",
-  "libelle": "vote du Sénat sur le CLARITY Act le 15 septembre, il fallait 60 voix",
-  "pourquoi": "La grande loi crypto est bloquée. La SEC et la CFTC avancent leurs propres règles, plutôt favorables, mais ce ne sont encore que des propositions. Pour les stablecoins, deux règles sont définitives (OCC le 21 octobre, FDIC le 10 décembre) et s'appliquent le 18 janvier. Elles encadrent les émetteurs sans trancher pour le reste du marché : l'avis reste neutre.",
-  "bascule": "Une règle finale de la SEC, ou un nouveau vote en 2027.",
-  "date": "2026-12-26",
-  "expire": "2027-02-07"
+  "regle": "Pas d'avis : la liste est automatique, et dire si un texte aide ou freine demande de le lire.",
+  "source1": "Federal Register (journal officiel américain)",
+  "url1": "https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=stablecoin",
+  "source2": "",
+  "url2": ""
  }
 ]

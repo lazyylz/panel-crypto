@@ -13,6 +13,13 @@ Protocole écrit le 26 décembre 2026, avant les calculs de cette partie. Aucune
 
 **Conventions.** Décision à la clôture, ordre à la clôture suivante, 0,5 % par ordre sauf mention. Mesure principale : écart annuel de rendement logarithmique et ratio de Sharpe, avec une fourchette à 90 % par tirages de blocs de 90 jours, les deux stratégies étant tirées aux mêmes dates. La liquidité hors marché rapporte 0, puis le taux américain à 3 mois en variante.
 
+## Affichage : actualités lues par API (26 décembre 2026)
+
+Demandé par Loulou. Les deux thèmes tenus à la main, hors contexte, sont maintenant lus automatiquement. Aucune règle comptée ne change.
+
+- **Déblocages.** Même règle (bear au-dessus de 2 Md$ sur 30 jours). Source : le fichier public que lit la page de DefiLlama, paliers à venir plus rythme quotidien sur 30 jours. Le premier calcul donne environ 0,86 Md$, contre 834 M$ relevés à la main le 23 décembre. Ce fichier n'est pas une API documentée : il peut disparaître, et le thème sera alors signalé.
+- **Réglementation.** Plus d'avis bear, neutre ou bull : un programme ne sait pas dire si un texte aide ou freine. La page liste les derniers textes du Federal Register dont le titre parle de crypto. Les lois votées par le Congrès n'y figurent pas.
+
 ## A. Contester ×4,35 contre ×3,74
 1. Refaire les chiffres de la version 2 avec le code d'origine, arrêté au 23 décembre 2026.
 2. Écart entre les deux stratégies : fourchette avec des blocs de 30, 90 et 180 jours, contribution des plus gros épisodes, années nécessaires pour que cet écart soit détectable.
