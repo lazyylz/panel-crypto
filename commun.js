@@ -1,4 +1,4 @@
-// Ce que les deux pages partagent : écriture des nombres et des dates, repères de couleur, échelles et graphique.
+// Ce que les trois pages partagent : écriture des nombres et des dates, repères de couleur, échelles et graphique.
 import {plus, contexte, basculeTendance, REGLAGES, CONTEXTE} from './regles.js';
 export const $ = i => document.getElementById(i), MOT = {bear: 'Bear', neutre: 'Neutre', bull: 'Bull', vide: 'Absent'}, BIAIS = {'-1': 'bear', 0: 'neutre', 1: 'bull'};
 export const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], LONG = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -45,10 +45,10 @@ export const majTexte = (genere, cloture) => (cloture ? `Clôture du ${jour(clot
 export const ETATS = {non: 'Non', proche: 'Proche', cours: 'En cours'};
 export const pastille = e => { const i = el('i', 'p ' + e); i.setAttribute('aria-hidden', 'true'); return i; };
 export const retournement = (e, ...t) => el('div', 'retour ' + e, el('p', 'r-tete', 'Retournement : ', pastille(e), el('b', '', ETATS[e])), t.filter(Boolean).map(x => el('p', '', x)));
-export const fiable = F => F ? `Depuis 2018, le prix a franchi sa moyenne ${F.juges} fois en cours de semaine, et ça n'a tenu ${F.semaines} semaines que ${F.tenus} fois.` : '';
-export function retourTendance(t, F) {
+export const fiable = (F, an = 2018) => F ? `Depuis ${an}, le prix a franchi sa moyenne ${F.juges} fois en cours de semaine, et ça n'a tenu ${F.semaines} semaines que ${F.tenus} fois.` : '';
+export function retourTendance(t, F, an) {
   const b = basculeTendance(t), sens = b.vers > 0 ? 'bull' : 'bear', cote = b.vers > 0 ? 'au-dessus' : 'en dessous';
-  if (b.etat === 'cours') return retournement('cours', `Le prix est passé ${cote} de sa moyenne depuis dimanche. La ligne passera à ${sens} si c'est encore vrai à la clôture du dimanche ${date(plus(t.d, 7))}. ${fiable(F)}`);
+  if (b.etat === 'cours') return retournement('cours', `Le prix est passé ${cote} de sa moyenne depuis dimanche. La ligne passera à ${sens} si c'est encore vrai à la clôture du dimanche ${date(plus(t.d, 7))}. ${fiable(F, an)}`);
   return retournement(b.etat, `Pour passer à ${sens}, il faudrait une clôture du dimanche ${cote} d'environ ${dol(rond(b.prix))}, soit ${pc(arrondi(b.effort))} par rapport à la clôture du ${date(t.jour.d)}.`);
 }
 const arrondi = v => Math.abs(v) < 10 ? Math.round(v * 10) / 10 : Math.round(v);

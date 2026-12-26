@@ -34,7 +34,7 @@ export const TEXTES = {
     bascule: t.avis ? `Il faudrait un cumul sur 30 jours ${t.avis < 0 ? 'au-dessus de −' : 'sous +'}${R.etf} M$.` : `Bear sous −${R.etf} M$ en 30 jours, bull au-dessus de +${R.etf} M$.`}),
   adoption: (t, S) => {
     let x = ''; const s = S.adresses;
-    if (s && s.length > 13) { const m = l => l.reduce((a, b) => a + b.v, 0) / l.length, a = m(s.slice(-7)), b = m(s.slice(-14, -7)); x = ` Adresses bitcoin utilisées : ${ent(a)} par jour en moyenne sur 7 relevés (${sg((a / b - 1) * 100)} % par rapport aux 7 d'avant). Elles sont là pour information et ne comptent pas dans l'avis.`; }
+    if (s && s.length > 13 && s.at(-1).d >= plus(t.d, -7)) { const m = l => l.reduce((a, b) => a + b.v, 0) / l.length, a = m(s.slice(-7)), b = m(s.slice(-14, -7)); x = ` Adresses bitcoin utilisées : ${ent(a)} par jour en moyenne sur 7 relevés (${sg((a / b - 1) * 100)} % par rapport aux 7 d'avant). Elles sont là pour information et ne comptent pas dans l'avis.`; }
     return {valeur: ent(t.total / 1e9) + ' Md$', libelle: `stablecoins en circulation, ${sg(t.ecart, 2)} % sur 30 jours`, pourquoi: 'Les stablecoins (jetons calés sur le dollar) sont le cash du marché crypto.' + ' Le site de DefiLlama affiche un total un peu plus bas, sans doute parce qu\'il retire des doubles comptes.' + x, bascule: t.avis ? `Il faudrait une variation ${t.avis < 0 ? 'au-dessus de −' : 'sous +'}${R.stables} % en 30 jours.` : `Bear sous −${R.stables} % en 30 jours, bull au-dessus de +${R.stables} %.`};
   },
 };

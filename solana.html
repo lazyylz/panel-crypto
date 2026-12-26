@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Solana : où en est-on ?</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0d0814">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="preload" href="polices/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="commun.js"><link rel="modulepreload" href="regles.js"><link rel="modulepreload" href="jeton.js"><link rel="stylesheet" href="style.css">
+</head><body><a class="saut" href="#lignes">Aller aux lignes</a><main>
+<header class="une">
+<nav class="cadre pages" aria-label="Pages"><a href="./">Bitcoin et marché</a><a href="xrp.html">XRP</a><a href="solana.html" aria-current="page">Solana</a></nav>
+<div class="cadre dit"><h1 id="titre">Où en est Solana ?</h1><p class="suite" id="suite">Chargement des données…</p><div class="manques" id="manques" hidden></div><p class="direct" id="direct"></p></div>
+<div class="vue"><div class="courbe" id="courbe"></div><div class="cadre bouts" id="bouts"></div></div>
+</header>
+<nav class="aller" aria-label="Sections"><div class="cadre"><a href="#lignes">Lignes</a><a href="#duel">Comparer</a><a href="#historique">Historique</a><a href="#savoir">À savoir</a></div></nav>
+
+<section class="part" id="lignes"><div class="cadre">
+<h2>Bear, bull, et retournement</h2>
+<p class="sous">Bear : baissier. Bull : haussier. Ces lignes décrivent SOL, le jeton de Solana, elles ne disent pas quand acheter.</p>
+<div class="lignes" id="trois"></div>
+<p class="sous" id="maj" style="margin-top:2rem"></p>
+</div></section>
+
+<section class="part" id="duel"><div class="cadre">
+<h2>SOL face au bitcoin</h2>
+<p class="sous">Les deux courbes partent de 100 au début de la période. Glisse le doigt dessus pour lire une date.</p>
+<label class="periode">Période <select id="p-duel"></select></label>
+<div class="lecture" id="l-duel" aria-live="polite"></div>
+<div class="trace" id="g-duel"></div>
+<ul class="legende"><li><i class="t" style="background:var(--violet)"></i>SOL</li><li><i class="t"></i>bitcoin</li></ul>
+<ul class="points" id="lecon"></ul>
+<div class="plis"><details class="pli"><summary>Mouvement par mouvement</summary><div id="phases"></div></details></div>
+</div></section>
+
+<section class="part" id="historique"><div class="cadre">
+<h2>SOL depuis 2020</h2>
+<p class="sous">Les données commencent en août 2020, donc un seul grand cycle complet. La tendance suit la même règle que pour le bitcoin.</p>
+<label class="periode">Période <select id="p-histo"></select></label>
+<div class="lecture" id="l-histo" aria-live="polite" style="min-height:4rem"></div>
+<div class="trace" id="g-histo"></div>
+<ul class="legende"><li><i class="t"></i>prix (échelle logarithmique)</li><li><i class="d"></i>moyenne 200 jours</li><li><i class="m bear"></i>sommet</li><li><i class="m bull"></i>creux</li></ul>
+</div></section>
+
+<section class="part" id="savoir"><div class="cadre deux">
+<h2>À savoir</h2>
+<div class="plis">
+<details class="pli"><summary>Pourquoi SOL n'a pas de ligne « prix bas ou élevé »</summary><div><p>Pour le bitcoin, on regarde le MVRV : le prix divisé par le prix moyen du dernier mouvement. Aucune source gratuite et sans clé ne le donne pour SOL avec assez de passé pour vérifier ce qu'il vaut.</p></div></details>
+<details class="pli"><summary>Les nouveaux SOL</summary><div><p>Le réseau crée des SOL en continu, pour payer ceux qui le sécurisent en bloquant les leurs (le « staking »). Celui qui ne bloque pas ses SOL voit sa part diminuer un peu chaque année. Le rythme baisse avec le temps, jusqu'à 1,5 % par an.</p><p>Fin août 2026, un vote a approuvé de justesse, avec environ 67 % des voix, une baisse deux fois plus rapide. Au 26 décembre 2026, je n'ai pas trouvé de date d'application. Le taux affiché vient du réseau : il changera de lui-même.</p><p class="src">Sources : <a href="https://cryptobriefing.com/solana-double-disinflation-governance-vote/">Crypto Briefing</a> <a href="https://cryptonewsradar.org/blog/post/solana-governance-vote-final-results-sgp-0002-passes-sgp-0003-disputed/">Crypto News Radar</a></p></div></details>
+<details class="pli"><summary>Le contexte</summary><div><p>L'économie et l'argent qui entre dans la crypto sont les mêmes pour tous : ils sont sur la <a href="./#themes">page principale</a>. Leur effet propre sur SOL n'a pas été testé.</p></div></details>
+<details class="pli"><summary>Peu de recul</summary><div><p>SOL n'existe que depuis 2020. Une envolée, une chute et une reprise ne font pas une règle. Aucun chiffre ici ne garantit la suite.</p></div></details>
+<details class="pli"><summary>Sources et vérification</summary><div><p>Prix de clôture : <a href="https://data.binance.vision/">Binance</a>, en USDT, un jeton qui suit le dollar. Nouveaux SOL : <a href="https://solana.com/docs/rpc/http/getinflationrate">réseau Solana</a>. Prix en direct : <a href="https://www.coingecko.com/">CoinGecko</a>. Le <a href="https://github.com/lazyylz/panel-crypto/blob/main/data/journal.jsonl">journal</a> et les <a href="https://github.com/lazyylz/panel-crypto/blob/main/TEST.md">tests sur le passé</a> sont sur GitHub.</p></div></details>
+</div>
+</div></section>
+</main>
+<script type="module">
+import * as C from './commun.js';
+import {page} from './jeton.js';
+const {el, pc, absent, point} = C;
+const nouveaux = I => { const Q = 'Combien de nouveaux SOL ?', n = I && C.noteSource(I); return absent(I) ? C.ligne(Q, 'Donnée absente', el('p', '', C.noteSource(null))) : C.ligne(Q, `${pc(I.parAn)} par an`, n && el('p', '', el('b', '', n)), el('p', '', "C'est le rythme actuel de création. Ces SOL vont à ceux qui bloquent les leurs pour sécuriser le réseau. Sans les bloquer, ta part du total diminue."), C.limite("Une petite partie des frais est détruite, et n'est pas déduite ici. L'effet sur le prix n'a pas été testé : cette ligne ne dit ni bear, ni bull.")); };
+page({
+  cle: 'sol', id: 'solana', nom: 'SOL',
+  DUEL: [{nom: 'Tout, depuis 2020', de: '2020-08-11'}, {nom: '2020-2021 : bull market', de: '2020-08-11', a: '2021-11-08'}, {nom: '2021-2022 : grande baisse', de: '2021-11-08', a: '2022-11-09'}, {nom: '2022-2025 : bull market', de: '2022-11-09', a: '2025-10-06'}, {nom: 'Depuis le sommet du bitcoin', de: '2025-10-06'}],
+  HISTO: [{nom: 'Tout, depuis 2020', de: '2020-08-11'}, {nom: '2020-2021 : première envolée', de: '2020-08-11', a: '2021-12-31'}, {nom: '2022-2023', de: '2022-01-01', a: '2023-12-31'}, {nom: '2024-2025', de: '2024-01-01', a: '2025-12-31'}, {nom: 'Maintenant', de: '2025-07-01'}],
+  suivis: X => [['nouveaux SOL', X.inflation]],
+  lignes: X => [nouveaux(X.inflation)],
+  sansPrix: ["La mesure utilisée pour le bitcoin n'existe pas gratuitement pour SOL.", "Mieux vaut une ligne vide qu'un chiffre trompeur."],
+  lecon: (b, mieux) => point(b.length > 1 ? `Pendant ${b.length} grandes hausses du bitcoin, SOL a fait mieux ${mieux} fois.` : 'Une seule grande hausse du bitcoin à comparer.', b.map(p => `De ${C.date(p.de).slice(C.date(p.de).indexOf(' ') + 1)} à ${C.date(p.a).slice(C.date(p.a).indexOf(' ') + 1)} : ${pc(p.sol)} contre ${pc(p.btc)}.`).join(' ')),
+});
+</script></body></html>

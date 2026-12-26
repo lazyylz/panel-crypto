@@ -113,14 +113,14 @@
   "regle": "Bull si une loi ou une règle favorable est définitivement adoptée. Bear si une règle restrictive l'est. Sinon neutre.",
   "source1": "Orrick (cabinet d'avocats)",
   "url1": "https://www.orrick.com/en/Insights/2026/10/The-CLARITY-Act-Stalls-in-the-Senate-Whats-Next-for-Digital-Asset-Regulation",
-  "source2": "Hokanews",
-  "url2": "https://www.hokanews.com/2026/12/us-regulators-advance-2027-crypto-rules.html",
+  "source2": "FDIC (officiel)",
+  "url2": "https://www.fdic.gov/news/financial-institution-letters/2026/final-rulemaking-establish-genius-act-requirements-and",
   "avis": 0,
   "valeur": "49 contre 50",
   "libelle": "vote du Sénat sur le CLARITY Act le 15 septembre, il fallait 60 voix",
-  "pourquoi": "La grande loi crypto est bloquée. En face, les régulateurs (SEC et CFTC) avancent leurs propres règles, plutôt favorables, mais ce ne sont encore que des propositions.",
+  "pourquoi": "La grande loi crypto est bloquée. La SEC et la CFTC avancent leurs propres règles, plutôt favorables, mais ce ne sont encore que des propositions. Pour les stablecoins, deux règles sont définitives (OCC le 21 octobre, FDIC le 10 décembre) et s'appliquent le 18 janvier. Elles encadrent les émetteurs sans trancher pour le reste du marché : l'avis reste neutre.",
   "bascule": "Une règle finale de la SEC, ou un nouveau vote en 2027.",
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "expire": "2027-02-07"
  }
 ]

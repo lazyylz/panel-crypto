@@ -125,10 +125,10 @@ const bilanZone = l => Object.fromEntries(['a180', 'a365'].map(k => { const x = 
 
 /* ---------- Tout ---------- */
 
-// Un même calcul pour le bitcoin et pour XRP.
+// Un même calcul pour le bitcoin, XRP et SOL.
 function etude(serie, mvrv, debut) {
   const J = parJour(serie, mvrv), j = J.filter(x => x.d >= debut), C = cycles(serie);
-  return {J, j, C, r: {sommets: auxSommets(j, C), creux: auxCreux(j, C), accord: accord(j, C), passages: passages(j), departs: ['2018', '2020', '2022', '2023', '2025'].map(a => compare(j.filter(x => x.d >= a + '-01-01'))), hasard: fourchette(j)}};
+  return {J, j, C, r: {sommets: auxSommets(j, C), creux: auxCreux(j, C), accord: accord(j, C), passages: passages(j), departs: [debut, ...['2020', '2022', '2023', '2025'].map(a => a + '-01-01').filter(d => d > debut)].map(d => compare(j.filter(x => x.d >= d))), hasard: fourchette(j)}};
 }
 export function test(S) {
   const {J, C, r} = etude(S.btc, S.mvrv, DEBUT), avant = J.filter(x => x.d < DEBUT && x.tendance !== null), z = entreesZone(J);
@@ -138,11 +138,12 @@ export function test(S) {
     mvrv: C.map(c => ({type: c.type, d: c.d, mvrv: arr(S.mvrv.find(x => x.d === c.d)?.v ?? null, 2)}))};
 }
 
-// XRP : la même tendance, et l'évolution entre les sommets et les creux du bitcoin.
-export function testXrp(S) {
-  const {j, r} = etude(S.xrp.prix, S.xrp.mvrv, DEBUT), P = new Map(S.xrp.prix.map(x => [x.d, x.v])), C = cycles(S.btc).filter(c => c.d >= '2017-12-01'), fin = [S.btc[S.btc.length - 1].d, j[j.length - 1].d].sort()[0], B = S.btc.find(x => x.d === fin);
+// XRP ou SOL (`k`) : la même tendance, et l'évolution entre les sommets et les creux du bitcoin. Un jeton plus jeune que 2018 commence à sa première lecture.
+export function testJeton(S, k) {
+  const serie = S[k].prix, debut = [DEBUT, lectures(serie)[0].d].sort()[1], depuis = ['2017-12-01', serie[0].d].sort()[1];
+  const {j, r} = etude(serie, S[k].mvrv, debut), P = new Map(serie.map(x => [x.d, x.v])), C = cycles(S.btc).filter(c => c.d >= depuis), fin = [S.btc[S.btc.length - 1].d, j[j.length - 1].d].sort()[0], B = S.btc.find(x => x.d === fin);
   const pts = [...C.map(c => ({d: c.d, type: c.type, provisoire: !c.confirme, btc: c.v})), {d: fin, type: 'jour', btc: B.v}];
-  return {version: VERSION, debut: DEBUT, fin, ...r, franchis: franchissements(S.xrp.prix, DEBUT), phases: pts.slice(1).map((b, i) => { const a = pts[i]; return {de: a.d, a: b.d, sens: a.type, provisoire: !!b.provisoire || b.type === 'jour', btc: evol(a.btc, b.btc), xrp: evol(P.get(a.d), P.get(b.d))}; }).filter(x => x.de < x.a),
+  return {version: VERSION, debut, fin, ...r, franchis: franchissements(serie, debut), phases: pts.slice(1).map((b, i) => { const a = pts[i]; return {de: a.d, a: b.d, sens: a.type, provisoire: !!b.provisoire || b.type === 'jour', btc: evol(a.btc, b.btc), [k]: evol(P.get(a.d), P.get(b.d))}; }).filter(x => x.de < x.a),
     sousUn: arr(j.filter(x => x.mvrv !== null && x.mvrv < 1).length / j.filter(x => x.mvrv !== null).length * 100, 0)};
 }
 
@@ -153,7 +154,7 @@ export function compact(S, debut = '2011-01-01') {
   const J = continu(parJour(S.btc, S.mvrv).filter(j => j.d >= debut)), mvrv = new Map(S.mvrv.map(x => [x.d, x.v])), X = J.map(j => etat(S, j.d).contexte);
   return {version: VERSION, debut, fin: J[J.length - 1].d, prix: J.map(j => net(j.p)), mvrv: J.map(j => arr(mvrv.get(j.d) ?? null, 4)), tendance: J.map(j => j.tendance), appuis: X.map(x => x.appuis), freins: X.map(x => x.freins), absents: X.map(x => x.absents.length), cycles: repere(S.btc, debut)};
 }
-export function compactXrp(S, debut = S.xrp.prix[0].d) {
-  const J = continu(parJour(S.xrp.prix, S.xrp.mvrv).filter(j => j.d >= debut)), B = new Map(S.btc.map(x => [x.d, x.v]));
-  return {version: VERSION, debut, fin: J[J.length - 1].d, prix: J.map(j => Number(j.p.toPrecision(4))), btc: J.map(j => Math.round(B.get(j.d) ?? 0) || null), mvrv: J.map(j => arr(j.mvrv, 3)), tendance: J.map(j => j.tendance), cycles: repere(S.xrp.prix, debut)};
+export function compactJeton(S, k, debut = S[k].prix[0].d) {
+  const J = continu(parJour(S[k].prix, S[k].mvrv).filter(j => j.d >= debut)), B = new Map(S.btc.map(x => [x.d, x.v]));
+  return {version: VERSION, debut, fin: J[J.length - 1].d, prix: J.map(j => Number(j.p.toPrecision(4))), btc: J.map(j => Math.round(B.get(j.d) ?? 0) || null), ...(S[k].mvrv ? {mvrv: J.map(j => arr(j.mvrv, 3))} : {}), tendance: J.map(j => j.tendance), cycles: repere(S[k].prix, debut)};
 }
