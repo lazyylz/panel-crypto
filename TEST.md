@@ -1,3 +1,10 @@
+# Affichage : tendance et valorisation regroupées (26 décembre 2026)
+
+- **Problème.** Deux lignes séparées passaient pour deux confirmations. Leur corrélation est de 0,75 (phase 2, partie G).
+- **Changement.** La page les montre ensemble, sous « Où en est le cycle ? », avec une explication et la part des jours passés dans chaque combinaison depuis 2018. Affichage seulement : aucune règle ne change, la version reste la 3.1.
+
+---
+
 # Phase 2 : audit de robustesse (26 décembre 2026)
 
 Protocole écrit le 26 décembre 2026, avant les calculs de cette partie. Aucune règle du panel ne change : la version reste la 3.1, et le site n'est pas modifié. Les scripts sont hors du dépôt.

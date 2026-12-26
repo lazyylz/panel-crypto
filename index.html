@@ -14,7 +14,7 @@
 
 <section class="part" id="lignes"><div class="cadre">
 <h2>Bear, bull, et retournement</h2>
-<p class="sous">Bear : baissier, ou pèse sur les prix. Bull : haussier, ou soutient les prix. Ces lignes décrivent le marché, elles ne disent pas quand acheter.</p>
+<p class="sous">Bear : baissier, ou pèse sur les prix. Bull : haussier, ou soutient les prix. Cette partie décrit le marché, elle ne dit pas quand acheter.</p>
 <div class="lignes" id="trois"></div>
 <p class="sous" id="maj" style="margin-top:2rem"></p>
 </div></section>
@@ -40,6 +40,7 @@
 <h2>À savoir</h2>
 <div class="plis">
 <details class="pli"><summary>Comment la tendance est calculée</summary><div><p>La clôture du dimanche (heure UTC) est comparée à la moyenne des 200 dernières clôtures. Au-dessus : bull. En dessous : bear. Une seule lecture par semaine, pour éviter les allers-retours.</p><p>Cette moyenne est en retard par construction : elle constate un changement, elle ne l'annonce pas.</p></div></details>
+<details class="pli"><summary>Pourquoi tendance et prix sont regroupés</summary><div><p>Les deux partent du même prix, donc elles se répètent en grande partie. « Bear et prix bas » n'est pas une double confirmation : c'est presque la même information, dite deux fois. Le détail est sous « <a href="#lignes">Où en est le cycle ?</a> ».</p></div></details>
 <details class="pli"><summary>Ce que veut dire « prix bas » ou « prix élevé »</summary><div><p>Le MVRV divise le prix par le prix moyen auquel les bitcoins ont bougé pour la dernière fois. Sous 1, le prix est bas. À partir de 2,07, il est élevé : c'était le quart des jours les plus chers de 2018 à 2026. Cette deuxième limite est un repère, elle n'a pas été testée.</p><p>Cette ligne n'est ni bear ni bull : un prix bas peut encore baisser, un prix élevé peut encore monter.</p></div></details>
 <details class="pli"><summary>Ce que veut dire « retournement »</summary><div><p>« Non » : la donnée est loin de sa limite. « Proche » : elle en est tout près. « En cours » : le prix a franchi sa moyenne depuis dimanche, et la clôture du dimanche suivant dira si ça tient.</p><p id="fiable"></p><p>C'est un constat, pas une prévision. 12 signaux censés annoncer les retournements plus tôt ont été testés : aucun n'était à la fois plus rapide et aussi fiable.</p></div></details>
 <details class="pli"><summary>Comment le contexte est compté</summary><div><p>7 thèmes, chacun bear, neutre ou bull selon une règle écrite d'avance. Ils sont comptés, jamais additionnés en verdict : aucun lien solide avec la suite du prix n'a été montré. Les données sont américaines, faute de mesure publique simple pour le monde entier.</p></div></details>
@@ -68,13 +69,13 @@ function haut() {
   $('maj').textContent = C.fr(C.majTexte(D.genere, t?.jour.d, t?.statut === 'ok' ? t.sources : null)); trois(t, v, c); themes();
 }
 
-/* ---------- Les trois lignes ---------- */
+/* ---------- Le cycle (tendance et valorisation, regroupées) et le contexte ---------- */
 const alerte = r => C.noteSource(r) ? el('p', '', el('b', '', C.noteSource(r))) : null, vide = q => C.ligne(q, 'Donnée absente', el('p', '', C.noteSource(null)));
 function trois(t, v, c) {
   const Q = ['Dans quel sens va le prix ?', 'Le prix est-il bas ou élevé ?', 'Et autour, ça aide ou ça pèse ?'], S = T?.sommets.filter(x => x.bascule), F = T?.franchis, P = T?.passages; if (F) $('fiable').textContent = C.fr(C.fiable(F));
   const lg = x => Math.log(x / .5) / Math.log(8) * 100, {mvrvBas: b, mvrvHaut: h} = REGLAGES, r = v && basculeValeur(v, H && v.d === H.fin ? H.prix.at(-1) : t?.jour.d === v.d ? t.jour.prix : null), gain = v && (v.mvrv - 1) * 100;
   const ordre = [...comptes()].sort((x, y) => (absent(x) ? 2 : x.avis) - (absent(y) ? 2 : y.avis)), pres = comptes().filter(x => !absent(x) && [-1, 0, 1].includes(x.vers));
-  $('trois').replaceChildren(
+  $('trois').replaceChildren(cycle(t, v,
     t ? C.ligne(Q[0], avis(etat(t)), C.jaugeTendance(t), alerte(t),
       el('p', '', `Dimanche ${date(t.d)}, le bitcoin a fini à ${dol(t.prix)}, soit ${pc(Math.round(t.ecart))} par rapport à sa moyenne des 200 derniers jours.` + (t.depuis ? ` La tendance est ${MOT[etat(t)].toLowerCase()} depuis le ${date(t.depuis)}.` : '')),
       C.retourTendance(t, F),
@@ -82,12 +83,41 @@ function trois(t, v, c) {
     v ? C.ligne(Q[1], C.VALEUR[v.etat], C.jauge([['bas', lg(b), v.etat === 'basse'], ['ni l\'un ni l\'autre', lg(h) - lg(b), v.etat === 'intermediaire'], ['élevé', 100 - lg(h), v.etat === 'elevee']], lg(v.mvrv), 'MVRV ' + C.mvrvTexte(v.mvrv)), alerte(v),
       el('p', '', `En moyenne, les bitcoins valent ${dec(Math.abs(gain), Math.abs(gain) < 10 ? 1 : 0)} % de ${gain < 0 ? 'moins' : 'plus'} que lors de leur dernier mouvement.` + (H ? ` Depuis 2018, ${rangMvrv(v.mvrv)} % des jours ont été moins chers selon cette mesure.` : '')),
       C.retournement(r.etat, `Le prix ${r.vers === 'intermediaire' ? 'ne sera plus ' + (v.etat === 'basse' ? '« bas »' : '« élevé »') : `sera « ${r.vers === 'basse' ? 'bas' : 'élevé'} »`} avec une clôture ${v.mvrv < r.limite ? 'au-dessus' : 'en dessous'} d'environ ${r.prix ? dol(Number(r.prix.toPrecision(4))) : 'MVRV ' + dec(r.limite)}.`),
-      C.limite(v.etat === 'elevee' ? 'Ni bear ni bull : un prix élevé peut encore monter longtemps.' : 'Ni bear ni bull : un prix bas peut encore baisser.' + (T ? ` Après être passé sous cette limite, le bitcoin a encore perdu ${etendue(T.zone.entrees.filter(x => x.a365 !== null).map(x => Math.abs(x.pire)))} % selon les cas.` : ''))) : vide(Q[1]),
+      C.limite(v.etat === 'elevee' ? 'Ni bear ni bull : un prix élevé peut encore monter longtemps.' : 'Ni bear ni bull : un prix bas peut encore baisser.' + (T ? ` Après être passé sous cette limite, le bitcoin a encore perdu ${etendue(T.zone.entrees.filter(x => x.a365 !== null).map(x => Math.abs(x.pire)))} % selon les cas.` : ''))) : vide(Q[1])),
     c.freins + c.neutres + c.appuis ? C.ligne(Q[2], C.contexteMot(c), el('div', 'sept', ordre.map(x => marque(etat(x)))),
       el('p', '', `Sur ${ordre.length} thèmes : ${c.freins} bear, ${pl(c.neutres, 'neutre')}, ${c.appuis} bull` + (c.absents.length ? `, ${pl(c.absents.length, 'absent')}` : '') + '. C\'est un compte, pas une note.'),
       C.retournement(pres.length ? 'proche' : 'non', pres.length ? `${pl(pres.length, 'thème')} proche${pres.length > 1 ? 's' : ''} de changer : ${enum_(pres.map(x => `${court(x)} (vers ${MOT[C.biaisDe(x.vers)].toLowerCase()})`))}.` : 'Aucun thème n\'est tout près de sa limite.'),
       C.limite('L\'effet de ces thèmes sur la suite du prix n\'a pas été démontré. ', lien('Voir les thèmes', '#themes'), '.')) : vide(Q[2]));
 }
+// Tendance et valorisation se répètent en grande partie (TEST.md, phase 2, partie G) : elles sont montrées comme un seul constat.
+const PRIX = {basse: 'bas', intermediaire: 'ni bas ni élevé', elevee: 'élevé'};
+function cycle(t, v, ...deux) {
+  const nom = t && MOT[etat(t)].toLowerCase(), R = H && partages(), n = t && v && R ? R[t.avis][v.etat] : null, sous = a => { const h = a.querySelector('h3'); h.replaceWith(el('h4', '', h.textContent)); return a; };
+  const part = x => x === 0 ? 'jamais' : x < 1 ? 'moins de 1 % des jours' : `${Math.round(x)} % des jours`;
+  return el('article', 'cycle', el('h3', '', 'Où en est le cycle ?'),
+    el('p', 'reponse', t ? avis(etat(t)) : 'Tendance absente', ', ', v ? `prix ${PRIX[v.etat]}` : 'valorisation absente'),
+    el('p', '', 'Tendance et valorisation sont regroupées, car elles partent du même prix. Quand il chute longtemps, la tendance devient bear et le prix se rapproche de « bas ». Quand il monte, c\'est l\'inverse.'),
+    el('p', 'cle', el('b', '', "Si elles vont dans le même sens, ça compte pour un seul indice, pas pour deux.")),
+    n === null ? null : el('p', '', n === 0 ? `La combinaison d'aujourd'hui (${nom}, prix ${PRIX[v.etat]}) n'était jamais arrivée depuis 2018.` : `La combinaison d'aujourd'hui (${nom}, prix ${PRIX[v.etat]}) représente ${part(n)} depuis 2018. Elle situe le marché, elle ne dit pas ce que le prix va faire.`),
+    el('div', 'paire', deux.map(sous)),
+    R ? pliCycle(R, part) : null);
+}
+// Part des jours depuis 2018 dans chaque combinaison, en %. Une seule lecture par jour, les jours sans donnée sont laissés de côté.
+function partages() {
+  const r = {1: {basse: 0, intermediaire: 0, elevee: 0}, '-1': {basse: 0, intermediaire: 0, elevee: 0}}; let n = 0;
+  for (let i = C.idx(H, '2018-01-01'); i < H.prix.length; i++) { const t = H.tendance[i], e = C.valeurDe(H.mvrv[i]); if (t === null || e === null) continue; r[t][e]++; n++; }
+  for (const x of Object.values(r)) for (const k in x) x[k] = x[k] / n * 100; return r;
+}
+function pliCycle(R, part) {
+  const d = C.pli('Pourquoi les regrouper ?',
+    el('p', '', 'La tendance compare le prix à sa moyenne des 200 derniers jours. La valorisation le compare au prix moyen auquel les bitcoins ont bougé pour la dernière fois. Ces deux moyennes suivent le prix avec du retard, donc elles racontent souvent la même histoire.'),
+    el('p', '', 'Mesuré depuis 2018, leur lien est de 0,75 (calcul du 26 décembre 2026). À 0, elles seraient sans rapport. À 1, elles classeraient les jours exactement pareil.'),
+    el('p', '', 'Voici combien de temps chaque combinaison a duré depuis 2018 :'),
+    tableau(['Prix', 'Tendance bear', 'Tendance bull'], ['basse', 'intermediaire', 'elevee'].map(k => [C.VALEUR[k], part(R[-1][k]), part(R[1][k])])),
+    el('p', '', "Ce que l'une ajoute à l'autre : la tendance donne le sens du mouvement, la valorisation dit s'il est allé loin. Aucune des deux n'annonce la suite."));
+  d.open = plie; d.ontoggle = () => { plie = d.open; }; d.classList.add('seul'); return d;
+}
+let plie = false;
 const rangMvrv = v => { const l = H.mvrv.filter((x, i) => x !== null && C.dat(H, i) >= '2018-01-01'); return Math.round(l.filter(x => x < v).length / l.length * 100); };
 
 /* ---------- Les thèmes ---------- */

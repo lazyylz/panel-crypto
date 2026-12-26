@@ -5,7 +5,8 @@ Page statique pour GitHub Pages. Aucune clé, aucune donnée personnelle.
 - XRP : https://lazyylz.github.io/panel-crypto/xrp.html
 - Solana : https://lazyylz.github.io/panel-crypto/solana.html
 
-## Trois lectures, sans note globale
+## Le cycle et le contexte, sans note globale
+Tendance et valorisation sont regroupées sur la page sous « Où en est le cycle ? », car elles se répètent en grande partie (corrélation de 0,75). Leurs calculs n'ont pas changé.
 - **Tendance** : clôture du dimanche comparée à la moyenne des 200 derniers jours. Indicateur en retard : il constate, il ne prédit pas.
 - **Valorisation** : MVRV, le prix divisé par le prix moyen auquel les bitcoins ont bougé pour la dernière fois. Il dit si le prix est bas ou élevé, pas quand acheter.
 - **Contexte** : 7 thèmes de macro et de liquidité américaines, chacun bear (il pèse sur les prix), neutre ou bull (il les soutient). Ils sont comptés, jamais additionnés en verdict.
