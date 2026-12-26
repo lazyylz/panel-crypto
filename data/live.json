@@ -1,6 +1,6 @@
 {
  "version": "3.1",
- "genere": "2026-12-26T01:20:14.458Z",
+ "genere": "2026-12-26T02:25:50.323Z",
  "tendance": {
   "d": "2026-12-20",
   "avis": -1,
@@ -16,16 +16,16 @@
    "ecart": -27.101379047794005
   },
   "statut": "ok",
-  "verifie": "2026-12-26T01:20:14.458Z",
+  "verifie": "2026-12-26T02:25:50.323Z",
   "expire": "2026-12-30"
  },
  "valorisation": {
-  "etat": "basse",
-  "d": "2026-12-24",
-  "mvrv": 0.9952852310025226,
+  "etat": "intermediaire",
+  "d": "2026-12-25",
+  "mvrv": 1.0090929776800275,
   "statut": "ok",
-  "verifie": "2026-12-26T01:20:14.458Z",
-  "expire": "2026-12-29"
+  "verifie": "2026-12-26T02:25:50.323Z",
+  "expire": "2026-12-30"
  },
  "contexte": {
   "freins": 4,
@@ -52,7 +52,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-26T01:20:14.458Z",
+   "verifie": "2026-12-26T02:25:50.323Z",
    "expire": "2027-01-05"
   },
   {
@@ -73,7 +73,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-26T01:20:14.458Z",
+   "verifie": "2026-12-26T02:25:50.323Z",
    "expire": "2027-01-05"
   },
   {
@@ -94,7 +94,7 @@
    "vers": null,
    "date": "2026-12-25",
    "statut": "ok",
-   "verifie": "2026-12-26T01:20:14.458Z",
+   "verifie": "2026-12-26T02:25:50.323Z",
    "expire": "2027-01-05"
   },
   {
@@ -115,7 +115,7 @@
    "vers": null,
    "date": "2026-12-22",
    "statut": "ok",
-   "verifie": "2026-12-26T01:20:14.458Z",
+   "verifie": "2026-12-26T02:25:50.323Z",
    "expire": "2027-01-05"
   },
   {
@@ -136,7 +136,7 @@
    "vers": -1,
    "date": "2026-12-24",
    "statut": "ok",
-   "verifie": "2026-12-26T01:20:14.458Z",
+   "verifie": "2026-12-26T02:25:50.323Z",
    "expire": "2027-01-05"
   },
   {
@@ -157,7 +157,7 @@
    "vers": null,
    "date": "2026-12-24",
    "statut": "ok",
-   "verifie": "2026-12-26T01:20:14.458Z",
+   "verifie": "2026-12-26T02:25:50.323Z",
    "expire": "2027-01-03"
   },
   {
@@ -172,13 +172,13 @@
    "url2": "https://www.blockchain.com/explorer/charts/n-unique-addresses",
    "valeur": "279 Md$",
    "libelle": "stablecoins en circulation, −0,99 % sur 30 jours",
-   "pourquoi": "Les stablecoins (jetons calés sur le dollar) sont le cash du marché crypto. Le site de DefiLlama affiche un total un peu plus bas, sans doute parce qu'il retire des doubles comptes. Adresses bitcoin utilisées : 547 517 par jour en moyenne sur 7 relevés (+11,6 % par rapport aux 7 d'avant). Elles sont là pour information et ne comptent pas dans l'avis.",
+   "pourquoi": "Les stablecoins (jetons calés sur le dollar) sont le cash du marché crypto. Le site de DefiLlama affiche un total un peu plus bas, sans doute parce qu'il retire des doubles comptes.",
    "bascule": "Bear sous −1 % en 30 jours, bull au-dessus de +1 %.",
    "avis": 0,
    "vers": -1,
    "date": "2026-12-25",
    "statut": "ok",
-   "verifie": "2026-12-26T01:20:14.458Z",
+   "verifie": "2026-12-26T02:25:50.323Z",
    "expire": "2026-12-30"
   },
   {
@@ -199,7 +199,7 @@
    "vers": null,
    "date": "2026-12-25",
    "statut": "ok",
-   "verifie": "2026-12-26T01:20:14.458Z",
+   "verifie": "2026-12-26T02:25:50.323Z",
    "expire": "2027-01-05"
   },
   {
@@ -229,14 +229,14 @@
    "regle": "Bull si une loi ou une règle favorable est définitivement adoptée. Bear si une règle restrictive l'est. Sinon neutre.",
    "source1": "Orrick (cabinet d'avocats)",
    "url1": "https://www.orrick.com/en/Insights/2026/10/The-CLARITY-Act-Stalls-in-the-Senate-Whats-Next-for-Digital-Asset-Regulation",
-   "source2": "Hokanews",
-   "url2": "https://www.hokanews.com/2026/12/us-regulators-advance-2027-crypto-rules.html",
+   "source2": "FDIC (officiel)",
+   "url2": "https://www.fdic.gov/news/financial-institution-letters/2026/final-rulemaking-establish-genius-act-requirements-and",
    "avis": 0,
    "valeur": "49 contre 50",
    "libelle": "vote du Sénat sur le CLARITY Act le 15 septembre, il fallait 60 voix",
-   "pourquoi": "La grande loi crypto est bloquée. En face, les régulateurs (SEC et CFTC) avancent leurs propres règles, plutôt favorables, mais ce ne sont encore que des propositions.",
+   "pourquoi": "La grande loi crypto est bloquée. La SEC et la CFTC avancent leurs propres règles, plutôt favorables, mais ce ne sont encore que des propositions. Pour les stablecoins, deux règles sont définitives (OCC le 21 octobre, FDIC le 10 décembre) et s'appliquent le 18 janvier. Elles encadrent les émetteurs sans trancher pour le reste du marché : l'avis reste neutre.",
    "bascule": "Une règle finale de la SEC, ou un nouveau vote en 2027.",
-   "date": "2026-12-24",
+   "date": "2026-12-26",
    "expire": "2027-02-07",
    "statut": "ok"
   }
@@ -379,23 +379,112 @@
     "ecart": -29.124799398249223
    },
    "statut": "ok",
-   "verifie": "2026-12-26T01:20:14.458Z",
+   "verifie": "2026-12-26T02:25:50.323Z",
    "expire": "2026-12-30"
   },
   "mvrv": {
    "d": "2026-12-25",
    "mvrv": 0.5980616331393952,
    "statut": "ok",
-   "verifie": "2026-12-26T01:20:14.458Z",
+   "verifie": "2026-12-26T02:25:50.323Z",
    "expire": "2026-12-30"
+  },
+  "ripple": {
+   "d": "2026-12-26",
+   "comptes": 88,
+   "total": 99985505573.70915,
+   "libres": 4128056860.371851,
+   "bloques": 30800000000,
+   "part": 34.93312021573261,
+   "statut": "ok",
+   "verifie": "2026-12-26T02:25:50.323Z",
+   "expire": "2027-01-05"
+  },
+  "declaration": {
+   "d": "2026-09-30",
+   "detenus": 36809481946,
+   "bloques": 31700000000,
+   "avant": "2026-06-30",
+   "sortis": 846571968,
+   "hausse": 1.3582192464291116,
+   "expire": "2027-02-27",
+   "parAn": 5.502015184685027,
+   "sources": [
+    [
+     "Ripple, déclaration de fin de trimestre",
+     "https://ripple.com/xrp/"
+    ],
+    [
+     "AllAboutXRP, déclaration au 30 juin 2026",
+     "https://allaboutxrp.com/news/ripple-xrp-holdings-escrow-june-2026"
+    ]
+   ],
+   "statut": "ok"
+  }
+ },
+ "sol": {
+  "tendance": {
+   "d": "2026-12-20",
+   "avis": -1,
+   "prix": 59.5,
+   "moyenne": 85.16375,
+   "ecart": -30.13459365046748,
+   "depuis": "2026-11-08",
+   "jour": {
+    "d": "2026-12-25",
+    "avis": -1,
+    "prix": 61.38,
+    "moyenne": 85.02495000000003,
+    "ecart": -27.809425351029336
+   },
+   "statut": "ok",
+   "verifie": "2026-12-26T02:25:50.323Z",
+   "expire": "2026-12-30"
+  },
+  "inflation": {
+   "d": "2026-12-26",
+   "parAn": 3.5,
+   "statut": "ok",
+   "verifie": "2026-12-26T02:25:50.323Z",
+   "expire": "2027-01-05"
   }
  },
  "journal": {
-  "lignes": 3,
+  "lignes": 4,
   "debut": "2026-12-25T22:49:44.148Z",
   "intact": true,
   "raison": "",
   "dernieres": [
+   {
+    "n": 4,
+    "publie": "2026-12-26T02:25:50.323Z",
+    "version": "3.1",
+    "tendance": {
+     "avis": -1,
+     "lue": "2026-12-20",
+     "cloture": 46324.3,
+     "moyenne": 68801.4,
+     "depuis": "2026-11-15",
+     "jour": {
+      "d": "2026-12-25",
+      "cloture": 49891.3,
+      "moyenne": 68439.3
+     },
+     "bascule": "non"
+    },
+    "valorisation": {
+     "etat": "intermediaire",
+     "mvrv": 1.00909,
+     "d": "2026-12-25",
+     "bascule": "proche"
+    },
+    "contexte": {
+     "freins": 4,
+     "neutres": 3,
+     "appuis": 0,
+     "absents": []
+    }
+   },
    {
     "n": 3,
     "publie": "2026-12-26T01:20:14.458Z",
