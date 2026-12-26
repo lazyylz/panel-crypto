@@ -1,8 +1,9 @@
 // Relève les séries publiques, sans clé. Une source en panne ne bloque pas les autres.
+import {comptesRipple, bloquesPar, poidsRipple} from './offre.mjs';
 
-async function get(u, essais = 3) {
+async function get(u, essais = 3, plus = {}) {
   for (let i = 0; ; i++) try {
-    const r = await fetch(u, {headers: {'User-Agent': 'panel-biais'}, signal: AbortSignal.timeout(60000)});
+    const r = await fetch(u, {...plus, headers: {'User-Agent': 'panel-biais', ...plus.headers}, signal: AbortSignal.timeout(60000)});
     if (!r.ok) throw Error(r.status + ' ' + new URL(u).host);
     return await r.text();
   } catch (e) { if (i >= essais - 1) throw e; await new Promise(k => setTimeout(k, 3000 * (i + 1))); }
@@ -21,6 +22,12 @@ export const lireFred = (t, id) => verifie(t.trim().split(/\r?\n/).slice(1).map(
 export function lireCoinMetrics(t, nom = 'bitcoin') {
   const l = trie(JSON.parse(t).data.map(x => ({d: x.time.slice(0, 10), p: Number(x.PriceUSD), m: Number(x.CapMVRVCur)})));
   return {prix: verifie(l.filter(x => x.p > 0).map(x => ({d: x.d, v: x.p})), 'prix, ' + nom, 3000), mvrv: verifie(l.filter(x => x.m > 0).map(x => ({d: x.d, v: x.m})), 'MVRV, ' + nom, 3000)};
+}
+// Clôtures quotidiennes de SOL (heure UTC) sur Binance, en USDT. Le jour en cours, pas fini, est laissé de côté.
+export const lireBinance = (l, auj, min = 2000) => ({prix: verifie(trie(l.map(x => ({d: new Date(x[0]).toISOString().slice(0, 10), v: Number(x[4])}))).filter(x => x.d < auj), 'prix, SOL', min)});
+// Nouveaux SOL créés en un an, en % de l'offre, lus sur le réseau Solana.
+export function lireInflationSol(t, auj) {
+  const v = JSON.parse(t).result?.total * 100; if (!(v > 0 && v < 10)) throw Error('inflation de Solana illisible'); return {d: auj, parAn: Math.round(v * 100) / 100};
 }
 // Seuls les jours finis comptent : le point du jour bouge encore, et ferait changer l'avis d'un relevé à l'autre.
 export const lireStables = (t, auj) => verifie(JSON.parse(t).map(x => ({d: jourDe(x.date), v: Number(x.totalCirculatingUSD?.peggedUSD)})).filter(x => x.d >= '2017-11-29' && x.d < auj), 'stablecoins', 1000);
@@ -58,11 +65,30 @@ const lireAdresses = t => JSON.parse(t).values.map(x => ({d: jourDe(x.x), v: x.y
 
 const fred = id => async () => lireFred(await get(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=2009-01-01`), id);
 const cm = id => `https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=${id}&metrics=PriceUSD,CapMVRVCur&frequency=1d&start_time=2010-07-01&page_size=10000`;
+const jourMeme = () => new Date().toISOString().slice(0, 10);
+async function binance(paire, debut = Date.parse('2020-08-01')) {
+  const r = []; for (let de = debut; ;) { const l = JSON.parse(await get(`https://data-api.binance.vision/api/v3/klines?symbol=${paire}&interval=1d&limit=1000&startTime=${de}`)); r.push(...l); if (l.length < 1000) return r; de = l.at(-1)[0] + 864e5; }
+}
+// Tous les comptes sont lus au même instant du registre (`ledger`), pour ne pas compter deux fois un transfert entre eux.
+const registre = async (method, p) => { const r = JSON.parse(await get('https://xrplcluster.com', 4, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({method, params: [p]})})).result; if (r?.error && r.error !== 'actNotFound') throw Error('registre XRP : ' + r.error); return r; };
+async function ripple() {
+  const noms = comptesRipple(JSON.parse(await get('https://api.xrpscan.com/api/v1/names/well-known'))), {ledger} = await registre('ledger', {ledger_index: 'validated'}), ledger_index = Number(ledger.ledger_index), r = [];
+  const lire = async compte => {
+    const a = (await registre('account_info', {account: compte, ledger_index})).account_data; if (!a) return; // compte fermé
+    const objets = []; let marker; if (a.OwnerCount) do { const o = await registre('account_objects', {account: compte, type: 'escrow', ledger_index, limit: 400, ...(marker ? {marker} : {})}); objets.push(...o.account_objects); marker = o.marker; } while (marker);
+    r.push({solde: Number(a.Balance) / 1e6, bloques: bloquesPar(compte, objets)});
+  };
+  const file = [...noms]; await Promise.all(Array.from({length: 5}, async () => { while (file.length) await lire(file.pop()); }));
+  return poidsRipple(r, Number(ledger.total_coins) / 1e6, jourMeme());
+}
 const SOURCES = {
   coeur: fred('CPILFENS'), totale: fred('CPIAUCNS'), postes: fred('PAYEMS'), chomage: fred('UNRATE'), fed: fred('DFEDTARU'), dix: fred('DGS10'), bilan: fred('WALCL'), nasdaq: fred('NASDAQCOM'),
   btc: async () => lireCoinMetrics(await get(cm('btc'))),
   xrp: async () => lireCoinMetrics(await get(cm('xrp')), 'XRP'),
-  stables: async () => lireStables(await get('https://stablecoins.llama.fi/stablecoincharts/all'), new Date().toISOString().slice(0, 10)),
+  ripple,
+  sol: async () => lireBinance(await binance('SOLUSDT'), jourMeme()),
+  inflationSol: async () => lireInflationSol(await get('https://api.mainnet-beta.solana.com', 3, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{"jsonrpc":"2.0","id":1,"method":"getInflationRate"}'}), jourMeme()),
+  stables: async () => lireStables(await get('https://stablecoins.llama.fi/stablecoincharts/all'), jourMeme()),
   etf: async () => lireEtf(await get('https://bitcoinnewsoffice.com/data/etf-flows.csv')),
   farside: async () => lireFarside(await get('https://farside.co.uk/btc/', 1)),
   vols: async () => lireVols(await get('https://api.llama.fi/hacks')),

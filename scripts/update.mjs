@@ -3,6 +3,7 @@
 //   data/journal.jsonl     une ligne ajoutée à chaque fois que l'affichage change (voir journal.mjs)
 //   data/historique.json   le bitcoin jour par jour depuis 2011, recalculé avec les règles d'aujourd'hui
 //   data/xrp.json          la même chose pour XRP, depuis août 2014
+//   data/sol.json          la même chose pour SOL, depuis août 2020
 //   data/test.json         les résultats du test sur le passé (voir TEST.md)
 // Une source en panne garde sa dernière valeur connue, avec sa date, et la page le signale.
 import {readFileSync, writeFileSync, existsSync} from 'node:fs';
@@ -10,7 +11,8 @@ import {fileURLToPath} from 'node:url';
 import {etat, tendance, contexte, basculeTendance, basculeValeur, plus, VERSION, CONTEXTE} from './regles.mjs';
 import {toutes, controleEtf} from './sources.mjs';
 import {TEXTES, hacks} from './textes.mjs';
-import {test, testXrp, compact, compactXrp} from './passe.mjs';
+import {test, testJeton, compact, compactJeton} from './passe.mjs';
+import {declarationRipple} from './offre.mjs';
 import * as J from './journal.mjs';
 
 const ici = p => new URL('../data/' + p, import.meta.url), lire = p => JSON.parse(readFileSync(ici(p), 'utf8'));
@@ -23,16 +25,18 @@ for (const [k, m] of Object.entries(erreurs)) alerte(`${k} : ${m}`);
 const e = etat(S, auj, {delais: {}});   // en direct : tout ce qui est publié est connu
 
 // Âge maximal de la donnée elle-même, en jours, avant qu'elle ne soit déclarée absente.
-const AGE = {inflation: 85, emploi: 80, fed: 14, taux: 14, tech: 14, etf: 10, adoption: 5, hacks: 45, prix: 5, mvrv: 5};
+const AGE = {inflation: 85, emploi: 80, fed: 14, taux: 14, tech: 14, etf: 10, adoption: 5, hacks: 45, prix: 5, mvrv: 5, inflationSol: 10, ripple: 10};
 const prec = existsSync(ici('live.json')) ? lire('live.json') : {};
 
-/* ---------- Tendance et valorisation, pour le bitcoin et pour XRP ---------- */
+/* ---------- Tendance et valorisation, pour le bitcoin, XRP et SOL ---------- */
 
 // Nouvelle lecture si la source répond. Sinon, l'ancienne, marquée « panne ». Sinon rien.
 const garde = (neuf, ancien, d, age) => neuf ? {...neuf, statut: 'ok', verifie: maintenant, expire: plus(d, age)} : ancien ? {...ancien, statut: 'panne'} : null;
 const lecture = (serie, ancien) => { const t = serie ? tendance(serie) : null; return garde(t, ancien, t?.jour.d, AGE.prix); };
 const btc = {tendance: lecture(S.btc, prec.tendance), valorisation: garde(e.valorisation, prec.valorisation, e.valorisation?.d, AGE.mvrv)};
-const mx = S.xrp?.mvrv.at(-1), xrp = {tendance: lecture(S.xrp?.prix, prec.xrp?.tendance), mvrv: garde(mx ? {d: mx.d, mvrv: mx.v} : null, prec.xrp?.mvrv, mx?.d, AGE.mvrv)};
+const mx = S.xrp?.mvrv.at(-1), xrp = {tendance: lecture(S.xrp?.prix, prec.xrp?.tendance), mvrv: garde(mx ? {d: mx.d, mvrv: mx.v} : null, prec.xrp?.mvrv, mx?.d, AGE.mvrv), ripple: garde(S.ripple, prec.xrp?.ripple, S.ripple?.d, AGE.ripple), declaration: {...declarationRipple(lire('ripple.json')), statut: 'ok'}};
+const sol = {tendance: lecture(S.sol?.prix, prec.sol?.tendance), inflation: garde(S.inflationSol, prec.sol?.inflation, S.inflationSol?.d, AGE.inflationSol)};
+if (xrp.declaration.expire < auj) alerte('ripple : déclaration trop vieille, à mettre à jour dans data/ripple.json');
 
 /* ---------- Contexte et thèmes à surveiller ---------- */
 
@@ -59,7 +63,8 @@ const lit = t => perime(t) ? {statut: 'absent'} : {avis: t.avis, lue: t.d, clotu
 const releve = {
   tendance: lit(btc.tendance), valorisation: perime(btc.valorisation) ? {statut: 'absent'} : {etat: btc.valorisation.etat, mvrv: r4(btc.valorisation.mvrv), d: btc.valorisation.d, bascule: basculeValeur(btc.valorisation).etat, ...dit(btc.valorisation)},
   contexte: compte, themes: Object.fromEntries(themes.map(t => [t.id, t.statut === 'absent' ? {statut: 'absent'} : {avis: t.avis, valeur: t.valeur, d: t.date, ...(t.vers === null || t.vers === undefined ? {} : {vers: t.vers}), ...dit(t)}])),
-  xrp: {tendance: lit(xrp.tendance), mvrv: perime(xrp.mvrv) ? null : r4(xrp.mvrv.mvrv)},
+  xrp: {tendance: lit(xrp.tendance), mvrv: perime(xrp.mvrv) ? null : r4(xrp.mvrv.mvrv), ripple: perime(xrp.ripple) ? null : {part: Number(xrp.ripple.part.toFixed(1)), bloques: Math.round(xrp.ripple.bloques / 1e6) * 1e6}},
+  sol: {tendance: lit(sol.tendance), inflation: perime(sol.inflation) ? null : sol.inflation.parAn},
 };
 const fichier = fileURLToPath(ici('journal.jsonl')), avant = existsSync(fichier) ? readFileSync(fichier, 'utf8') : '';
 const chaine = J.verifie(avant), ajouts = J.ajoutsSeulement('data/journal.jsonl', fileURLToPath(new URL('..', import.meta.url)));
@@ -69,14 +74,15 @@ if (texte !== avant) writeFileSync(fichier, texte);
 const L = J.lignes(texte), court = ({n, publie, version, releve: r}) => ({n, publie, version, tendance: r.tendance, valorisation: r.valorisation, contexte: r.contexte});
 const journal = {lignes: L.length, debut: JSON.parse(L[0]).publie, intact: chaine.intact && ajouts !== false, raison: chaine.raison || (ajouts === false ? "une ligne a été retirée ou changée dans l'historique du dépôt" : ''), dernieres: L.slice(-12).map(x => court(JSON.parse(x))).reverse()};
 
-ecrire('live.json', {version: VERSION, genere: maintenant, ...btc, contexte: compte, themes, etf, xrp, journal}, 1);
+ecrire('live.json', {version: VERSION, genere: maintenant, ...btc, contexte: compte, themes, etf, xrp, sol, journal}, 1);
 
 /* ---------- Passé recalculé ---------- */
 
 const recalcule = (nom, series, fait) => { const m = series.filter(k => !S[k]); if (m.length) return alerte(`${nom} non recalculé, il manque : ${m.join(', ')}`); try { fait(); } catch (x) { alerte(`${nom} non recalculé : ${x.message}`); } };
 recalcule('historique', ['btc', 'mvrv', 'coeur', 'postes', 'chomage', 'fed', 'dix', 'bilan', 'nasdaq', 'stables', 'etf'], () => ecrire('historique.json', compact(S)));
 recalcule('test', ['btc', 'mvrv'], () => ecrire('test.json', test(S), 1));
-recalcule('XRP', ['btc', 'xrp'], () => ecrire('xrp.json', {...compactXrp(S), test: testXrp(S)}));
+recalcule('XRP', ['btc', 'xrp'], () => ecrire('xrp.json', {...compactJeton(S, 'xrp'), test: testJeton(S, 'xrp')}));
+recalcule('SOL', ['btc', 'sol'], () => ecrire('sol.json', {...compactJeton(S, 'sol'), test: testJeton(S, 'sol')}));
 
 const auto = themes.filter(t => t.mode === 'auto'), ok = auto.filter(t => t.verifie === maintenant).length;
 console.log(`${ok} thèmes automatiques à jour sur ${auto.length}, journal : ${L.length} lignes${texte === avant ? ', rien de nouveau' : ', une ajoutée'}`);

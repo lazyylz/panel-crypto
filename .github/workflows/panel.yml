@@ -46,7 +46,7 @@ jobs:
           done
           echo "::error::Relevé non enregistré : la page n'est pas mise à jour"
           exit 1
-      - run: mkdir _site && cp -r index.html xrp.html style.css commun.js data polices icones _site/ && cp scripts/regles.mjs _site/regles.js
+      - run: mkdir _site && cp -r index.html xrp.html solana.html style.css commun.js jeton.js data polices icones _site/ && cp scripts/regles.mjs _site/regles.js
       - uses: actions/configure-pages@v5
         with:
           enablement: true

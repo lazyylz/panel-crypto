@@ -76,6 +76,29 @@ Ajoutée le 26 décembre 2026, à la demande de l'utilisateur du site. Les avis 
 
 Les cas trop récents pour être jugés sont laissés de côté. Conclusion : un retournement en cours échoue plus souvent qu'il ne tient.
 
+---
+
+# Solana et poids de Ripple
+
+Protocole écrit le 26 décembre 2026, avant de calculer la moindre tendance sur SOL. Aucune règle ne change : la version reste la 3.1.
+
+- **Solana.** Mêmes règles de tendance, sans réglage propre, et mêmes questions que pour XRP : faux départs, suivre ou garder avec sa fourchette, franchissements en semaine, comparaison avec le bitcoin entre les mêmes dates. Le calcul commence à la première lecture possible, 200 jours après la première clôture disponible (août 2020). Je savais déjà que SOL a eu une envolée en 2021, une chute en 2022 et une reprise ensuite.
+- **Poids de Ripple.** Ce que ses comptes connus contiennent, lu sur le registre, et ce qui en est sorti entre deux déclarations de l'entreprise. Pas d'avis bear ou bull : deux déclarations ne permettent aucun test.
+- **Nouveaux SOL.** Le rythme de création annoncé par le réseau. Pas d'avis non plus.
+
+## Résultats, relevés le 26 décembre 2026
+Données de SOL du 28 février 2021 au 25 décembre 2026. Recalculés à chaque relevé dans `data/sol.json`.
+
+**Conclusion : comme pour le bitcoin et XRP, le test ne permet pas de conclure que suivre la tendance rapporte plus que garder.**
+
+- **Faux départs.** 9 sur 11, et 3,9 changements par an.
+- **Suivre ou garder.** 0,5 % par ordre. Depuis février 2021 : suivre ×7,17, garder ×4,08. Depuis 2022 : ×0,61 contre ×0,35. Depuis 2023 : ×1,18 contre ×5,41. Depuis 2025 : ×0,48 contre ×0,29.
+- **Hasard.** Écart de +13 points par an, fourchette à 90 % de −63 à +71 : pas de conclusion.
+- **Franchissements en semaine.** 27, dont 21 confirmés le dimanche et 7 tenus 8 semaines.
+- **Face au bitcoin.** Deux grandes hausses, SOL a fait mieux les deux fois. Dans les deux grandes baisses terminées, il a perdu 14 puis 94 %.
+
+**Comptes de Ripple.** Les 88 comptes connus contiennent 34,9 milliards de XRP, dont 30,8 bloqués. L'entreprise en déclarait 36,8 au 30 septembre, dont 31,7 bloqués. XRPSCAN affichait 34,8 milliards bloqués : il compte encore des blocages qui ne sont plus sur le registre. Il ne sert donc qu'à reconnaître les comptes, et les montants viennent du registre.
+
 # Version 2 (retirée le 25 décembre 2026)
 
 > **Lecture corrigée le 25 décembre 2026.** Le texte ci-dessous est celui d'origine. Trois formules étaient trompeuses :
