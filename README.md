@@ -44,7 +44,7 @@ Une donnée manquante est affichée comme absente. Aucune autre ne parle à sa p
 ## À la main
 Dans `data/base.json`, seuls `unlocks` (nouveaux jetons) et `regulation` sont tenus à la main, hors contexte. Corriger la valeur, le texte, `date` et `expire`. Passé `expire`, le thème est affiché comme absent. Le texte « Maintenant » de `index.html` porte sa date.
 
-Dans `data/ripple.json`, ajouter chaque trimestre la nouvelle déclaration de Ripple (`detenus` comprend les XRP bloqués), puis repousser `expire`. Elle sert seulement à mesurer ce qui sort. Passé `expire`, elle n'est plus affichée. Le poids, lui, est automatique.
+`data/ripple.json` garde les déclarations trimestrielles de Ripple (`detenus` comprend les XRP bloqués). Une déclaration plus récente est lue sur [ripple.com](https://ripple.com/xrp/). Si le site bloque la lecture, l'ajouter à la main : au bout de 150 jours, la dernière n'est plus affichée.
 
 ## Sources
 - Prix de SOL : [Binance](https://data.binance.vision/), en USDT. Nouveaux SOL : [réseau Solana](https://solana.com/docs/rpc/http/getinflationrate).

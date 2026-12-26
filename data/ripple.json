@@ -1,13 +1,11 @@
 {
- "total": 99985641510,
+ "total": 99985605658,
  "declarations": [
   {"d": "2026-06-30", "detenus": 37656053914, "bloques": 32600000000},
-  {"d": "2026-09-30", "detenus": 36810000000, "bloques": 31700000000}
+  {"d": "2026-09-30", "detenus": 36809481946, "bloques": 31700000000}
  ],
- "expire": "2027-02-28",
  "sources": [
-  ["AllAboutXRP, déclaration au 30 juin 2026", "https://allaboutxrp.com/news/ripple-xrp-holdings-escrow-june-2026"],
-  ["KuCoin, déclaration au 30 septembre 2026", "https://www.kucoin.com/news/flash/ripple-releases-3-6-billion-xrp-in-2026-amid-60-price-drop"],
-  ["COINTURK, même déclaration", "https://en.coin-turk.com/ripple-to-unlock-1-billion-xrp-in-final-2026-escrow-release/"]
+  ["Ripple, déclaration de fin de trimestre", "https://ripple.com/xrp/"],
+  ["AllAboutXRP, déclaration au 30 juin 2026", "https://allaboutxrp.com/news/ripple-xrp-holdings-escrow-june-2026"]
  ]
 }

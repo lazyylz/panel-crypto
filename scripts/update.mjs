@@ -34,9 +34,9 @@ const prec = existsSync(ici('live.json')) ? lire('live.json') : {};
 const garde = (neuf, ancien, d, age) => neuf ? {...neuf, statut: 'ok', verifie: maintenant, expire: plus(d, age)} : ancien ? {...ancien, statut: 'panne'} : null;
 const lecture = (serie, ancien) => { const t = serie ? tendance(serie) : null; return garde(t, ancien, t?.jour.d, AGE.prix); };
 const btc = {tendance: lecture(S.btc, prec.tendance), valorisation: garde(e.valorisation, prec.valorisation, e.valorisation?.d, AGE.mvrv)};
-const mx = S.xrp?.mvrv.at(-1), xrp = {tendance: lecture(S.xrp?.prix, prec.xrp?.tendance), mvrv: garde(mx ? {d: mx.d, mvrv: mx.v} : null, prec.xrp?.mvrv, mx?.d, AGE.mvrv), ripple: garde(S.ripple, prec.xrp?.ripple, S.ripple?.d, AGE.ripple), declaration: {...declarationRipple(lire('ripple.json')), statut: 'ok'}};
+const mx = S.xrp?.mvrv.at(-1), xrp = {tendance: lecture(S.xrp?.prix, prec.xrp?.tendance), mvrv: garde(mx ? {d: mx.d, mvrv: mx.v} : null, prec.xrp?.mvrv, mx?.d, AGE.mvrv), ripple: garde(S.ripple, prec.xrp?.ripple, S.ripple?.d, AGE.ripple), declaration: {...declarationRipple(lire('ripple.json'), S.declaration ?? prec.xrp?.declaration), statut: 'ok'}};
 const sol = {tendance: lecture(S.sol?.prix, prec.sol?.tendance), inflation: garde(S.inflationSol, prec.sol?.inflation, S.inflationSol?.d, AGE.inflationSol)};
-if (xrp.declaration.expire < auj) alerte('ripple : déclaration trop vieille, à mettre à jour dans data/ripple.json');
+if (xrp.declaration.expire < auj) alerte('ripple : déclaration trop vieille, à ajouter à la main dans data/ripple.json');
 
 /* ---------- Contexte et thèmes à surveiller ---------- */
 

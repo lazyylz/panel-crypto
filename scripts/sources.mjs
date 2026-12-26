@@ -1,5 +1,5 @@
 // Relève les séries publiques, sans clé. Une source en panne ne bloque pas les autres.
-import {comptesRipple, bloquesPar, poidsRipple} from './offre.mjs';
+import {lireDeclaration, comptesRipple, bloquesPar, poidsRipple} from './offre.mjs';
 
 async function get(u, essais = 3, plus = {}) {
   for (let i = 0; ; i++) try {
@@ -86,6 +86,7 @@ const SOURCES = {
   btc: async () => lireCoinMetrics(await get(cm('btc'))),
   xrp: async () => lireCoinMetrics(await get(cm('xrp')), 'XRP'),
   ripple,
+  declaration: async () => lireDeclaration(await get('https://ripple.com/xrp/')),
   sol: async () => lireBinance(await binance('SOLUSDT'), jourMeme()),
   inflationSol: async () => lireInflationSol(await get('https://api.mainnet-beta.solana.com', 3, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{"jsonrpc":"2.0","id":1,"method":"getInflationRate"}'}), jourMeme()),
   stables: async () => lireStables(await get('https://stablecoins.llama.fi/stablecoincharts/all'), jourMeme()),
