@@ -132,7 +132,7 @@ th,td{text-align:left;padding:.75rem 1rem .75rem 0;border-top:1px solid var(--fi
   .vue{display:flex;flex-direction:column;justify-content:flex-end;padding-top:2rem}.courbe{height:auto;flex:1;min-height:300px}
   .une .bouts{padding-left:1.25rem}
   .part{padding-top:5rem}main>.part:last-of-type{padding-bottom:6rem}
-  .lignes{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:3rem}
+  .lignes{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:3rem}.lignes:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
   .reponse{font-size:2.5rem}
   .deux{display:grid;grid-template-columns:minmax(0,4fr) minmax(min(100%,20rem),8fr);gap:0 4rem}.deux>:last-child{margin-top:0}
   .groupes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4rem;align-items:start}
