@@ -25,6 +25,15 @@ export function lireCoinMetrics(t, nom = 'bitcoin') {
 }
 // Clôtures quotidiennes de SOL (heure UTC) sur Binance, en USDT. Le jour en cours, pas fini, est laissé de côté.
 export const lireBinance = (l, auj, min = 2000) => ({prix: verifie(trie(l.map(x => ({d: new Date(x[0]).toISOString().slice(0, 10), v: Number(x[4])}))).filter(x => x.d < auj), 'prix, SOL', min)});
+// Clôtures quotidiennes en dollars (heure UTC) de deux plateformes d'échange : Kraken donne 720 jours, Coinbase 300.
+export function lireKraken(t, auj, min = 260) {
+  const {error, result} = JSON.parse(t); if (error?.length || !result) throw Error('Kraken : ' + (error?.[0] ?? 'réponse vide'));
+  return verifie(trie(Object.entries(result).find(([k]) => k !== 'last')[1].map(x => ({d: jourDe(x[0]), v: Number(x[4])}))).filter(x => x.d < auj), 'prix, Kraken', min);
+}
+export function lireCoinbase(t, auj, min = 260) {
+  const l = JSON.parse(t); if (!Array.isArray(l)) throw Error('Coinbase : ' + (l.message ?? 'réponse vide'));
+  return verifie(trie(l.map(x => ({d: jourDe(x[0]), v: Number(x[4])}))).filter(x => x.d < auj), 'prix, Coinbase', min);
+}
 // Nouveaux SOL créés en un an, en % de l'offre, lus sur le réseau Solana.
 export function lireInflationSol(t, auj) {
   const v = JSON.parse(t).result?.total * 100; if (!(v > 0 && v < 10)) throw Error('inflation de Solana illisible'); return {d: auj, parAn: Math.round(v * 100) / 100};
@@ -81,10 +90,19 @@ async function ripple() {
   const file = [...noms]; await Promise.all(Array.from({length: 5}, async () => { while (file.length) await lire(file.pop()); }));
   return poidsRipple(r, Number(ledger.total_coins) / 1e6, jourMeme());
 }
+const kraken = paire => async () => lireKraken(await get(`https://api.kraken.com/0/public/OHLC?pair=${paire}&interval=1440`), jourMeme());
+const coinbase = paire => async () => lireCoinbase(await get(`https://api.exchange.coinbase.com/products/${paire}/candles?granularity=86400`), jourMeme());
+// Les pages lisent aussi ces deux adresses pour le prix en direct : elles doivent accepter d'être lues par un navigateur.
+async function lisible(u) {
+  const r = await fetch(u, {headers: {Origin: 'https://lazyylz.github.io'}, signal: AbortSignal.timeout(20000)}), a = r.headers?.get('access-control-allow-origin');
+  if (!r.ok || !['*', 'https://lazyylz.github.io'].includes(a)) throw Error(`prix en direct illisible depuis la page (${r.status}, ${a})`); return true;
+}
 const SOURCES = {
   coeur: fred('CPILFENS'), totale: fred('CPIAUCNS'), postes: fred('PAYEMS'), chomage: fred('UNRATE'), fed: fred('DFEDTARU'), dix: fred('DGS10'), bilan: fred('WALCL'), nasdaq: fred('NASDAQCOM'),
   btc: async () => lireCoinMetrics(await get(cm('btc'))),
   xrp: async () => lireCoinMetrics(await get(cm('xrp')), 'XRP'),
+  btcKraken: kraken('XBTUSD'), xrpKraken: kraken('XRPUSD'), solKraken: kraken('SOLUSD'), btcCoinbase: coinbase('BTC-USD'), xrpCoinbase: coinbase('XRP-USD'), solCoinbase: coinbase('SOL-USD'),
+  directKraken: () => lisible('https://api.kraken.com/0/public/Ticker?pair=XBTUSD'), directCoinbase: () => lisible('https://api.coinbase.com/v2/exchange-rates?currency=BTC'),
   ripple,
   declaration: async () => lireDeclaration(await get('https://ripple.com/xrp/')),
   sol: async () => lireBinance(await binance('SOLUSDT'), jourMeme()),

@@ -26,7 +26,7 @@ Une donnée manquante est affichée comme absente. Aucune autre ne parle à sa p
 - `scripts/versions.json` : versions des règles, avec l'empreinte du fichier de règles. Un essai échoue si les règles changent sans nouvelle version.
 - `scripts/update.mjs` : relève les sources toutes les 3 heures environ et écrit `data/`.
 - `scripts/sources.mjs` lit les sources, `scripts/textes.mjs` écrit les phrases, `scripts/passe.mjs` fait le test sur le passé, `scripts/journal.mjs` tient le journal.
-- `scripts/offre.mjs` : calcul du poids de Ripple.
+- `scripts/offre.mjs` : calcul du poids de Ripple. `scripts/prix.mjs` : relais et contrôle entre les trois sources de prix.
 - `index.html`, `xrp.html`, `solana.html`, `style.css`, `commun.js` : les pages. `jeton.js` : ce que XRP et Solana partagent.
 - `polices/` : Atkinson Hyperlegible Next, dessinée pour les personnes malvoyantes, licence SIL OFL 1.1 (texte joint). `icones/` : icône du site.
 - `TEST.md` : questions fixées avant le test, puis résultats.
@@ -53,7 +53,8 @@ Dans `data/base.json`, seuls `unlocks` (nouveaux jetons) et `regulation` sont te
 - Inflation, emploi, Fed, taux, Nasdaq : [FRED](https://fred.stlouisfed.org/), Fed de Saint-Louis.
 - Flux des ETF : [Bitcoin News Office](https://bitcoinnewsoffice.com/etf-flows/), données Farside. Contrôle de copie avec [Farside](https://farside.co.uk/btc/) quand le site répond.
 - Stablecoins et piratages : [DefiLlama](https://defillama.com/). Adresses : [Blockchain.com](https://www.blockchain.com/explorer/charts).
-- Prix en direct : [CoinGecko](https://www.coingecko.com/).
+- Prix en direct : [CoinGecko](https://www.coingecko.com/), puis Coinbase et Kraken s'il ne répond pas.
+- Contrôle et relais des prix de clôture : [Kraken](https://docs.kraken.com/api/docs/rest-api/get-ohlc-data) (720 jours) et [Coinbase](https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles) (300 jours). Si la source principale est muette ou en retard de plus de 2 jours, Kraken prend le relais, puis Coinbase. Un écart de plus de 1 % sur les 7 dernières clôtures est signalé sur la page, sans changer de source.
 
 ## Essais
 `node --test`, sans dépendance.

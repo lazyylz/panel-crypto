@@ -3,7 +3,7 @@ import {basculeTendance} from './regles.js';
 import * as C from './commun.js';
 const {$, el, fr, dol, pc, jour, date, absent, avis, etat, tableau, json, MOT} = C;
 
-export function page({cle, id, nom, DUEL, HISTO, suivis, suite = () => '', lignes, sansPrix, lecon, savoir = () => {}}) {
+export function page({cle, id, nom, DUEL, HISTO, suivis, suite = () => '', lignes, lecon, savoir = () => {}}) {
   let D = null, H = null, B = null;
   const idx = d => C.idx(H, d), dat = i => C.dat(H, i), evol = (v, a, b) => Math.round((v[b] / v[a] - 1) * 100), etendue = l => [...new Set([Math.min(...l), Math.max(...l)])].join(' à ');
   const sommet = () => H.test.phases.filter(p => p.sens === 'sommet').at(-1).de, baissesBtc = () => H.test.phases.filter(p => p.sens === 'sommet' && !p.provisoire);
@@ -13,7 +13,7 @@ export function page({cle, id, nom, DUEL, HISTO, suivis, suite = () => '', ligne
     const X = D[cle] ?? {}, t = absent(X.tendance) ? null : X.tendance, fin = H ? H.prix.length - 1 : 0, a = H && idx(sommet()), x = H && evol(H.prix, a, fin), b = H && evol(H.btc, a, fin), bt = t && basculeTendance(t), P = H?.test.passages, an = H?.test.debut.slice(0, 4);
     $('titre').textContent = fr(`Tendance ${t ? MOT[etat(t)].toLowerCase() : 'absente'}` + (H ? `, et ${nom} fait ${x < b ? 'moins bien' : x > b ? 'mieux' : 'pareil'} que le bitcoin.` : '.'));
     $('suite').textContent = fr([!bt ? '' : bt.etat === 'cours' ? `Retournement vers ${bt.vers > 0 ? 'bull' : 'bear'} en cours, à confirmer dimanche.` : bt.etat === 'proche' ? `Tendance proche d'un retournement vers ${bt.vers > 0 ? 'bull' : 'bear'}.` : 'Pas de retournement de tendance en cours.', suite(X)].filter(Boolean).join(' '));
-    C.manques([[`prix de ${nom}`, X.tendance], ...suivis(X)], D.journal); $('maj').textContent = fr(C.majTexte(D.genere, t?.jour.d));
+    C.manques([[`prix de ${nom}`, X.tendance], ...suivis(X)], D.journal); $('maj').textContent = fr(C.majTexte(D.genere, t?.jour.d, t?.statut === 'ok' ? t.sources : null));
     const n = t && C.noteSource(t), Q = 'Dans quel sens va le prix ?', barre = (nom, v, c) => { const i = el('i'); i.style.setProperty('--b', c); i.style.width = Math.max(2, 100 + v > 100 ? Math.min(100, v / Math.max(Math.abs(x), Math.abs(b)) * 100) : Math.abs(v)) + '%'; return el('div', '', el('span', '', nom), i, el('b', '', pc(v))); };
     $('trois').replaceChildren(...[
       t ? C.ligne(Q, avis(etat(t)), C.jaugeTendance(t), n && el('p', '', el('b', '', n)),
@@ -22,7 +22,13 @@ export function page({cle, id, nom, DUEL, HISTO, suivis, suite = () => '', ligne
       H ? C.ligne('Fait-il mieux que le bitcoin ?', x > b ? 'Mieux' : x < b ? 'Moins bien' : 'Pareil', el('div', 'duel', barre(nom, x, 'var(--violet)'), barre('Bitcoin', b, 'var(--encre)')),
         el('p', '', `Depuis le sommet du bitcoin, le ${date(sommet())}.`), C.limite(`Dans les grandes baisses du bitcoin depuis ${an}, ${nom} a perdu ${etendue(baissesBtc().map(p => Math.abs(p[cle])))} %. Détenir les deux, c'est surtout prendre deux fois le même risque.`)) : null,
       ...lignes(X),
-      C.ligne('Le prix est-il bas ou élevé ?', 'Pas de réponse', el('p', '', sansPrix[0]), C.limite(sansPrix[1]))].filter(Boolean));
+      C.ligne('Le prix est-il bas ou élevé ?', 'Pas de réponse fiable', H && reperes(), C.limite("Ce sont des repères, pas un avis. Aucune mesure testée n'est assez fiable : voir « À savoir »."))].filter(Boolean));
+  }
+
+  // Où est le prix par rapport à son record et à ses 4 dernières années. Des faits, sans mot « bas » ni « élevé ».
+  function reperes() {
+    const P = H.prix, fin = P.length - 1, l = P.slice(-1461), m = l.reduce((a, b) => a + b, 0) / l.length, top = P.indexOf(Math.max(...P)), e = Math.round((P[fin] / m - 1) * 100);
+    return el('p', '', (top === fin ? `${nom} est à son record en clôture.` : `${nom} est ${Math.round((1 - P[fin] / P[top]) * 100)} % sous son record en clôture (${dol(P[top])}, le ${date(dat(top))})`) + (top === fin ? '' : `, et ${Math.abs(e)} % ${e < 0 ? 'sous' : 'au-dessus de'} son prix moyen des 4 dernières années (${dol(m)}).`));
   }
 
   /* ---------- Graphiques ---------- */

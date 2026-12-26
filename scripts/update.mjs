@@ -13,6 +13,7 @@ import {toutes, controleEtf} from './sources.mjs';
 import {TEXTES, hacks} from './textes.mjs';
 import {test, testJeton, compact, compactJeton} from './passe.mjs';
 import {declarationRipple} from './offre.mjs';
+import {croise} from './prix.mjs';
 import * as J from './journal.mjs';
 
 const ici = p => new URL('../data/' + p, import.meta.url), lire = p => JSON.parse(readFileSync(ici(p), 'utf8'));
@@ -22,6 +23,12 @@ const alerte = m => console.log('::warning::' + m);
 
 const {S, erreurs} = await toutes();
 for (const [k, m] of Object.entries(erreurs)) alerte(`${k} : ${m}`);
+// Prix : trois sources par jeton (voir prix.mjs). Une source principale en retard est complétée dans S ; muette, elle est remplacée pour la tendance seulement.
+const PRIX = Object.fromEntries([['btc', 'Coin Metrics', S.btc], ['xrp', 'Coin Metrics', S.xrp?.prix], ['sol', 'Binance', S.sol?.prix]].map(([k, nom, serie]) => [k, croise({nom, serie}, [{nom: 'Kraken', serie: S[k + 'Kraken']}, {nom: 'Coinbase', serie: S[k + 'Coinbase']}], auj)]));
+for (const [k, {serie, sources: s}] of Object.entries(PRIX)) {
+  if (s.relais) alerte(`prix ${k} : ${s.relais} prend le relais de ${s.principale}`); if (s.ok === false) alerte(`prix ${k} : écart entre les sources, ${s.controle.map(c => `${c.nom} ${c.ecart} %`).join(', ')}`);
+  if (k === 'btc') { if (S.btc) S.btc = serie; } else if (S[k]) S[k].prix = serie;
+}
 const e = etat(S, auj, {delais: {}});   // en direct : tout ce qui est publié est connu
 
 // Âge maximal de la donnée elle-même, en jours, avant qu'elle ne soit déclarée absente.
@@ -32,10 +39,14 @@ const prec = existsSync(ici('live.json')) ? lire('live.json') : {};
 
 // Nouvelle lecture si la source répond. Sinon, l'ancienne, marquée « panne ». Sinon rien.
 const garde = (neuf, ancien, d, age) => neuf ? {...neuf, statut: 'ok', verifie: maintenant, expire: plus(d, age)} : ancien ? {...ancien, statut: 'panne'} : null;
-const lecture = (serie, ancien) => { const t = serie ? tendance(serie) : null; return garde(t, ancien, t?.jour.d, AGE.prix); };
-const btc = {tendance: lecture(S.btc, prec.tendance), valorisation: garde(e.valorisation, prec.valorisation, e.valorisation?.d, AGE.mvrv)};
-const mx = S.xrp?.mvrv.at(-1), xrp = {tendance: lecture(S.xrp?.prix, prec.xrp?.tendance), mvrv: garde(mx ? {d: mx.d, mvrv: mx.v} : null, prec.xrp?.mvrv, mx?.d, AGE.mvrv), ripple: garde(S.ripple, prec.xrp?.ripple, S.ripple?.d, AGE.ripple), declaration: {...declarationRipple(lire('ripple.json'), S.declaration ?? prec.xrp?.declaration), statut: 'ok'}};
-const sol = {tendance: lecture(S.sol?.prix, prec.sol?.tendance), inflation: garde(S.inflationSol, prec.sol?.inflation, S.inflationSol?.d, AGE.inflationSol)};
+const lecture = ({serie, sources}, ancien) => {
+  const t = serie ? tendance(serie) : null; if (!t) return garde(null, ancien);
+  // Le relais n'a pas tout le passé : la date du dernier changement est alors reprise de la lecture précédente.
+  return {...garde({...t, depuis: t.depuis ?? (ancien?.avis === t.avis ? ancien.depuis : null), sources}, ancien, t.jour.d, AGE.prix), ...(sources.ok === false ? {statut: 'douteux'} : {})};
+};
+const btc = {tendance: lecture(PRIX.btc, prec.tendance), valorisation: garde(e.valorisation, prec.valorisation, e.valorisation?.d, AGE.mvrv)};
+const mx = S.xrp?.mvrv.at(-1), xrp = {tendance: lecture(PRIX.xrp, prec.xrp?.tendance), mvrv: garde(mx ? {d: mx.d, mvrv: mx.v} : null, prec.xrp?.mvrv, mx?.d, AGE.mvrv), ripple: garde(S.ripple, prec.xrp?.ripple, S.ripple?.d, AGE.ripple), declaration: {...declarationRipple(lire('ripple.json'), S.declaration ?? prec.xrp?.declaration), statut: 'ok'}};
+const sol = {tendance: lecture(PRIX.sol, prec.sol?.tendance), inflation: garde(S.inflationSol, prec.sol?.inflation, S.inflationSol?.d, AGE.inflationSol)};
 if (xrp.declaration.expire < auj) alerte('ripple : déclaration trop vieille, à ajouter à la main dans data/ripple.json');
 
 /* ---------- Contexte et thèmes à surveiller ---------- */
@@ -59,7 +70,7 @@ const etf = S.etf ? S.etf.filter(x => x.d > plus(auj, -45)).map(x => ({date: x.d
 /* ---------- Journal ---------- */
 
 const perime = x => !x || x.expire < auj, etatDe = x => perime(x) ? 'absent' : x.statut, dit = x => etatDe(x) === 'ok' ? {} : {statut: etatDe(x)};
-const lit = t => perime(t) ? {statut: 'absent'} : {avis: t.avis, lue: t.d, cloture: r4(t.prix), moyenne: r4(t.moyenne), depuis: t.depuis, jour: {d: t.jour.d, cloture: r4(t.jour.prix), moyenne: r4(t.jour.moyenne)}, bascule: basculeTendance(t).etat, ...dit(t)};
+const lit = t => perime(t) ? {statut: 'absent'} : {avis: t.avis, lue: t.d, cloture: r4(t.prix), moyenne: r4(t.moyenne), depuis: t.depuis, jour: {d: t.jour.d, cloture: r4(t.jour.prix), moyenne: r4(t.jour.moyenne)}, bascule: basculeTendance(t).etat, ...(t.sources?.relais ? {source: t.sources.relais} : {}), ...dit(t)};
 const releve = {
   tendance: lit(btc.tendance), valorisation: perime(btc.valorisation) ? {statut: 'absent'} : {etat: btc.valorisation.etat, mvrv: r4(btc.valorisation.mvrv), d: btc.valorisation.d, bascule: basculeValeur(btc.valorisation).etat, ...dit(btc.valorisation)},
   contexte: compte, themes: Object.fromEntries(themes.map(t => [t.id, t.statut === 'absent' ? {statut: 'absent'} : {avis: t.avis, valeur: t.valeur, d: t.date, ...(t.vers === null || t.vers === undefined ? {} : {vers: t.vers}), ...dit(t)}])),

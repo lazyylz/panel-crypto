@@ -1,6 +1,6 @@
 // L'offre de jetons : ce que Ripple détient. Des constats, sans avis bear ou bull : leur effet sur le prix n'a pas été testé.
 import {plus} from './regles.mjs';
-const jours = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5, PAR_XRP = 1e6;
+const PAR_XRP = 1e6;
 
 // Les comptes de Ripple, d'après l'annuaire public de XRPSCAN.
 export function comptesRipple(noms) {
@@ -29,7 +29,7 @@ export function declarationRipple({total, declarations, sources}, site = null) {
   const l = site && site.d > declarations.at(-1).d ? [...declarations, site] : declarations;
   l.forEach((x, i) => { if (!(x.bloques >= 0 && x.bloques <= x.detenus && x.detenus <= total) || (i && x.d <= l[i - 1].d)) throw Error('ripple.json : déclaration incohérente du ' + x.d); });
   const a = l.at(-1), b = l.at(-2);
-  // Ce qui a quitté les comptes de Ripple entre les deux dernières déclarations, comparé aux XRP qui étaient déjà dehors.
-  const sortis = b ? b.detenus - a.detenus : null, hausse = b ? sortis / (total - b.detenus) * 100 : null;
-  return {...a, avant: b?.d ?? null, sortis, hausse, expire: plus(a.d, 150), parAn: b ? ((1 + hausse / 100) ** (365.25 / jours(b.d, a.d)) - 1) * 100 : null, sources};
+  // Ce qui a quitté les comptes de Ripple entre les deux dernières déclarations.
+  const sortis = b ? b.detenus - a.detenus : null;
+  return {...a, avant: b?.d ?? null, sortis, expire: plus(a.d, 150), sources};
 }

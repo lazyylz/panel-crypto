@@ -99,6 +99,49 @@ Données de SOL du 28 février 2021 au 25 décembre 2026. Recalculés à chaque 
 
 **Comptes de Ripple.** Les 88 comptes connus contiennent 34,9 milliards de XRP, dont 30,8 bloqués. L'entreprise en déclarait 36,8 au 30 septembre, dont 31,7 bloqués. XRPSCAN affichait 34,8 milliards bloqués : il compte encore des blocages qui ne sont plus sur le registre. Il ne sert donc qu'à reconnaître les comptes, et les montants viennent du registre.
 
+# XRP et SOL : le prix est-il bas ou élevé ?
+
+Protocole écrit le 26 décembre 2026, avant tout calcul de cette partie.
+
+- **Problème.** La ligne « bas ou élevé » de XRP et de SOL n'a pas de réponse. Le MVRV de XRP est sous 1 la plupart du temps, et celui de SOL n'existe pas gratuitement.
+- **Candidats.** Trois, avec un seul réglage chacun, le même pour tous les jetons, et seulement des données connues ce jour-là :
+  - A. MVRV du jeton, classé parmi ses 4 dernières années (XRP et bitcoin seulement).
+  - B. Prix divisé par sa moyenne de 4 ans : bas sous 1, élevé dès 2.
+  - C. Prix classé parmi ses 4 dernières années.
+  - Pour A et C : bas dans le quart le plus bas, élevé dans le quart le plus haut. Pour les trois, il faut au moins 2 ans de passé.
+- **Contrôle.** Les mêmes calculs sont faits sur le bitcoin. Une mesure qui ne marche que sur un jeton est écartée.
+- **Conditions pour être affiché**, sur chaque jeton où la mesure existe :
+  1. Aux creux, la mesure dit « bas », et aux sommets, « élevé », au moins 2 fois sur 3.
+  2. Chaque mot reste rare : 35 % des jours au plus.
+  3. Elle ne répète pas la tendance : moins de 80 % des jours où « bas » tombe en bear et « élevé » en bull.
+- **La suite du prix** est mesurée à part, par entrée dans la zone (60 jours d'écart au moins), 365 jours plus tard. Elle ne sert pas à choisir, mais décide de ce que la page a le droit de dire.
+- **Sensibilité.** Fenêtre de 3 ou 5 ans, et limites à 20 ou 30 %.
+- **Écarté sans calcul.** Le prix comparé à la moyenne 200 jours répète la tendance. Les transactions de XRP coûtent presque rien et peuvent être gonflées. Les frais du réseau Solana n'ont qu'un cycle de passé.
+
+Si aucun candidat ne remplit les conditions, la ligne reste sans réponse.
+
+## Résultats, relevés le 26 décembre 2026
+**Conclusion : aucun candidat ne remplit les conditions sur tous les jetons. La ligne reste sans réponse, et aucun réglage n'a été changé pour en sauver un.**
+
+Bitcoin et XRP depuis le 1er janvier 2018, SOL depuis le 10 août 2022 (2 ans après sa première clôture). Le creux de décembre 2026, encore provisoire, est compté.
+
+| Mesure | Jeton | Creux reconnus | Sommets reconnus | Jours « bas » | Jours « élevé » | Répète la tendance |
+|---|---|---|---|---|---|---|
+| A. MVRV classé sur 4 ans | Bitcoin | 4 sur 5 | 4 sur 4 | 22 % | 21 % | **94 %** |
+| | XRP | 4 sur 6 | **3 sur 6** | 34 % | 22 % | 78 % |
+| B. Prix sur moyenne de 4 ans | Bitcoin | **3 sur 5** | 4 sur 4 | 10 % | **41 %** | 72 % |
+| | XRP | 4 sur 6 | 6 sur 6 | **37 %** | 25 % | 71 % |
+| | SOL | 2 sur 3 | 2 sur 2 | **47 %** | 26 % | 78 % |
+| C. Prix classé sur 4 ans | Bitcoin | **0 sur 5** | 4 sur 4 | 0 % | **64 %** | 65 % |
+| | XRP | **0 sur 6** | 6 sur 6 | 0 % | **41 %** | 58 % |
+| | SOL | 2 sur 3 | 2 sur 2 | 4 % | **40 %** | 79 % |
+
+En gras, ce qui ne remplit pas une condition.
+
+- **Sensibilité.** Avec 3 ou 5 ans, ou des limites à 20 et 30 %, aucune mesure ne passe non plus sur tous les jetons.
+- **La suite du prix.** Trop peu de cas pour dire quoi que ce soit. Un an après une entrée en « bas » avec la mesure B, XRP a fait +12, −13 et +501 %, et SOL −42 %.
+- **Ce que la page montre.** L'écart du prix avec son record et avec sa moyenne de 4 ans, comme des faits, sans le mot « bas » ni « élevé ».
+
 # Version 2 (retirée le 25 décembre 2026)
 
 > **Lecture corrigée le 25 décembre 2026.** Le texte ci-dessous est celui d'origine. Trois formules étaient trompeuses :

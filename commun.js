@@ -38,8 +38,11 @@ export function manques(l, journal) {
   const t = [f('Donnée absente', absent), f('Source en panne, dernière valeur connue', r => !absent(r) && r.statut === 'panne'), f('À prendre avec prudence', r => !absent(r) && r.statut === 'douteux'), journal && !journal.intact ? el('p', '', el('b', '', 'Attention : '), `le journal des relevés a été modifié (${journal.raison}).`) : null].filter(Boolean);
   e.hidden = !t.length; e.replaceChildren(...t);
 }
-export const noteSource = r => absent(r) ? "Donnée absente : la source ne répond pas, ou sa dernière valeur est trop vieille. Rien ne parle à sa place." : r.statut === 'panne' ? `Source en panne : valeur vérifiée pour la dernière fois le ${quand(r.verifie)}.` : r.statut === 'douteux' ? 'À prendre avec prudence : le contrôle de cette donnée a trouvé un écart.' : null;
-export const majTexte = (genere, cloture) => (cloture ? `Clôture du ${jour(cloture, 1)}, v` : 'V') + `érifiée le ${new Date(genere).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'})} à ${heure(genere)}.` + (Date.now() - Date.parse(genere) > 864e5 ? ' Attention, la mise à jour automatique est en retard.' : '');
+export const noteSource = r => absent(r) ? "Donnée absente : la source ne répond pas, ou sa dernière valeur est trop vieille. Rien ne parle à sa place." : r.statut === 'panne' ? `Source en panne : valeur vérifiée pour la dernière fois le ${quand(r.verifie)}.` : r.statut === 'douteux' ? (r.sources ? `À prendre avec prudence : ${ecartsPrix(r.sources)}.` : 'À prendre avec prudence : le contrôle de cette donnée a trouvé un écart.') : r.sources?.relais ? `${r.sources.principale} ne répond pas : les derniers prix viennent de ${r.sources.relais}.` : null;
+// Le contrôle des prix par les autres sources, en une phrase.
+const ecartsPrix = s => s.controle.filter(c => c.ecart > 1).map(c => `${c.nom} donne un prix différent de ${dec(c.ecart, 1)} %`).join(', ');
+const memePrix = s => s?.ok ? ` Même prix chez ${s.controle.map(c => c.nom).join(' et ')}, à ${dec(Math.max(.1, Math.ceil(Math.max(...s.controle.map(c => c.ecart)) * 10) / 10), 1)} % près.` : '';
+export const majTexte = (genere, cloture, sources) => (cloture ? `Clôture du ${jour(cloture, 1)}, v` : 'V') + `érifiée le ${new Date(genere).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'})} à ${heure(genere)}.` + memePrix(sources) + (Date.now() - Date.parse(genere) > 864e5 ? ' Attention, la mise à jour automatique est en retard.' : '');
 
 // « Retournement » : un état en un mot, puis ce qu'il faudrait. Il constate, il ne prévoit pas.
 export const ETATS = {non: 'Non', proche: 'Proche', cours: 'En cours'};
@@ -67,11 +70,21 @@ export const limite = (...t) => el('p', 'limite', ...t);
 
 /* ---------- Prix en direct ---------- */
 
+// CoinGecko d'abord, puis Coinbase et Kraken s'il ne répond pas. Un écart de plus de 1 % entre eux est dit.
+const lis = async u => { const r = await fetch(u, {signal: AbortSignal.timeout(10000)}); if (!r.ok) throw Error(u); return r.json(); };
+const SIGLE = {bitcoin: ['BTC', 'XBT'], ripple: ['XRP', 'XRP'], solana: ['SOL', 'SOL']};
+const DIRECT = {
+  CoinGecko: async id => { const b = (await lis(`https://api.coingecko.com/api/v3/simple/price?ids=${id}&vs_currencies=usd,eur&include_24hr_change=true`))[id]; return {usd: b.usd, eur: b.eur, jour: b.usd_24h_change}; },
+  Coinbase: async id => { const r = (await lis(`https://api.coinbase.com/v2/exchange-rates?currency=${SIGLE[id][0]}`)).data.rates; return {usd: Number(r.USD), eur: Number(r.EUR)}; },
+  Kraken: async id => { const k = SIGLE[id][1], r = Object.entries((await lis(`https://api.kraken.com/0/public/Ticker?pair=${k}USD,${k}EUR`)).result), v = m => Number(r.find(([n]) => n.endsWith(m))[1].c[0]); return {usd: v('USD'), eur: v('EUR')}; },
+};
 export async function direct(id, nom) {
-  try {
-    const r = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${id}&vs_currencies=usd,eur&include_24hr_change=true`); if (!r.ok) throw 0; const b = (await r.json())[id];
-    $('direct').replaceChildren(el('b', '', dol(b.usd)), el('span', '', `${nom} en direct : ${nombre(b.eur)} €, ${pc(b.usd_24h_change)} en 24 h (CoinGecko, ${heure(Date.now())})`));
-  } catch { if (!$('direct').hasChildNodes()) $('direct').replaceChildren(el('span', '', 'Prix en direct indisponible pour le moment.')); }
+  const L = Object.entries(DIRECT).map(([source, f]) => f(id).then(v => { if (!(v.usd > 0 && v.eur > 0)) throw Error(source); return {source, ...v}; })); L.forEach(p => p.catch(() => {}));
+  let b = null; for (const p of L) try { b = await p; break; } catch { /* source suivante */ }
+  if (!b) { if (!$('direct').hasChildNodes()) $('direct').replaceChildren(el('span', '', 'Prix en direct indisponible pour le moment.')); return; }
+  const montre = loin => $('direct').replaceChildren(el('b', '', dol(b.usd)), el('span', '', `${nom} en direct : ${nombre(b.eur)} €${Number.isFinite(b.jour) ? `, ${pc(b.jour)} en 24 h` : ''} (${b.source}, ${heure(Date.now())})`), loin.length ? el('span', '', `Attention, écart de prix : ${loin.map(x => `${dol(x.usd)} chez ${x.source}`).join(', ')}.`) : '');
+  montre([]);
+  const loin = (await Promise.allSettled(L)).filter(x => x.status === 'fulfilled').map(x => x.value).filter(x => Math.abs(x.usd / b.usd - 1) > .01); if (loin.length) montre(loin);
 }
 
 /* ---------- Tableaux ---------- */
