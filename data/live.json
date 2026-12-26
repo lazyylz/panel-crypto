@@ -1,6 +1,6 @@
 {
  "version": "3.1",
- "genere": "2026-12-26T03:26:18.396Z",
+ "genere": "2026-12-26T03:30:51.742Z",
  "tendance": {
   "d": "2026-12-20",
   "avis": -1,
@@ -33,7 +33,7 @@
    "ok": true
   },
   "statut": "ok",
-  "verifie": "2026-12-26T03:26:18.396Z",
+  "verifie": "2026-12-26T03:30:51.742Z",
   "expire": "2026-12-30"
  },
  "valorisation": {
@@ -41,7 +41,7 @@
   "d": "2026-12-25",
   "mvrv": 1.0090929776800275,
   "statut": "ok",
-  "verifie": "2026-12-26T03:26:18.396Z",
+  "verifie": "2026-12-26T03:30:51.742Z",
   "expire": "2026-12-30"
  },
  "contexte": {
@@ -69,7 +69,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-26T03:26:18.396Z",
+   "verifie": "2026-12-26T03:30:51.742Z",
    "expire": "2027-01-05"
   },
   {
@@ -90,7 +90,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-26T03:26:18.396Z",
+   "verifie": "2026-12-26T03:30:51.742Z",
    "expire": "2027-01-05"
   },
   {
@@ -111,7 +111,7 @@
    "vers": null,
    "date": "2026-12-25",
    "statut": "ok",
-   "verifie": "2026-12-26T03:26:18.396Z",
+   "verifie": "2026-12-26T03:30:51.742Z",
    "expire": "2027-01-05"
   },
   {
@@ -132,7 +132,7 @@
    "vers": null,
    "date": "2026-12-22",
    "statut": "ok",
-   "verifie": "2026-12-26T03:26:18.396Z",
+   "verifie": "2026-12-26T03:30:51.742Z",
    "expire": "2027-01-05"
   },
   {
@@ -153,7 +153,7 @@
    "vers": -1,
    "date": "2026-12-24",
    "statut": "ok",
-   "verifie": "2026-12-26T03:26:18.396Z",
+   "verifie": "2026-12-26T03:30:51.742Z",
    "expire": "2027-01-05"
   },
   {
@@ -174,7 +174,7 @@
    "vers": null,
    "date": "2026-12-24",
    "statut": "ok",
-   "verifie": "2026-12-26T03:26:18.396Z",
+   "verifie": "2026-12-26T03:30:51.742Z",
    "expire": "2027-01-03"
   },
   {
@@ -195,7 +195,7 @@
    "vers": -1,
    "date": "2026-12-25",
    "statut": "ok",
-   "verifie": "2026-12-26T03:26:18.396Z",
+   "verifie": "2026-12-26T03:30:51.742Z",
    "expire": "2026-12-30"
   },
   {
@@ -216,46 +216,67 @@
    "vers": null,
    "date": "2026-12-25",
    "statut": "ok",
-   "verifie": "2026-12-26T03:26:18.396Z",
+   "verifie": "2026-12-26T03:30:51.742Z",
    "expire": "2027-01-05"
   },
   {
    "id": "unlocks",
    "famille": "hors",
-   "mode": "manuel",
+   "mode": "auto",
    "theme": "Nouveaux jetons en circulation",
    "regle": "Bear si plus de 2 Md$ arrivent en 30 jours. Sinon neutre pour le marché. Alerte sur un jeton si plus de 5 % de son offre arrive.",
    "source1": "DefiLlama",
    "url1": "https://defillama.com/unlocks",
-   "source2": "CoinGlass (ONDO)",
-   "url2": "https://www.coinglass.com/currencies/ONDO/vesting",
+   "source2": "",
+   "url2": "",
+   "valeur": "858 M$",
+   "libelle": "déblocages attendus sur les 30 prochains jours, selon DefiLlama",
+   "pourquoi": "Jetons où plus de 5 % de l'offre arrive d'un coup : Ondo Finance le 17/01 (35 % de son offre), Stable le 7/01 (8 % de son offre).",
+   "bascule": "Bear au-dessus de 2 Md$. Pour un achat, regarde le calendrier du jeton visé, pas ce total.",
    "avis": 0,
-   "valeur": "834 M$",
-   "libelle": "déblocages attendus sur les 30 prochains jours",
-   "pourquoi": "Peu d'effet sur l'ensemble du marché, mais fort sur certains jetons : ONDO débloque 1,94 milliard de jetons le 18 janvier, soit 35 à 40 % de son offre en circulation selon la source.",
-   "bascule": "Pour un achat, regarde le calendrier du jeton visé, pas ce total.",
-   "date": "2026-12-23",
-   "expire": "2027-01-23",
-   "statut": "ok"
+   "vers": null,
+   "date": "2026-12-26",
+   "statut": "ok",
+   "verifie": "2026-12-26T03:30:51.742Z",
+   "expire": "2026-12-31"
   },
   {
    "id": "regulation",
    "famille": "hors",
-   "mode": "manuel",
+   "mode": "auto",
    "theme": "Réglementation américaine",
-   "regle": "Bull si une loi ou une règle favorable est définitivement adoptée. Bear si une règle restrictive l'est. Sinon neutre.",
-   "source1": "Orrick (cabinet d'avocats)",
-   "url1": "https://www.orrick.com/en/Insights/2026/10/The-CLARITY-Act-Stalls-in-the-Senate-Whats-Next-for-Digital-Asset-Regulation",
-   "source2": "FDIC (officiel)",
-   "url2": "https://www.fdic.gov/news/financial-institution-letters/2026/final-rulemaking-establish-genius-act-requirements-and",
-   "avis": 0,
-   "valeur": "49 contre 50",
-   "libelle": "vote du Sénat sur le CLARITY Act le 15 septembre, il fallait 60 voix",
-   "pourquoi": "La grande loi crypto est bloquée. La SEC et la CFTC avancent leurs propres règles, plutôt favorables, mais ce ne sont encore que des propositions. Pour les stablecoins, deux règles sont définitives (OCC le 21 octobre, FDIC le 10 décembre) et s'appliquent le 18 janvier. Elles encadrent les émetteurs sans trancher pour le reste du marché : l'avis reste neutre.",
-   "bascule": "Une règle finale de la SEC, ou un nouveau vote en 2027.",
-   "date": "2026-12-26",
-   "expire": "2027-02-07",
-   "statut": "ok"
+   "regle": "Pas d'avis : la liste est automatique, et dire si un texte aide ou freine demande de le lire.",
+   "source1": "Federal Register (journal officiel américain)",
+   "url1": "https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=stablecoin",
+   "source2": "",
+   "url2": "",
+   "valeur": "3",
+   "libelle": "textes officiels américains sur la crypto en 60 jours : 1 règle définitive, 2 propositions",
+   "pourquoi": "Les titres sont en anglais, tels que publiés. Les lois votées par le Congrès ne sont pas dans cette liste.",
+   "bascule": "",
+   "liens": [
+    {
+     "d": "2026-12-17",
+     "titre": "Proposition : Broker-Dealer Financial Responsibility Rules as Applied to Tokenized Securities and Non-Security Crypto Assets",
+     "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25711/broker-dealer-financial-responsibility-rules-as-applied-to-tokenized-securities-and-non-security"
+    },
+    {
+     "d": "2026-12-14",
+     "titre": "Définitive : Approval Requirements for Issuance of Payment Stablecoins by Subsidiaries of FDIC-Supervised Insured Depository Institutions and GENIUS Act Requirements and Standards for FDIC-Supervised Permitted Payment Stablecoin Issuers and Insured Depository Institutions",
+     "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25361/approval-requirements-for-issuance-of-payment-stablecoins-by-subsidiaries-of-fdic-supervised-insured"
+    },
+    {
+     "d": "2026-11-09",
+     "titre": "Proposition : Threshold for the Requirement To Collect, Retain, and Transmit Information on Funds Transfers and Transmittals of Funds That Begin or End Outside the United States, and Clarification of the Requirement To Collect, Retain, and Transmit Information on Transactions Involving Convertible Virtual Currencies and Digital Assets With Legal Tender Status; Withdrawal",
+     "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22809/threshold-for-the-requirement-to-collect-retain-and-transmit-information-on-funds-transfers-and"
+    }
+   ],
+   "avis": null,
+   "vers": null,
+   "date": "2026-12-17",
+   "statut": "ok",
+   "verifie": "2026-12-26T03:30:51.742Z",
+   "expire": "2027-01-05"
   }
  ],
  "etf": [
@@ -413,25 +434,25 @@
     "ok": true
    },
    "statut": "ok",
-   "verifie": "2026-12-26T03:26:18.396Z",
+   "verifie": "2026-12-26T03:30:51.742Z",
    "expire": "2026-12-30"
   },
   "mvrv": {
    "d": "2026-12-25",
    "mvrv": 0.5980616331393952,
    "statut": "ok",
-   "verifie": "2026-12-26T03:26:18.396Z",
+   "verifie": "2026-12-26T03:30:51.742Z",
    "expire": "2026-12-30"
   },
   "ripple": {
    "d": "2026-12-26",
    "comptes": 88,
-   "total": 99985505527.18718,
+   "total": 99985505526.17337,
    "libres": 4128056860.371851,
    "bloques": 30800000000,
-   "part": 34.93312023198654,
+   "part": 34.933120232340755,
    "statut": "ok",
-   "verifie": "2026-12-26T03:26:18.396Z",
+   "verifie": "2026-12-26T03:30:51.742Z",
    "expire": "2027-01-05"
   },
   "declaration": {
@@ -487,23 +508,53 @@
     "ok": true
    },
    "statut": "ok",
-   "verifie": "2026-12-26T03:26:18.396Z",
+   "verifie": "2026-12-26T03:30:51.742Z",
    "expire": "2026-12-30"
   },
   "inflation": {
    "d": "2026-12-26",
    "parAn": 3.5,
    "statut": "ok",
-   "verifie": "2026-12-26T03:26:18.396Z",
+   "verifie": "2026-12-26T03:30:51.742Z",
    "expire": "2027-01-05"
   }
  },
  "journal": {
-  "lignes": 4,
+  "lignes": 5,
   "debut": "2026-12-25T22:49:44.148Z",
   "intact": true,
   "raison": "",
   "dernieres": [
+   {
+    "n": 5,
+    "publie": "2026-12-26T03:30:51.742Z",
+    "version": "3.1",
+    "tendance": {
+     "avis": -1,
+     "lue": "2026-12-20",
+     "cloture": 46324.3,
+     "moyenne": 68801.4,
+     "depuis": "2026-11-15",
+     "jour": {
+      "d": "2026-12-25",
+      "cloture": 49891.3,
+      "moyenne": 68439.3
+     },
+     "bascule": "non"
+    },
+    "valorisation": {
+     "etat": "intermediaire",
+     "mvrv": 1.00909,
+     "d": "2026-12-25",
+     "bascule": "proche"
+    },
+    "contexte": {
+     "freins": 4,
+     "neutres": 3,
+     "appuis": 0,
+     "absents": []
+    }
+   },
    {
     "n": 4,
     "publie": "2026-12-26T02:25:50.323Z",
