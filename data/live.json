@@ -1,6 +1,6 @@
 {
  "version": "3.1",
- "genere": "2026-12-25T23:53:53.451Z",
+ "genere": "2026-12-26T01:20:14.458Z",
  "tendance": {
   "d": "2026-12-20",
   "avis": -1,
@@ -9,27 +9,27 @@
   "ecart": -32.66961413013273,
   "depuis": "2026-11-15",
   "jour": {
-   "d": "2026-12-24",
+   "d": "2026-12-25",
    "avis": -1,
-   "prix": 49214.5973543834,
-   "moyenne": 68505.36555522407,
-   "ecart": -28.15949968953869
+   "prix": 49891.2868672297,
+   "moyenne": 68439.27390607234,
+   "ecart": -27.101379047794005
   },
   "statut": "ok",
-  "verifie": "2026-12-25T23:53:53.451Z",
-  "expire": "2026-12-29"
+  "verifie": "2026-12-26T01:20:14.458Z",
+  "expire": "2026-12-30"
  },
  "valorisation": {
   "etat": "basse",
   "d": "2026-12-24",
   "mvrv": 0.9952852310025226,
   "statut": "ok",
-  "verifie": "2026-12-25T23:53:53.451Z",
+  "verifie": "2026-12-26T01:20:14.458Z",
   "expire": "2026-12-29"
  },
  "contexte": {
-  "freins": 5,
-  "neutres": 2,
+  "freins": 4,
+  "neutres": 3,
   "appuis": 0,
   "absents": []
  },
@@ -52,8 +52,8 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-25T23:53:53.451Z",
-   "expire": "2027-01-04"
+   "verifie": "2026-12-26T01:20:14.458Z",
+   "expire": "2027-01-05"
   },
   {
    "id": "emploi",
@@ -73,8 +73,8 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-25T23:53:53.451Z",
-   "expire": "2027-01-04"
+   "verifie": "2026-12-26T01:20:14.458Z",
+   "expire": "2027-01-05"
   },
   {
    "id": "fed",
@@ -94,8 +94,8 @@
    "vers": null,
    "date": "2026-12-25",
    "statut": "ok",
-   "verifie": "2026-12-25T23:53:53.451Z",
-   "expire": "2027-01-04"
+   "verifie": "2026-12-26T01:20:14.458Z",
+   "expire": "2027-01-05"
   },
   {
    "id": "taux",
@@ -115,8 +115,8 @@
    "vers": null,
    "date": "2026-12-22",
    "statut": "ok",
-   "verifie": "2026-12-25T23:53:53.451Z",
-   "expire": "2027-01-04"
+   "verifie": "2026-12-26T01:20:14.458Z",
+   "expire": "2027-01-05"
   },
   {
    "id": "tech",
@@ -136,8 +136,8 @@
    "vers": -1,
    "date": "2026-12-24",
    "statut": "ok",
-   "verifie": "2026-12-25T23:53:53.451Z",
-   "expire": "2027-01-04"
+   "verifie": "2026-12-26T01:20:14.458Z",
+   "expire": "2027-01-05"
   },
   {
    "id": "etf",
@@ -157,7 +157,7 @@
    "vers": null,
    "date": "2026-12-24",
    "statut": "ok",
-   "verifie": "2026-12-25T23:53:53.451Z",
+   "verifie": "2026-12-26T01:20:14.458Z",
    "expire": "2027-01-03"
   },
   {
@@ -170,16 +170,16 @@
    "url1": "https://defillama.com/stablecoins",
    "source2": "Blockchain.com",
    "url2": "https://www.blockchain.com/explorer/charts/n-unique-addresses",
-   "valeur": "278 Md$",
-   "libelle": "stablecoins en circulation, −1,45 % sur 30 jours",
+   "valeur": "279 Md$",
+   "libelle": "stablecoins en circulation, −0,99 % sur 30 jours",
    "pourquoi": "Les stablecoins (jetons calés sur le dollar) sont le cash du marché crypto. Le site de DefiLlama affiche un total un peu plus bas, sans doute parce qu'il retire des doubles comptes. Adresses bitcoin utilisées : 547 517 par jour en moyenne sur 7 relevés (+11,6 % par rapport aux 7 d'avant). Elles sont là pour information et ne comptent pas dans l'avis.",
-   "bascule": "Il faudrait une variation au-dessus de −1 % en 30 jours.",
-   "avis": -1,
-   "vers": null,
-   "date": "2026-12-24",
+   "bascule": "Bear sous −1 % en 30 jours, bull au-dessus de +1 %.",
+   "avis": 0,
+   "vers": -1,
+   "date": "2026-12-25",
    "statut": "ok",
-   "verifie": "2026-12-25T23:53:53.451Z",
-   "expire": "2026-12-29"
+   "verifie": "2026-12-26T01:20:14.458Z",
+   "expire": "2026-12-30"
   },
   {
    "id": "hacks",
@@ -193,14 +193,14 @@
    "url2": "",
    "valeur": "9,0 Md$",
    "libelle": "volés sur 12 mois, selon la liste de DefiLlama",
-   "pourquoi": "Contre 2,7 Md$ les 12 mois d'avant. Plus gros vol : Binance CEX (6,4 Md$). Sur les 30 derniers jours : 114 M$. Les totaux varient d'une source à l'autre.",
+   "pourquoi": "Contre 2,7 Md$ les 12 mois d'avant. Plus gros vol : Binance CEX (6,4 Md$). Sur les 30 derniers jours : 113 M$. Les totaux varient d'une source à l'autre.",
    "bascule": "Il faudrait plusieurs mois calmes.",
    "avis": -1,
    "vers": null,
    "date": "2026-12-25",
    "statut": "ok",
-   "verifie": "2026-12-25T23:53:53.451Z",
-   "expire": "2027-01-04"
+   "verifie": "2026-12-26T01:20:14.458Z",
+   "expire": "2027-01-05"
   },
   {
    "id": "unlocks",
@@ -242,10 +242,6 @@
   }
  ],
  "etf": [
-  {
-   "date": "2026-11-11",
-   "flux_musd": -299.8
-  },
   {
    "date": "2026-11-12",
    "flux_musd": -284.1
@@ -376,30 +372,60 @@
    "ecart": -33.28965107797727,
    "depuis": "2026-11-01",
    "jour": {
-    "d": "2026-12-24",
+    "d": "2026-12-25",
     "avis": -1,
-    "prix": 0.8111944000781,
-    "moyenne": 1.1566953928721062,
-    "ecart": -29.86966101214581
+    "prix": 0.818564936649818,
+    "moyenne": 1.154938440667493,
+    "ecart": -29.124799398249223
    },
    "statut": "ok",
-   "verifie": "2026-12-25T23:53:53.451Z",
-   "expire": "2026-12-29"
+   "verifie": "2026-12-26T01:20:14.458Z",
+   "expire": "2026-12-30"
   },
   "mvrv": {
-   "d": "2026-12-24",
-   "mvrv": 0.5925737537202204,
+   "d": "2026-12-25",
+   "mvrv": 0.5980616331393952,
    "statut": "ok",
-   "verifie": "2026-12-25T23:53:53.451Z",
-   "expire": "2026-12-29"
+   "verifie": "2026-12-26T01:20:14.458Z",
+   "expire": "2026-12-30"
   }
  },
  "journal": {
-  "lignes": 2,
+  "lignes": 3,
   "debut": "2026-12-25T22:49:44.148Z",
   "intact": true,
   "raison": "",
   "dernieres": [
+   {
+    "n": 3,
+    "publie": "2026-12-26T01:20:14.458Z",
+    "version": "3.1",
+    "tendance": {
+     "avis": -1,
+     "lue": "2026-12-20",
+     "cloture": 46324.3,
+     "moyenne": 68801.4,
+     "depuis": "2026-11-15",
+     "jour": {
+      "d": "2026-12-25",
+      "cloture": 49891.3,
+      "moyenne": 68439.3
+     },
+     "bascule": "non"
+    },
+    "valorisation": {
+     "etat": "basse",
+     "mvrv": 0.995285,
+     "d": "2026-12-24",
+     "bascule": "proche"
+    },
+    "contexte": {
+     "freins": 4,
+     "neutres": 3,
+     "appuis": 0,
+     "absents": []
+    }
+   },
    {
     "n": 2,
     "publie": "2026-12-25T23:52:01.369Z",
