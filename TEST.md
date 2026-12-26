@@ -1,3 +1,54 @@
+# Phase 2 : audit de robustesse (26 décembre 2026)
+
+Protocole écrit le 26 décembre 2026, avant les calculs de cette partie. Aucune règle du panel ne change : la version reste la 3.1, et le site n'est pas modifié. Les scripts sont hors du dépôt.
+
+**Ce que j'avais déjà vu.** Tous les résultats ci-dessous dans ce fichier. Le passé du bitcoin et de XRP n'est donc plus une donnée neuve : ce test peut écarter une idée, il ne peut pas en valider une à lui seul. Les autres cryptos de Binance (partie E) n'ont jamais été regardées dans ce projet.
+
+**Conventions.** Décision à la clôture, ordre à la clôture suivante, 0,5 % par ordre sauf mention. Mesure principale : écart annuel de rendement logarithmique et ratio de Sharpe, avec une fourchette à 90 % par tirages de blocs de 90 jours, les deux stratégies étant tirées aux mêmes dates. La liquidité hors marché rapporte 0, puis le taux américain à 3 mois en variante.
+
+## A. Contester ×4,35 contre ×3,74
+1. Refaire les chiffres de la version 2 avec le code d'origine, arrêté au 23 décembre 2026.
+2. Écart entre les deux stratégies : fourchette avec des blocs de 30, 90 et 180 jours, contribution des plus gros épisodes, années nécessaires pour que cet écart soit détectable.
+3. Part des dates de départ et des fenêtres de 3 ans où l'une bat l'autre.
+4. Même comparaison en retardant l'ordre de 0 à 7 jours, et avec 0 à 2 % de coût par ordre.
+5. Test de hasard : tous les décalages au lieu de 1 000 tirages, nombre de décalages vraiment indépendants, puis deux autres tests. (a) Des signaux au hasard de même persistance. (b) Des prix recomposés par blocs de 20 jours, qui gardent la volatilité par paquets mais cassent les longues tendances, avec la moyenne 200 jours recalculée dessus.
+6. Essais multiples : « Reality Check » de White sur toutes les variantes comparées au fait de garder, puis à la moyenne 200 jours, et probabilité de suroptimisation (CSCV) sur une grille de moyennes.
+7. Pire chute : distribution par tirages de blocs, et perte par rapport à la mise selon la date d'entrée.
+
+## B. Biais cachés
+Test de troncature (recalculer un jour passé en effaçant tout le futur), dates réelles de publication pendant la fermeture de l'administration américaine fin 2025, effet du retrait du thème révisé (emploi), dépendance à chaque cycle.
+
+## C. Architectures candidates sur le bitcoin
+Réglages habituels, fixés ici, sans en essayer d'autres :
+1. **Référence.** Moyenne 200 jours lue le dimanche.
+2. **Ensemble de tendances.** Part investie = part des 4 moyennes (50, 100, 200, 300 jours) sous le prix, lue le dimanche.
+3. **Momentum.** Investi si le prix est plus haut qu'il y a 365 jours, lu le dimanche.
+4. **Volatilité.** Part investie = 40 % divisé par la volatilité annualisée des 30 derniers jours, 100 % au plus, lue le dimanche.
+5. **Tendance et volatilité.** Produit de 1 et 4.
+6. **Régimes de marché.** Modèle à deux états cachés (rendements hebdomadaires gaussiens), réestimé chaque année sur le seul passé, investi si la probabilité filtrée de l'état au meilleur rendement moyen dépasse 50 %.
+7. **Tendance et liquidité.** Investi si 1 est investi et si la liquidité nette américaine (bilan de la Fed moins compte du Trésor moins prises en pension) monte sur 13 semaines.
+
+Un candidat est retenu seulement si, face à la référence : la fourchette à 90 % de l'écart de Sharpe exclut zéro ; l'écart a le même signe sur 2011-2017, 2018-2021 et 2022-2026 ; il reste du même signe sur XRP ; et il tient avec 1 % de coût et une semaine de retard.
+
+**Pouvoir de prévision.** Neuf variables, une par idée : écart à la moyenne 200 jours, momentum 90 jours, MVRV, volatilité 30 jours, flux des plateformes sur 30 jours, adresses actives, liquidité nette américaine, bilans Fed + BCE + Banque du Japon en dollars, dollar. Deux cibles à 13 semaines : le rendement, et le risque (volatilité réalisée). Corrélation de rang, valeur p par décalages circulaires, correction de Holm sur les 18 tests.
+
+## D. XRP, protocole indépendant
+1. Historique depuis août 2014. Régimes datés après coup avec la règle des cycles, performance par régime, part du gain total due aux meilleures semaines.
+2. Réglages choisis sur XRP seul : au 1er janvier de chaque année depuis 2018, on retient la moyenne (50, 75, 100, 150, 200, 250, 300 ou 400 jours) au meilleur Sharpe sur tout le passé, et on l'applique à l'année suivante.
+3. Comparé à : garder, moyennes fixes de 50, 100 et 200 jours, tendance du bitcoin appliquée à XRP, et force relative (XRP/BTC au-dessus de sa moyenne 200 jours).
+4. Même critère que la partie C, mais face au fait de garder.
+
+## E. Autres cryptos
+Toutes les paires USDT de Binance cotées avant 2023 avec au moins 400 jours, y compris celles retirées de la cote, hors stablecoins, monnaies classiques et jetons à levier. Moyenne 200 jours du dimanche contre garder. But : mesurer le biais du survivant, et tester la règle sur des données jamais regardées ici.
+
+## F. Un investisseur qui accumule
+100 € par mois, sans revente, pendant tout l'historique, sur BTC et XRP. Comparés au même budget : achat constant ; suspendre quand le prix est élevé ; doubler quand il est bas ; n'acheter qu'en tendance haussière ; n'acheter qu'en tendance baissière. Élevé et bas : quart supérieur et inférieur du MVRV dans tout son passé connu (2 ans au moins). L'argent non dépensé est gardé et investi au premier mois permis. Mesure : quantité obtenue par euro versé et valeur finale, liquidités comprises. Contrôle : la même règle décalée dans le temps.
+
+## G. Un score ou trois dimensions
+Corrélation entre tendance, valorisation, risque et contexte. Deux dimensions sont dites distinctes si leur corrélation de rang reste sous 0,5 en valeur absolue.
+
+---
+
 # Version 3 : trois lectures séparées, sans note globale
 
 Protocole écrit le 25 décembre 2026, avant de programmer la version 3 et avant de calculer ses résultats. La version 2 (le score) et ses résultats sont conservés plus bas, sans retouche.
