@@ -1,6 +1,6 @@
 {
  "version": "3.1",
- "genere": "2026-12-28T19:09:08.492Z",
+ "genere": "2026-12-28T21:54:13.388Z",
  "tendance": {
   "d": "2026-12-27",
   "avis": -1,
@@ -33,7 +33,7 @@
    "ok": true
   },
   "statut": "ok",
-  "verifie": "2026-12-28T19:09:08.492Z",
+  "verifie": "2026-12-28T21:54:13.388Z",
   "expire": "2027-01-01"
  },
  "valorisation": {
@@ -41,7 +41,7 @@
   "d": "2026-12-27",
   "mvrv": 0.9945831856230829,
   "statut": "ok",
-  "verifie": "2026-12-28T19:09:08.492Z",
+  "verifie": "2026-12-28T21:54:13.388Z",
   "expire": "2027-01-01"
  },
  "contexte": {
@@ -69,7 +69,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-28T19:09:08.492Z",
+   "verifie": "2026-12-28T21:54:13.388Z",
    "expire": "2027-01-07"
   },
   {
@@ -90,7 +90,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-28T19:09:08.492Z",
+   "verifie": "2026-12-28T21:54:13.388Z",
    "expire": "2027-01-07"
   },
   {
@@ -111,7 +111,7 @@
    "vers": null,
    "date": "2026-12-28",
    "statut": "ok",
-   "verifie": "2026-12-28T19:09:08.492Z",
+   "verifie": "2026-12-28T21:54:13.388Z",
    "expire": "2027-01-07"
   },
   {
@@ -124,16 +124,16 @@
    "url1": "https://fred.stlouisfed.org/series/DGS10",
    "source2": "Bilan de la Fed (FRED)",
    "url2": "https://fred.stlouisfed.org/series/WALCL",
-   "valeur": "5,02 %",
-   "libelle": "taux américain à 10 ans, 22 décembre 2026",
-   "pourquoi": "+0,10 point en 30 jours. Plus ce placement sans crypto rapporte, moins le risque attire. Côté liquidité, le bilan de la Fed fait +0,0 % sur 3 mois. C'est une mesure américaine : aucune source publique simple ne donne la liquidité mondiale.",
+   "valeur": "5,04 %",
+   "libelle": "taux américain à 10 ans, 24 décembre 2026",
+   "pourquoi": "+0,13 point en 30 jours. Plus ce placement sans crypto rapporte, moins le risque attire. Côté liquidité, le bilan de la Fed fait +0,2 % sur 3 mois. C'est une mesure américaine : aucune source publique simple ne donne la liquidité mondiale.",
    "bascule": "Il faudrait un taux à 4,5 % ou moins, ou une baisse de 0,25 point en 30 jours.",
    "avis": -1,
    "vers": null,
-   "date": "2026-12-22",
+   "date": "2026-12-24",
    "statut": "ok",
-   "verifie": "2026-12-28T19:09:08.492Z",
-   "expire": "2027-01-05"
+   "verifie": "2026-12-28T21:54:13.388Z",
+   "expire": "2027-01-07"
   },
   {
    "id": "tech",
@@ -153,7 +153,7 @@
    "vers": -1,
    "date": "2026-12-24",
    "statut": "ok",
-   "verifie": "2026-12-28T19:09:08.492Z",
+   "verifie": "2026-12-28T21:54:13.388Z",
    "expire": "2027-01-07"
   },
   {
@@ -174,7 +174,7 @@
    "vers": null,
    "date": "2026-12-24",
    "statut": "ok",
-   "verifie": "2026-12-28T19:09:08.492Z",
+   "verifie": "2026-12-28T21:54:13.388Z",
    "expire": "2027-01-03"
   },
   {
@@ -195,7 +195,7 @@
    "vers": null,
    "date": "2026-12-27",
    "statut": "ok",
-   "verifie": "2026-12-28T19:09:08.492Z",
+   "verifie": "2026-12-28T21:54:13.388Z",
    "expire": "2027-01-01"
   },
   {
@@ -210,13 +210,13 @@
    "url2": "",
    "valeur": "9,0 Md$",
    "libelle": "volés sur 12 mois, selon la liste de DefiLlama",
-   "pourquoi": "Contre 2,7 Md$ les 12 mois d'avant. Plus gros vol : Binance CEX (6,4 Md$). Sur les 30 derniers jours : 199 M$. Les totaux varient d'une source à l'autre.",
+   "pourquoi": "Contre 2,7 Md$ les 12 mois d'avant. Plus gros vol : Binance CEX (6,4 Md$). Sur les 30 derniers jours : 200 M$. Les totaux varient d'une source à l'autre.",
    "bascule": "Il faudrait plusieurs mois calmes.",
    "avis": -1,
    "vers": null,
    "date": "2026-12-28",
    "statut": "ok",
-   "verifie": "2026-12-28T19:09:08.492Z",
+   "verifie": "2026-12-28T21:54:13.388Z",
    "expire": "2027-01-07"
   },
   {
@@ -237,7 +237,7 @@
    "vers": null,
    "date": "2026-12-28",
    "statut": "ok",
-   "verifie": "2026-12-28T19:09:08.492Z",
+   "verifie": "2026-12-28T21:54:13.388Z",
    "expire": "2027-01-02"
   },
   {
@@ -275,7 +275,7 @@
    "vers": null,
    "date": "2026-12-17",
    "statut": "ok",
-   "verifie": "2026-12-28T19:09:08.492Z",
+   "verifie": "2026-12-28T21:54:13.388Z",
    "expire": "2027-01-07"
   }
  ],
@@ -426,25 +426,25 @@
     "ok": true
    },
    "statut": "ok",
-   "verifie": "2026-12-28T19:09:08.492Z",
+   "verifie": "2026-12-28T21:54:13.388Z",
    "expire": "2027-01-01"
   },
   "mvrv": {
    "d": "2026-12-27",
    "mvrv": 0.5767375184550046,
    "statut": "ok",
-   "verifie": "2026-12-28T19:09:08.492Z",
+   "verifie": "2026-12-28T21:54:13.388Z",
    "expire": "2027-01-01"
   },
   "ripple": {
    "d": "2026-12-28",
    "comptes": 88,
-   "total": 99985503520.38432,
-   "libres": 4128056860.3718505,
+   "total": 99985503382.90408,
+   "libres": 4088056860.371836,
    "bloques": 30800000000,
-   "part": 34.933120933127036,
+   "part": 34.893115181672556,
    "statut": "ok",
-   "verifie": "2026-12-28T19:09:08.492Z",
+   "verifie": "2026-12-28T21:54:13.388Z",
    "expire": "2027-01-07"
   },
   "declaration": {
@@ -500,23 +500,53 @@
     "ok": true
    },
    "statut": "ok",
-   "verifie": "2026-12-28T19:09:08.492Z",
+   "verifie": "2026-12-28T21:54:13.388Z",
    "expire": "2027-01-01"
   },
   "inflation": {
    "d": "2026-12-28",
    "parAn": 3.49,
    "statut": "ok",
-   "verifie": "2026-12-28T19:09:08.492Z",
+   "verifie": "2026-12-28T21:54:13.388Z",
    "expire": "2027-01-07"
   }
  },
  "journal": {
-  "lignes": 15,
+  "lignes": 16,
   "debut": "2026-12-25T22:49:44.148Z",
   "intact": true,
   "raison": "",
   "dernieres": [
+   {
+    "n": 16,
+    "publie": "2026-12-28T21:54:13.388Z",
+    "version": "3.1",
+    "tendance": {
+     "avis": -1,
+     "lue": "2026-12-27",
+     "cloture": 49161.4,
+     "moyenne": 68316,
+     "depuis": "2026-11-15",
+     "jour": {
+      "d": "2026-12-27",
+      "cloture": 49161.4,
+      "moyenne": 68316
+     },
+     "bascule": "non"
+    },
+    "valorisation": {
+     "etat": "basse",
+     "mvrv": 0.994583,
+     "d": "2026-12-27",
+     "bascule": "proche"
+    },
+    "contexte": {
+     "freins": 4,
+     "neutres": 3,
+     "appuis": 0,
+     "absents": []
+    }
+   },
    {
     "n": 15,
     "publie": "2026-12-28T19:09:08.492Z",
@@ -820,36 +850,6 @@
    {
     "n": 5,
     "publie": "2026-12-26T03:30:51.742Z",
-    "version": "3.1",
-    "tendance": {
-     "avis": -1,
-     "lue": "2026-12-20",
-     "cloture": 46324.3,
-     "moyenne": 68801.4,
-     "depuis": "2026-11-15",
-     "jour": {
-      "d": "2026-12-25",
-      "cloture": 49891.3,
-      "moyenne": 68439.3
-     },
-     "bascule": "non"
-    },
-    "valorisation": {
-     "etat": "intermediaire",
-     "mvrv": 1.00909,
-     "d": "2026-12-25",
-     "bascule": "proche"
-    },
-    "contexte": {
-     "freins": 4,
-     "neutres": 3,
-     "appuis": 0,
-     "absents": []
-    }
-   },
-   {
-    "n": 4,
-    "publie": "2026-12-26T02:25:50.323Z",
     "version": "3.1",
     "tendance": {
      "avis": -1,
