@@ -1,6 +1,6 @@
 {
  "version": "3.1",
- "genere": "2026-12-29T13:17:58.755Z",
+ "genere": "2026-12-29T16:02:32.641Z",
  "tendance": {
   "d": "2026-12-27",
   "avis": -1,
@@ -33,7 +33,7 @@
    "ok": true
   },
   "statut": "ok",
-  "verifie": "2026-12-29T13:17:58.755Z",
+  "verifie": "2026-12-29T16:02:32.641Z",
   "expire": "2027-01-02"
  },
  "valorisation": {
@@ -41,7 +41,7 @@
   "d": "2026-12-28",
   "mvrv": 0.9920680683286619,
   "statut": "ok",
-  "verifie": "2026-12-29T13:17:58.755Z",
+  "verifie": "2026-12-29T16:02:32.641Z",
   "expire": "2027-01-02"
  },
  "contexte": {
@@ -69,7 +69,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-29T13:17:58.755Z",
+   "verifie": "2026-12-29T16:02:32.641Z",
    "expire": "2027-01-08"
   },
   {
@@ -90,7 +90,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-29T13:17:58.755Z",
+   "verifie": "2026-12-29T16:02:32.641Z",
    "expire": "2027-01-08"
   },
   {
@@ -111,7 +111,7 @@
    "vers": null,
    "date": "2026-12-29",
    "statut": "ok",
-   "verifie": "2026-12-29T13:17:58.755Z",
+   "verifie": "2026-12-29T16:02:32.641Z",
    "expire": "2027-01-08"
   },
   {
@@ -132,7 +132,7 @@
    "vers": null,
    "date": "2026-12-24",
    "statut": "ok",
-   "verifie": "2026-12-29T13:17:58.755Z",
+   "verifie": "2026-12-29T16:02:32.641Z",
    "expire": "2027-01-07"
   },
   {
@@ -153,7 +153,7 @@
    "vers": -1,
    "date": "2026-12-28",
    "statut": "ok",
-   "verifie": "2026-12-29T13:17:58.755Z",
+   "verifie": "2026-12-29T16:02:32.641Z",
    "expire": "2027-01-08"
   },
   {
@@ -166,16 +166,16 @@
    "url1": "https://bitcoinnewsoffice.com/etf-flows/",
    "source2": "Farside",
    "url2": "https://farside.co.uk/btc/",
-   "valeur": "−2,1 Md$",
+   "valeur": "−2,0 Md$",
    "libelle": "sorties nettes sur 30 jours glissants, ETF bitcoin américains",
-   "pourquoi": "Ces fonds cotés détiennent du bitcoin : quand les clients sortent, les fonds en vendent. Dernière séance, le 24 décembre 2026 : +281,7 M$. Le site de Farside n'a pas répondu à la lecture automatique : ces chiffres viennent d'une seule source, sans contrôle.",
+   "pourquoi": "Ces fonds cotés détiennent du bitcoin : quand les clients sortent, les fonds en vendent. Dernière séance, le 28 décembre 2026 : +147,8 M$. Le site de Farside n'a pas répondu à la lecture automatique : ces chiffres viennent d'une seule source, sans contrôle.",
    "bascule": "Il faudrait un cumul sur 30 jours au-dessus de −500 M$.",
    "avis": -1,
    "vers": null,
-   "date": "2026-12-24",
+   "date": "2026-12-28",
    "statut": "ok",
-   "verifie": "2026-12-29T13:17:58.755Z",
-   "expire": "2027-01-03"
+   "verifie": "2026-12-29T16:02:32.641Z",
+   "expire": "2027-01-07"
   },
   {
    "id": "adoption",
@@ -195,7 +195,7 @@
    "vers": -1,
    "date": "2026-12-28",
    "statut": "ok",
-   "verifie": "2026-12-29T13:17:58.755Z",
+   "verifie": "2026-12-29T16:02:32.641Z",
    "expire": "2027-01-02"
   },
   {
@@ -216,7 +216,7 @@
    "vers": null,
    "date": "2026-12-28",
    "statut": "ok",
-   "verifie": "2026-12-29T13:17:58.755Z",
+   "verifie": "2026-12-29T16:02:32.641Z",
    "expire": "2027-01-08"
   },
   {
@@ -237,7 +237,7 @@
    "vers": null,
    "date": "2026-12-29",
    "statut": "ok",
-   "verifie": "2026-12-29T13:17:58.755Z",
+   "verifie": "2026-12-29T16:02:32.641Z",
    "expire": "2027-01-03"
   },
   {
@@ -275,7 +275,7 @@
    "vers": null,
    "date": "2026-12-17",
    "statut": "ok",
-   "verifie": "2026-12-29T13:17:58.755Z",
+   "verifie": "2026-12-29T16:02:32.641Z",
    "expire": "2027-01-08"
   }
  ],
@@ -391,6 +391,10 @@
   {
    "date": "2026-12-24",
    "flux_musd": 281.7
+  },
+  {
+   "date": "2026-12-28",
+   "flux_musd": 147.8
   }
  ],
  "xrp": {
@@ -426,25 +430,25 @@
     "ok": true
    },
    "statut": "ok",
-   "verifie": "2026-12-29T13:17:58.755Z",
+   "verifie": "2026-12-29T16:02:32.641Z",
    "expire": "2027-01-02"
   },
   "mvrv": {
    "d": "2026-12-28",
    "mvrv": 0.5647852451974769,
    "statut": "ok",
-   "verifie": "2026-12-29T13:17:58.755Z",
+   "verifie": "2026-12-29T16:02:32.641Z",
    "expire": "2027-01-02"
   },
   "ripple": {
    "d": "2026-12-29",
    "comptes": 88,
-   "total": 99985502979.66171,
-   "libres": 4088056860.3718357,
+   "total": 99985502869.24011,
+   "libres": 4088056860.3718367,
    "bloques": 30800000000,
-   "part": 34.89311532239678,
+   "part": 34.89311536093191,
    "statut": "ok",
-   "verifie": "2026-12-29T13:17:58.755Z",
+   "verifie": "2026-12-29T16:02:32.641Z",
    "expire": "2027-01-08"
   },
   "declaration": {
@@ -500,23 +504,53 @@
     "ok": true
    },
    "statut": "ok",
-   "verifie": "2026-12-29T13:17:58.755Z",
+   "verifie": "2026-12-29T16:02:32.641Z",
    "expire": "2027-01-02"
   },
   "inflation": {
    "d": "2026-12-29",
    "parAn": 3.49,
    "statut": "ok",
-   "verifie": "2026-12-29T13:17:58.755Z",
+   "verifie": "2026-12-29T16:02:32.641Z",
    "expire": "2027-01-08"
   }
  },
  "journal": {
-  "lignes": 19,
+  "lignes": 20,
   "debut": "2026-12-25T22:49:44.148Z",
   "intact": true,
   "raison": "",
   "dernieres": [
+   {
+    "n": 20,
+    "publie": "2026-12-29T16:02:32.641Z",
+    "version": "3.1",
+    "tendance": {
+     "avis": -1,
+     "lue": "2026-12-27",
+     "cloture": 49161.4,
+     "moyenne": 68316,
+     "depuis": "2026-11-15",
+     "jour": {
+      "d": "2026-12-28",
+      "cloture": 48938.6,
+      "moyenne": 68243.4
+     },
+     "bascule": "non"
+    },
+    "valorisation": {
+     "etat": "basse",
+     "mvrv": 0.992068,
+     "d": "2026-12-28",
+     "bascule": "proche"
+    },
+    "contexte": {
+     "freins": 4,
+     "neutres": 3,
+     "appuis": 0,
+     "absents": []
+    }
+   },
    {
     "n": 19,
     "publie": "2026-12-29T13:17:58.755Z",
@@ -820,36 +854,6 @@
    {
     "n": 9,
     "publie": "2026-12-27T13:07:46.979Z",
-    "version": "3.1",
-    "tendance": {
-     "avis": -1,
-     "lue": "2026-12-20",
-     "cloture": 46324.3,
-     "moyenne": 68801.4,
-     "depuis": "2026-11-15",
-     "jour": {
-      "d": "2026-12-26",
-      "cloture": 49267.3,
-      "moyenne": 68377.4
-     },
-     "bascule": "non"
-    },
-    "valorisation": {
-     "etat": "basse",
-     "mvrv": 0.996607,
-     "d": "2026-12-26",
-     "bascule": "proche"
-    },
-    "contexte": {
-     "freins": 4,
-     "neutres": 3,
-     "appuis": 0,
-     "absents": []
-    }
-   },
-   {
-    "n": 8,
-    "publie": "2026-12-27T04:04:56.936Z",
     "version": "3.1",
     "tendance": {
      "avis": -1,
