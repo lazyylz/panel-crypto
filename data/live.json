@@ -1,6 +1,6 @@
 {
  "version": "3.1",
- "genere": "2026-12-31T01:18:00.410Z",
+ "genere": "2026-12-31T07:30:09.633Z",
  "tendance": {
   "d": "2026-12-27",
   "avis": -1,
@@ -33,20 +33,20 @@
    "ok": true
   },
   "statut": "ok",
-  "verifie": "2026-12-31T01:18:00.410Z",
+  "verifie": "2026-12-31T07:30:09.633Z",
   "expire": "2027-01-04"
  },
  "valorisation": {
-  "etat": "basse",
-  "d": "2026-12-29",
-  "mvrv": 0.9746128537821435,
+  "etat": "intermediaire",
+  "d": "2026-12-30",
+  "mvrv": 1.0113413241473221,
   "statut": "ok",
-  "verifie": "2026-12-31T01:18:00.410Z",
-  "expire": "2027-01-03"
+  "verifie": "2026-12-31T07:30:09.633Z",
+  "expire": "2027-01-04"
  },
  "contexte": {
-  "freins": 4,
-  "neutres": 3,
+  "freins": 5,
+  "neutres": 2,
   "appuis": 0,
   "absents": []
  },
@@ -69,7 +69,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-31T01:18:00.410Z",
+   "verifie": "2026-12-31T07:30:09.633Z",
    "expire": "2027-01-10"
   },
   {
@@ -90,7 +90,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-31T01:18:00.410Z",
+   "verifie": "2026-12-31T07:30:09.633Z",
    "expire": "2027-01-10"
   },
   {
@@ -111,7 +111,7 @@
    "vers": null,
    "date": "2026-12-30",
    "statut": "ok",
-   "verifie": "2026-12-31T01:18:00.410Z",
+   "verifie": "2026-12-31T07:30:09.633Z",
    "expire": "2027-01-10"
   },
   {
@@ -132,7 +132,7 @@
    "vers": null,
    "date": "2026-12-29",
    "statut": "ok",
-   "verifie": "2026-12-31T01:18:00.410Z",
+   "verifie": "2026-12-31T07:30:09.633Z",
    "expire": "2027-01-10"
   },
   {
@@ -145,15 +145,15 @@
    "url1": "https://fred.stlouisfed.org/series/NASDAQCOM",
    "source2": "",
    "url2": "",
-   "valeur": "−9,7 %",
+   "valeur": "−10,4 %",
    "libelle": "écart du Nasdaq avec son plus haut sur 1 an (6 octobre 2026)",
-   "pourquoi": "Clôture à 24 936 points le 29 décembre 2026. La crypto suit souvent la Bourse tech, surtout quand elle baisse.",
+   "pourquoi": "Clôture à 24 730 points le 30 décembre 2026. La crypto suit souvent la Bourse tech, surtout quand elle baisse.",
    "bascule": "Au-dessus de 26 220 points : bull. Sous 24 840 : bear.",
-   "avis": 0,
-   "vers": -1,
-   "date": "2026-12-29",
+   "avis": -1,
+   "vers": 0,
+   "date": "2026-12-30",
    "statut": "ok",
-   "verifie": "2026-12-31T01:18:00.410Z",
+   "verifie": "2026-12-31T07:30:09.633Z",
    "expire": "2027-01-10"
   },
   {
@@ -174,7 +174,7 @@
    "vers": null,
    "date": "2026-12-29",
    "statut": "ok",
-   "verifie": "2026-12-31T01:18:00.410Z",
+   "verifie": "2026-12-31T07:30:09.633Z",
    "expire": "2027-01-08"
   },
   {
@@ -195,7 +195,7 @@
    "vers": null,
    "date": "2026-12-30",
    "statut": "ok",
-   "verifie": "2026-12-31T01:18:00.410Z",
+   "verifie": "2026-12-31T07:30:09.633Z",
    "expire": "2027-01-04"
   },
   {
@@ -216,7 +216,7 @@
    "vers": null,
    "date": "2026-12-30",
    "statut": "ok",
-   "verifie": "2026-12-31T01:18:00.410Z",
+   "verifie": "2026-12-31T07:30:09.633Z",
    "expire": "2027-01-10"
   },
   {
@@ -237,7 +237,7 @@
    "vers": null,
    "date": "2026-12-31",
    "statut": "ok",
-   "verifie": "2026-12-31T01:18:00.410Z",
+   "verifie": "2026-12-31T07:30:09.633Z",
    "expire": "2027-01-05"
   },
   {
@@ -280,7 +280,7 @@
    "vers": null,
    "date": "2026-12-30",
    "statut": "ok",
-   "verifie": "2026-12-31T01:18:00.410Z",
+   "verifie": "2026-12-31T07:30:09.633Z",
    "expire": "2027-01-10"
   }
  ],
@@ -435,25 +435,25 @@
     "ok": true
    },
    "statut": "ok",
-   "verifie": "2026-12-31T01:18:00.410Z",
+   "verifie": "2026-12-31T07:30:09.633Z",
    "expire": "2027-01-04"
   },
   "mvrv": {
    "d": "2026-12-30",
    "mvrv": 0.554685247457214,
    "statut": "ok",
-   "verifie": "2026-12-31T01:18:00.410Z",
+   "verifie": "2026-12-31T07:30:09.633Z",
    "expire": "2027-01-04"
   },
   "ripple": {
    "d": "2026-12-31",
    "comptes": 88,
-   "total": 99985500435.89548,
-   "libres": 4123056860.371821,
+   "total": 99985500230.84325,
+   "libres": 4123056860.3718214,
    "bloques": 30800000000,
-   "part": 34.928121285708144,
+   "part": 34.92812135733943,
    "statut": "ok",
-   "verifie": "2026-12-31T01:18:00.410Z",
+   "verifie": "2026-12-31T07:30:09.633Z",
    "expire": "2027-01-10"
   },
   "declaration": {
@@ -509,23 +509,53 @@
     "ok": true
    },
    "statut": "ok",
-   "verifie": "2026-12-31T01:18:00.410Z",
+   "verifie": "2026-12-31T07:30:09.633Z",
    "expire": "2027-01-04"
   },
   "inflation": {
    "d": "2026-12-31",
    "parAn": 3.49,
    "statut": "ok",
-   "verifie": "2026-12-31T01:18:00.410Z",
+   "verifie": "2026-12-31T07:30:09.633Z",
    "expire": "2027-01-10"
   }
  },
  "journal": {
-  "lignes": 29,
+  "lignes": 30,
   "debut": "2026-12-25T22:49:44.148Z",
   "intact": true,
   "raison": "",
   "dernieres": [
+   {
+    "n": 30,
+    "publie": "2026-12-31T07:30:09.633Z",
+    "version": "3.1",
+    "tendance": {
+     "avis": -1,
+     "lue": "2026-12-27",
+     "cloture": 49161.4,
+     "moyenne": 68316,
+     "depuis": "2026-11-15",
+     "jour": {
+      "d": "2026-12-30",
+      "cloture": 49853.6,
+      "moyenne": 68093.4
+     },
+     "bascule": "non"
+    },
+    "valorisation": {
+     "etat": "intermediaire",
+     "mvrv": 1.01134,
+     "d": "2026-12-30",
+     "bascule": "proche"
+    },
+    "contexte": {
+     "freins": 5,
+     "neutres": 2,
+     "appuis": 0,
+     "absents": []
+    }
+   },
    {
     "n": 29,
     "publie": "2026-12-31T01:18:00.410Z",
@@ -829,36 +859,6 @@
    {
     "n": 19,
     "publie": "2026-12-29T13:17:58.755Z",
-    "version": "3.1",
-    "tendance": {
-     "avis": -1,
-     "lue": "2026-12-27",
-     "cloture": 49161.4,
-     "moyenne": 68316,
-     "depuis": "2026-11-15",
-     "jour": {
-      "d": "2026-12-28",
-      "cloture": 48938.6,
-      "moyenne": 68243.4
-     },
-     "bascule": "non"
-    },
-    "valorisation": {
-     "etat": "basse",
-     "mvrv": 0.992068,
-     "d": "2026-12-28",
-     "bascule": "proche"
-    },
-    "contexte": {
-     "freins": 4,
-     "neutres": 3,
-     "appuis": 0,
-     "absents": []
-    }
-   },
-   {
-    "n": 18,
-    "publie": "2026-12-29T05:09:49.908Z",
     "version": "3.1",
     "tendance": {
      "avis": -1,
