@@ -1,6 +1,6 @@
 {
  "version": "3.1",
- "genere": "2026-12-30T21:55:42.375Z",
+ "genere": "2026-12-31T01:18:00.410Z",
  "tendance": {
   "d": "2026-12-27",
   "avis": -1,
@@ -9,11 +9,11 @@
   "ecart": -28.038323174277757,
   "depuis": "2026-11-15",
   "jour": {
-   "d": "2026-12-29",
+   "d": "2026-12-30",
    "avis": -1,
-   "prix": 48051.7421656809,
-   "moyenne": 68166.23627734682,
-   "ecart": -29.50800162976054
+   "prix": 49853.6489930684,
+   "moyenne": 68093.3867995955,
+   "ecart": -26.786357183566388
   },
   "sources": {
    "principale": "Coin Metrics",
@@ -22,26 +22,26 @@
     {
      "nom": "Kraken",
      "jours": 7,
-     "ecart": 0.17
+     "ecart": 0.18
     },
     {
      "nom": "Coinbase",
      "jours": 7,
-     "ecart": 0.18
+     "ecart": 0.19
     }
    ],
    "ok": true
   },
   "statut": "ok",
-  "verifie": "2026-12-30T21:55:42.375Z",
-  "expire": "2027-01-03"
+  "verifie": "2026-12-31T01:18:00.410Z",
+  "expire": "2027-01-04"
  },
  "valorisation": {
   "etat": "basse",
   "d": "2026-12-29",
   "mvrv": 0.9746128537821435,
   "statut": "ok",
-  "verifie": "2026-12-30T21:55:42.375Z",
+  "verifie": "2026-12-31T01:18:00.410Z",
   "expire": "2027-01-03"
  },
  "contexte": {
@@ -69,8 +69,8 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-30T21:55:42.375Z",
-   "expire": "2027-01-09"
+   "verifie": "2026-12-31T01:18:00.410Z",
+   "expire": "2027-01-10"
   },
   {
    "id": "emploi",
@@ -90,8 +90,8 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2026-12-30T21:55:42.375Z",
-   "expire": "2027-01-09"
+   "verifie": "2026-12-31T01:18:00.410Z",
+   "expire": "2027-01-10"
   },
   {
    "id": "fed",
@@ -111,8 +111,8 @@
    "vers": null,
    "date": "2026-12-30",
    "statut": "ok",
-   "verifie": "2026-12-30T21:55:42.375Z",
-   "expire": "2027-01-09"
+   "verifie": "2026-12-31T01:18:00.410Z",
+   "expire": "2027-01-10"
   },
   {
    "id": "taux",
@@ -132,8 +132,8 @@
    "vers": null,
    "date": "2026-12-29",
    "statut": "ok",
-   "verifie": "2026-12-30T21:55:42.375Z",
-   "expire": "2027-01-09"
+   "verifie": "2026-12-31T01:18:00.410Z",
+   "expire": "2027-01-10"
   },
   {
    "id": "tech",
@@ -153,8 +153,8 @@
    "vers": -1,
    "date": "2026-12-29",
    "statut": "ok",
-   "verifie": "2026-12-30T21:55:42.375Z",
-   "expire": "2027-01-09"
+   "verifie": "2026-12-31T01:18:00.410Z",
+   "expire": "2027-01-10"
   },
   {
    "id": "etf",
@@ -166,7 +166,7 @@
    "url1": "https://bitcoinnewsoffice.com/etf-flows/",
    "source2": "Farside",
    "url2": "https://farside.co.uk/btc/",
-   "valeur": "−1,6 Md$",
+   "valeur": "−1,2 Md$",
    "libelle": "sorties nettes sur 30 jours glissants, ETF bitcoin américains",
    "pourquoi": "Ces fonds cotés détiennent du bitcoin : quand les clients sortent, les fonds en vendent. Dernière séance, le 29 décembre 2026 : −12,7 M$. Le site de Farside n'a pas répondu à la lecture automatique : ces chiffres viennent d'une seule source, sans contrôle.",
    "bascule": "Il faudrait un cumul sur 30 jours au-dessus de −500 M$.",
@@ -174,7 +174,7 @@
    "vers": null,
    "date": "2026-12-29",
    "statut": "ok",
-   "verifie": "2026-12-30T21:55:42.375Z",
+   "verifie": "2026-12-31T01:18:00.410Z",
    "expire": "2027-01-08"
   },
   {
@@ -188,15 +188,15 @@
    "source2": "Blockchain.com",
    "url2": "https://www.blockchain.com/explorer/charts/n-unique-addresses",
    "valeur": "279 Md$",
-   "libelle": "stablecoins en circulation, −0,71 % sur 30 jours",
+   "libelle": "stablecoins en circulation, −0,61 % sur 30 jours",
    "pourquoi": "Les stablecoins (jetons calés sur le dollar) sont le cash du marché crypto. Le site de DefiLlama affiche un total un peu plus bas, sans doute parce qu'il retire des doubles comptes.",
    "bascule": "Bear sous −1 % en 30 jours, bull au-dessus de +1 %.",
    "avis": 0,
    "vers": null,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "statut": "ok",
-   "verifie": "2026-12-30T21:55:42.375Z",
-   "expire": "2027-01-03"
+   "verifie": "2026-12-31T01:18:00.410Z",
+   "expire": "2027-01-04"
   },
   {
    "id": "hacks",
@@ -216,8 +216,8 @@
    "vers": null,
    "date": "2026-12-30",
    "statut": "ok",
-   "verifie": "2026-12-30T21:55:42.375Z",
-   "expire": "2027-01-09"
+   "verifie": "2026-12-31T01:18:00.410Z",
+   "expire": "2027-01-10"
   },
   {
    "id": "unlocks",
@@ -229,16 +229,16 @@
    "url1": "https://defillama.com/unlocks",
    "source2": "",
    "url2": "",
-   "valeur": "857 M$",
+   "valeur": "1,0 Md$",
    "libelle": "déblocages attendus sur les 30 prochains jours, selon DefiLlama",
    "pourquoi": "Jetons où plus de 5 % de l'offre arrive d'un coup : Ondo Finance le 17/01 (35 % de son offre), Stable le 7/01 (8 % de son offre).",
    "bascule": "Bear au-dessus de 2 Md$. Pour un achat, regarde le calendrier du jeton visé, pas ce total.",
    "avis": 0,
    "vers": null,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "statut": "ok",
-   "verifie": "2026-12-30T21:55:42.375Z",
-   "expire": "2027-01-04"
+   "verifie": "2026-12-31T01:18:00.410Z",
+   "expire": "2027-01-05"
   },
   {
    "id": "regulation",
@@ -280,15 +280,11 @@
    "vers": null,
    "date": "2026-12-30",
    "statut": "ok",
-   "verifie": "2026-12-30T21:55:42.375Z",
-   "expire": "2027-01-09"
+   "verifie": "2026-12-31T01:18:00.410Z",
+   "expire": "2027-01-10"
   }
  ],
  "etf": [
-  {
-   "date": "2026-11-16",
-   "flux_musd": 7.9
-  },
   {
    "date": "2026-11-17",
    "flux_musd": -239.9
@@ -415,11 +411,11 @@
    "ecart": -31.515643270433046,
    "depuis": "2026-11-01",
    "jour": {
-    "d": "2026-12-29",
+    "d": "2026-12-30",
     "avis": -1,
-    "prix": 0.749396697026016,
-    "moyenne": 1.147988805736784,
-    "ecart": -34.720905527902765
+    "prix": 0.755402292091014,
+    "moyenne": 1.146014740352691,
+    "ecart": -34.084417460587325
    },
    "sources": {
     "principale": "Coin Metrics",
@@ -428,37 +424,37 @@
      {
       "nom": "Kraken",
       "jours": 7,
-      "ecart": 0.09
+      "ecart": 0.11
      },
      {
       "nom": "Coinbase",
       "jours": 7,
-      "ecart": 0.07
+      "ecart": 0.13
      }
     ],
     "ok": true
    },
    "statut": "ok",
-   "verifie": "2026-12-30T21:55:42.375Z",
-   "expire": "2027-01-03"
+   "verifie": "2026-12-31T01:18:00.410Z",
+   "expire": "2027-01-04"
   },
   "mvrv": {
-   "d": "2026-12-29",
-   "mvrv": 0.5494363262230538,
+   "d": "2026-12-30",
+   "mvrv": 0.554685247457214,
    "statut": "ok",
-   "verifie": "2026-12-30T21:55:42.375Z",
-   "expire": "2027-01-03"
+   "verifie": "2026-12-31T01:18:00.410Z",
+   "expire": "2027-01-04"
   },
   "ripple": {
-   "d": "2026-12-30",
+   "d": "2026-12-31",
    "comptes": 88,
-   "total": 99985500886.63391,
-   "libres": 4123056860.3718214,
+   "total": 99985500435.89548,
+   "libres": 4123056860.371821,
    "bloques": 30800000000,
-   "part": 34.92812112825085,
+   "part": 34.928121285708144,
    "statut": "ok",
-   "verifie": "2026-12-30T21:55:42.375Z",
-   "expire": "2027-01-09"
+   "verifie": "2026-12-31T01:18:00.410Z",
+   "expire": "2027-01-10"
   },
   "declaration": {
    "d": "2026-09-30",
@@ -489,11 +485,11 @@
    "ecart": -29.64479387360187,
    "depuis": "2026-11-08",
    "jour": {
-    "d": "2026-12-29",
+    "d": "2026-12-30",
     "avis": -1,
-    "prix": 59.35,
-    "moyenne": 84.91165000000001,
-    "ecart": -30.10381967609863
+    "prix": 60.4,
+    "moyenne": 84.86895000000003,
+    "ecart": -28.8314513140554
    },
    "sources": {
     "principale": "Binance",
@@ -513,23 +509,53 @@
     "ok": true
    },
    "statut": "ok",
-   "verifie": "2026-12-30T21:55:42.375Z",
-   "expire": "2027-01-03"
+   "verifie": "2026-12-31T01:18:00.410Z",
+   "expire": "2027-01-04"
   },
   "inflation": {
-   "d": "2026-12-30",
+   "d": "2026-12-31",
    "parAn": 3.49,
    "statut": "ok",
-   "verifie": "2026-12-30T21:55:42.375Z",
-   "expire": "2027-01-09"
+   "verifie": "2026-12-31T01:18:00.410Z",
+   "expire": "2027-01-10"
   }
  },
  "journal": {
-  "lignes": 28,
+  "lignes": 29,
   "debut": "2026-12-25T22:49:44.148Z",
   "intact": true,
   "raison": "",
   "dernieres": [
+   {
+    "n": 29,
+    "publie": "2026-12-31T01:18:00.410Z",
+    "version": "3.1",
+    "tendance": {
+     "avis": -1,
+     "lue": "2026-12-27",
+     "cloture": 49161.4,
+     "moyenne": 68316,
+     "depuis": "2026-11-15",
+     "jour": {
+      "d": "2026-12-30",
+      "cloture": 49853.6,
+      "moyenne": 68093.4
+     },
+     "bascule": "non"
+    },
+    "valorisation": {
+     "etat": "basse",
+     "mvrv": 0.974613,
+     "d": "2026-12-29",
+     "bascule": "proche"
+    },
+    "contexte": {
+     "freins": 4,
+     "neutres": 3,
+     "appuis": 0,
+     "absents": []
+    }
+   },
    {
     "n": 28,
     "publie": "2026-12-30T21:55:42.375Z",
@@ -851,36 +877,6 @@
      "etat": "basse",
      "mvrv": 0.992068,
      "d": "2026-12-28",
-     "bascule": "proche"
-    },
-    "contexte": {
-     "freins": 4,
-     "neutres": 3,
-     "appuis": 0,
-     "absents": []
-    }
-   },
-   {
-    "n": 17,
-    "publie": "2026-12-29T02:04:59.347Z",
-    "version": "3.1",
-    "tendance": {
-     "avis": -1,
-     "lue": "2026-12-27",
-     "cloture": 49161.4,
-     "moyenne": 68316,
-     "depuis": "2026-11-15",
-     "jour": {
-      "d": "2026-12-28",
-      "cloture": 48938.6,
-      "moyenne": 68243.4
-     },
-     "bascule": "non"
-    },
-    "valorisation": {
-     "etat": "basse",
-     "mvrv": 0.994583,
-     "d": "2026-12-27",
      "bascule": "proche"
     },
     "contexte": {
