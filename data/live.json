@@ -1,6 +1,6 @@
 {
  "version": "3.1",
- "genere": "2027-01-01T07:30:52.921Z",
+ "genere": "2027-01-01T13:13:18.183Z",
  "tendance": {
   "d": "2026-12-27",
   "avis": -1,
@@ -33,7 +33,7 @@
    "ok": true
   },
   "statut": "ok",
-  "verifie": "2027-01-01T07:30:52.921Z",
+  "verifie": "2027-01-01T13:13:18.183Z",
   "expire": "2027-01-05"
  },
  "valorisation": {
@@ -41,7 +41,7 @@
   "d": "2026-12-31",
   "mvrv": 0.9999745828576848,
   "statut": "ok",
-  "verifie": "2027-01-01T07:30:52.921Z",
+  "verifie": "2027-01-01T13:13:18.183Z",
   "expire": "2027-01-05"
  },
  "contexte": {
@@ -69,7 +69,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2027-01-01T07:30:52.921Z",
+   "verifie": "2027-01-01T13:13:18.183Z",
    "expire": "2027-01-11"
   },
   {
@@ -90,7 +90,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2027-01-01T07:30:52.921Z",
+   "verifie": "2027-01-01T13:13:18.183Z",
    "expire": "2027-01-11"
   },
   {
@@ -109,9 +109,9 @@
    "bascule": "Il faudrait une baisse de taux, ou aucun changement jusqu'au 12 juin 2027.",
    "avis": -1,
    "vers": null,
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "statut": "ok",
-   "verifie": "2027-01-01T07:30:52.921Z",
+   "verifie": "2027-01-01T13:13:18.183Z",
    "expire": "2027-01-11"
   },
   {
@@ -132,7 +132,7 @@
    "vers": null,
    "date": "2026-12-30",
    "statut": "ok",
-   "verifie": "2027-01-01T07:30:52.921Z",
+   "verifie": "2027-01-01T13:13:18.183Z",
    "expire": "2027-01-11"
   },
   {
@@ -153,7 +153,7 @@
    "vers": 0,
    "date": "2026-12-31",
    "statut": "ok",
-   "verifie": "2027-01-01T07:30:52.921Z",
+   "verifie": "2027-01-01T13:13:18.183Z",
    "expire": "2027-01-11"
   },
   {
@@ -174,7 +174,7 @@
    "vers": null,
    "date": "2026-12-29",
    "statut": "ok",
-   "verifie": "2027-01-01T07:30:52.921Z",
+   "verifie": "2027-01-01T13:13:18.183Z",
    "expire": "2027-01-08"
   },
   {
@@ -195,7 +195,7 @@
    "vers": null,
    "date": "2026-12-31",
    "statut": "ok",
-   "verifie": "2027-01-01T07:30:52.921Z",
+   "verifie": "2027-01-01T13:13:18.183Z",
    "expire": "2027-01-05"
   },
   {
@@ -216,7 +216,7 @@
    "vers": null,
    "date": "2026-12-31",
    "statut": "ok",
-   "verifie": "2027-01-01T07:30:52.921Z",
+   "verifie": "2027-01-01T13:13:18.183Z",
    "expire": "2027-01-11"
   },
   {
@@ -237,7 +237,7 @@
    "vers": null,
    "date": "2027-01-01",
    "statut": "ok",
-   "verifie": "2027-01-01T07:30:52.921Z",
+   "verifie": "2027-01-01T13:13:18.183Z",
    "expire": "2027-01-06"
   },
   {
@@ -280,7 +280,7 @@
    "vers": null,
    "date": "2026-12-30",
    "statut": "ok",
-   "verifie": "2027-01-01T07:30:52.921Z",
+   "verifie": "2027-01-01T13:13:18.183Z",
    "expire": "2027-01-11"
   }
  ],
@@ -431,25 +431,25 @@
     "ok": true
    },
    "statut": "ok",
-   "verifie": "2027-01-01T07:30:52.921Z",
+   "verifie": "2027-01-01T13:13:18.183Z",
    "expire": "2027-01-05"
   },
   "mvrv": {
    "d": "2026-12-31",
    "mvrv": 0.5429155201396327,
    "statut": "ok",
-   "verifie": "2027-01-01T07:30:52.921Z",
+   "verifie": "2027-01-01T13:13:18.183Z",
    "expire": "2027-01-05"
   },
   "ripple": {
    "d": "2027-01-01",
    "comptes": 88,
-   "total": 99985499408.49487,
-   "libres": 4119641860.357334,
-   "bloques": 30800000000,
-   "part": 34.92470614933041,
+   "total": 99985499230.84132,
+   "libres": 5119641860.357334,
+   "bloques": 29800000000,
+   "part": 34.92470621138439,
    "statut": "ok",
-   "verifie": "2027-01-01T07:30:52.921Z",
+   "verifie": "2027-01-01T13:13:18.183Z",
    "expire": "2027-01-11"
   },
   "declaration": {
@@ -505,23 +505,53 @@
     "ok": true
    },
    "statut": "ok",
-   "verifie": "2027-01-01T07:30:52.921Z",
+   "verifie": "2027-01-01T13:13:18.183Z",
    "expire": "2027-01-05"
   },
   "inflation": {
    "d": "2027-01-01",
    "parAn": 3.49,
    "statut": "ok",
-   "verifie": "2027-01-01T07:30:52.921Z",
+   "verifie": "2027-01-01T13:13:18.183Z",
    "expire": "2027-01-11"
   }
  },
  "journal": {
-  "lignes": 35,
+  "lignes": 36,
   "debut": "2026-12-25T22:49:44.148Z",
   "intact": true,
   "raison": "",
   "dernieres": [
+   {
+    "n": 36,
+    "publie": "2027-01-01T13:13:18.183Z",
+    "version": "3.1",
+    "tendance": {
+     "avis": -1,
+     "lue": "2026-12-27",
+     "cloture": 49161.4,
+     "moyenne": 68316,
+     "depuis": "2026-11-15",
+     "jour": {
+      "d": "2026-12-31",
+      "cloture": 49262.9,
+      "moyenne": 68011.6
+     },
+     "bascule": "non"
+    },
+    "valorisation": {
+     "etat": "basse",
+     "mvrv": 0.999975,
+     "d": "2026-12-31",
+     "bascule": "proche"
+    },
+    "contexte": {
+     "freins": 5,
+     "neutres": 2,
+     "appuis": 0,
+     "absents": []
+    }
+   },
    {
     "n": 35,
     "publie": "2027-01-01T07:30:52.921Z",
@@ -825,36 +855,6 @@
    {
     "n": 25,
     "publie": "2026-12-30T07:28:05.761Z",
-    "version": "3.1",
-    "tendance": {
-     "avis": -1,
-     "lue": "2026-12-27",
-     "cloture": 49161.4,
-     "moyenne": 68316,
-     "depuis": "2026-11-15",
-     "jour": {
-      "d": "2026-12-29",
-      "cloture": 48051.7,
-      "moyenne": 68166.2
-     },
-     "bascule": "non"
-    },
-    "valorisation": {
-     "etat": "basse",
-     "mvrv": 0.974613,
-     "d": "2026-12-29",
-     "bascule": "proche"
-    },
-    "contexte": {
-     "freins": 4,
-     "neutres": 3,
-     "appuis": 0,
-     "absents": []
-    }
-   },
-   {
-    "n": 24,
-    "publie": "2026-12-30T04:10:16.623Z",
     "version": "3.1",
     "tendance": {
      "avis": -1,
