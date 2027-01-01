@@ -1,6 +1,6 @@
 {
  "version": "3.1",
- "genere": "2027-01-01T04:11:30.672Z",
+ "genere": "2027-01-01T07:30:52.921Z",
  "tendance": {
   "d": "2026-12-27",
   "avis": -1,
@@ -33,7 +33,7 @@
    "ok": true
   },
   "statut": "ok",
-  "verifie": "2027-01-01T04:11:30.672Z",
+  "verifie": "2027-01-01T07:30:52.921Z",
   "expire": "2027-01-05"
  },
  "valorisation": {
@@ -41,7 +41,7 @@
   "d": "2026-12-31",
   "mvrv": 0.9999745828576848,
   "statut": "ok",
-  "verifie": "2027-01-01T04:11:30.672Z",
+  "verifie": "2027-01-01T07:30:52.921Z",
   "expire": "2027-01-05"
  },
  "contexte": {
@@ -69,7 +69,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2027-01-01T04:11:30.672Z",
+   "verifie": "2027-01-01T07:30:52.921Z",
    "expire": "2027-01-11"
   },
   {
@@ -90,7 +90,7 @@
    "vers": null,
    "date": "2026-11-01",
    "statut": "ok",
-   "verifie": "2027-01-01T04:11:30.672Z",
+   "verifie": "2027-01-01T07:30:52.921Z",
    "expire": "2027-01-11"
   },
   {
@@ -111,7 +111,7 @@
    "vers": null,
    "date": "2026-12-31",
    "statut": "ok",
-   "verifie": "2027-01-01T04:11:30.672Z",
+   "verifie": "2027-01-01T07:30:52.921Z",
    "expire": "2027-01-11"
   },
   {
@@ -132,7 +132,7 @@
    "vers": null,
    "date": "2026-12-30",
    "statut": "ok",
-   "verifie": "2027-01-01T04:11:30.672Z",
+   "verifie": "2027-01-01T07:30:52.921Z",
    "expire": "2027-01-11"
   },
   {
@@ -145,15 +145,15 @@
    "url1": "https://fred.stlouisfed.org/series/NASDAQCOM",
    "source2": "",
    "url2": "",
-   "valeur": "−10,4 %",
+   "valeur": "−11,3 %",
    "libelle": "écart du Nasdaq avec son plus haut sur 1 an (6 octobre 2026)",
-   "pourquoi": "Clôture à 24 730 points le 30 décembre 2026. La crypto suit souvent la Bourse tech, surtout quand elle baisse.",
+   "pourquoi": "Clôture à 24 493 points le 31 décembre 2026. La crypto suit souvent la Bourse tech, surtout quand elle baisse.",
    "bascule": "Au-dessus de 26 220 points : bull. Sous 24 840 : bear.",
    "avis": -1,
    "vers": 0,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "statut": "ok",
-   "verifie": "2027-01-01T04:11:30.672Z",
+   "verifie": "2027-01-01T07:30:52.921Z",
    "expire": "2027-01-11"
   },
   {
@@ -174,7 +174,7 @@
    "vers": null,
    "date": "2026-12-29",
    "statut": "ok",
-   "verifie": "2027-01-01T04:11:30.672Z",
+   "verifie": "2027-01-01T07:30:52.921Z",
    "expire": "2027-01-08"
   },
   {
@@ -195,7 +195,7 @@
    "vers": null,
    "date": "2026-12-31",
    "statut": "ok",
-   "verifie": "2027-01-01T04:11:30.672Z",
+   "verifie": "2027-01-01T07:30:52.921Z",
    "expire": "2027-01-05"
   },
   {
@@ -216,7 +216,7 @@
    "vers": null,
    "date": "2026-12-31",
    "statut": "ok",
-   "verifie": "2027-01-01T04:11:30.672Z",
+   "verifie": "2027-01-01T07:30:52.921Z",
    "expire": "2027-01-11"
   },
   {
@@ -237,7 +237,7 @@
    "vers": null,
    "date": "2027-01-01",
    "statut": "ok",
-   "verifie": "2027-01-01T04:11:30.672Z",
+   "verifie": "2027-01-01T07:30:52.921Z",
    "expire": "2027-01-06"
   },
   {
@@ -280,7 +280,7 @@
    "vers": null,
    "date": "2026-12-30",
    "statut": "ok",
-   "verifie": "2027-01-01T04:11:30.672Z",
+   "verifie": "2027-01-01T07:30:52.921Z",
    "expire": "2027-01-11"
   }
  ],
@@ -431,25 +431,25 @@
     "ok": true
    },
    "statut": "ok",
-   "verifie": "2027-01-01T04:11:30.672Z",
+   "verifie": "2027-01-01T07:30:52.921Z",
    "expire": "2027-01-05"
   },
   "mvrv": {
    "d": "2026-12-31",
    "mvrv": 0.5429155201396327,
    "statut": "ok",
-   "verifie": "2027-01-01T04:11:30.672Z",
+   "verifie": "2027-01-01T07:30:52.921Z",
    "expire": "2027-01-05"
   },
   "ripple": {
    "d": "2027-01-01",
    "comptes": 88,
-   "total": 99985499489.22726,
+   "total": 99985499408.49487,
    "libres": 4119641860.357334,
    "bloques": 30800000000,
-   "part": 34.924706121130775,
+   "part": 34.92470614933041,
    "statut": "ok",
-   "verifie": "2027-01-01T04:11:30.672Z",
+   "verifie": "2027-01-01T07:30:52.921Z",
    "expire": "2027-01-11"
   },
   "declaration": {
@@ -505,23 +505,53 @@
     "ok": true
    },
    "statut": "ok",
-   "verifie": "2027-01-01T04:11:30.672Z",
+   "verifie": "2027-01-01T07:30:52.921Z",
    "expire": "2027-01-05"
   },
   "inflation": {
    "d": "2027-01-01",
    "parAn": 3.49,
    "statut": "ok",
-   "verifie": "2027-01-01T04:11:30.672Z",
+   "verifie": "2027-01-01T07:30:52.921Z",
    "expire": "2027-01-11"
   }
  },
  "journal": {
-  "lignes": 34,
+  "lignes": 35,
   "debut": "2026-12-25T22:49:44.148Z",
   "intact": true,
   "raison": "",
   "dernieres": [
+   {
+    "n": 35,
+    "publie": "2027-01-01T07:30:52.921Z",
+    "version": "3.1",
+    "tendance": {
+     "avis": -1,
+     "lue": "2026-12-27",
+     "cloture": 49161.4,
+     "moyenne": 68316,
+     "depuis": "2026-11-15",
+     "jour": {
+      "d": "2026-12-31",
+      "cloture": 49262.9,
+      "moyenne": 68011.6
+     },
+     "bascule": "non"
+    },
+    "valorisation": {
+     "etat": "basse",
+     "mvrv": 0.999975,
+     "d": "2026-12-31",
+     "bascule": "proche"
+    },
+    "contexte": {
+     "freins": 5,
+     "neutres": 2,
+     "appuis": 0,
+     "absents": []
+    }
+   },
    {
     "n": 34,
     "publie": "2027-01-01T04:11:30.672Z",
@@ -843,36 +873,6 @@
      "etat": "basse",
      "mvrv": 0.974613,
      "d": "2026-12-29",
-     "bascule": "proche"
-    },
-    "contexte": {
-     "freins": 4,
-     "neutres": 3,
-     "appuis": 0,
-     "absents": []
-    }
-   },
-   {
-    "n": 23,
-    "publie": "2026-12-30T01:21:41.289Z",
-    "version": "3.1",
-    "tendance": {
-     "avis": -1,
-     "lue": "2026-12-27",
-     "cloture": 49161.4,
-     "moyenne": 68316,
-     "depuis": "2026-11-15",
-     "jour": {
-      "d": "2026-12-29",
-      "cloture": 48051.7,
-      "moyenne": 68166.2
-     },
-     "bascule": "non"
-    },
-    "valorisation": {
-     "etat": "basse",
-     "mvrv": 0.992068,
-     "d": "2026-12-28",
      "bascule": "proche"
     },
     "contexte": {
